@@ -1,0 +1,33 @@
+var game=new Chess(),selected=null,lang=localStorage.getItem('chess_lang')||'zh',xp=parseInt(localStorage.getItem('chess_xp')||'0'),mode='game',puzzle=null;
+var pieces={w:{k:'♔',q:'♕',r:'♖',b:'♗',n:'♘',p:'♙'},b:{k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'}};var undosLeft=1;
+var puzzles=[{fen:'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 1',sol:'h5f7',zh:'一步將殺',en:'Mate in 1'},{fen:'6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1',sol:'e1e8',zh:'底線殺',en:'Back-rank mate'}];
+function t(z,e){return lang=='zh'?z:e}
+function render(){var b=document.getElementById('board');b.innerHTML='';var pos=game.board();var moves=selected?game.moves({square:selected,verbose:true}):[];
+for(var r=0;r<8;r++)for(var f=0;f<8;f++){var sq='abcdefgh'[f]+(8-r);var d=document.createElement('div');d.className='sq '+(((r+f)%2)?'dark':'light');d.dataset.sq=sq;var p=pos[r][f];if(p){var img=document.createElement('img');img.src='./pieces/cburnett/'+p.color+p.type.toUpperCase()+'.svg';img.style.width='92%';img.style.height='92%';img.draggable=false;d.appendChild(img);}
+if(selected==sq)d.classList.add('sel');if(moves.some(function(m){return m.to==sq}))d.classList.add('dot');
+d.onclick=function(){clickSq(this.dataset.sq)};b.appendChild(d);}
+document.getElementById('title').textContent=t('西洋棋戰術道場','Chess Tactics Studio');
+document.getElementById('langBtn').textContent=lang=='zh'?'EN':'繁中';
+document.getElementById('xp').textContent='XP '+xp+' · '+t('悔棋','Undos')+' '+undosLeft;
+var s='';if(game.in_checkmate())s=t('將殺！','Checkmate!');else if(game.in_draw())s=t('和棋','Draw');else if(game.in_check())s=t('將軍！','Check!');else s=mode=='puzzle'?(puzzle?t(puzzle.zh,puzzle.en):''):t(game.turn()=='w'?'白方走':'黑方思考','White to move');
+document.getElementById('status').textContent=s;}
+function clickSq(sq){if(mode=='game'&&game.turn()=='b')return;var p=game.get(sq);
+if(selected){var mv=game.move({from:selected,to:sq,promotion:'q'});if(mv){selected=null;if(mode=='puzzle'){if(mv.from+mv.to==puzzle.solution[pStep]){pStep++;if(pStep>=puzzle.solution.length){xp+=10;localStorage.setItem('chess_xp',xp);alert(t('解完了！+10 XP','Solved! +10 XP'));mode='game';game.reset();}else{var opp=puzzle.solution[pStep];game.move({from:opp.slice(0,2),to:opp.slice(2,4),promotion:'q'});pStep++;if(pStep>=puzzle.solution.length){xp+=10;localStorage.setItem('chess_xp',xp);alert(t('解完了！+10 XP','Solved! +10 XP'));mode='game';game.reset();}else alert(t('對！繼續','Correct! Keep going'));}}else{pWrong++;game.undo();if(pWrong>=2)alert(t('提示：從 ','Hint: from ')+puzzle.solution[pStep].slice(0,2)+t(' 出發',''));else alert(t('再想想','Try again'));}}render();if(mode=='game'&&!game.game_over())setTimeout(bot,300);return;}}
+if(p&&p.color==game.turn())selected=sq;else selected=null;render();}
+
+var sfWorker=null,sfReady=false;
+function initSF(){try{sfWorker=new Worker('./vendor/stockfish.js');sfWorker.onmessage=function(e){var m=e.data;if(typeof m=='string'&&m.indexOf('bestmove')==0){var u=m.split(' ')[1];if(u&&u!='(none)'){game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});render();}}if(m=='uciok')sfReady=true;};sfWorker.postMessage('uci');}catch(e){sfWorker=null}}
+initSF();
+function bot(){var lv0=parseInt(document.getElementById('level').value);if(lv0>=3&&sfWorker){var skill=[0,0,0,0,4,8][lv0],depth=[0,0,0,1,3,5][lv0];sfWorker.postMessage('setoption name Skill Level value '+skill);sfWorker.postMessage('position fen '+game.fen());sfWorker.postMessage('go depth '+depth);return;}var ms=game.moves({verbose:true});if(!ms.length)return;var lv=parseInt(document.getElementById('level').value);var caps=ms.filter(function(m){return m.captured});var mv;
+if(lv==1)mv=(caps.length&&Math.random()<0.3)?caps[Math.floor(Math.random()*caps.length)]:ms[Math.floor(Math.random()*ms.length)];
+else{var val={p:1,n:3,b:3,r:5,q:9,k:0};ms.sort(function(a,b){return (b.captured?val[b.captured]:0)-(a.captured?val[a.captured]:0)});mv=ms[Math.floor(Math.random()*Math.min(lv,ms.length))];}
+game.move(mv);render();}
+document.getElementById('newBtn').onclick=function(){mode='game';game.reset();selected=null;render()};
+document.getElementById('undoBtn').onclick=function(){if(undosLeft<=0){alert(t('悔棋次數用完了','No undos left'));return}undosLeft--;game.undo();game.undo();render()};document.getElementById('level').onchange=function(){undosLeft=parseInt(this.value);render()};
+document.getElementById('hintBtn').onclick=function(){var ms=game.moves({verbose:true});if(ms.length){selected=ms[0].from;render();alert(t('提示：','Hint: ')+ms[0].from+' → '+ms[0].to)}};
+document.getElementById('langBtn').onclick=function(){lang=lang=='zh'?'en':'zh';localStorage.setItem('chess_lang',lang);render()};
+var pIdx=0,pStep=0,pWrong=0;var allP=[];if(window.CHESS_CURRICULUM)CHESS_CURRICULUM.forEach(function(u){u.lessons.forEach(function(l){l.steps.forEach(function(st){if(st.solution.length)allP.push(st)})})});document.getElementById('puzzleBtn').onclick=function(){mode='puzzle';puzzle=allP[pIdx%allP.length];pIdx++;pStep=0;pWrong=0;puzzle.zh=puzzle.title.zh;puzzle.en=puzzle.title.en;puzzle.sol=puzzle.solution[0];game.load(puzzle.fen);selected=null;render()};
+if('serviceWorker' in navigator&&location.protocol=='https:')navigator.serviceWorker.register('./sw.js');
+render();
+
+document.getElementById('parentBtn').onclick=function(){var pin=prompt(t('輸入家長 PIN','Enter parent PIN'));if(pin!='1228'){alert(t('PIN 錯誤','Wrong PIN'));return}var act=prompt(t('1 匯出進度 2 匯入進度 3 重置進度','1 Export 2 Import 3 Reset'));if(act=='1'){var data=JSON.stringify({xp:xp,lang:lang});var a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(data);a.download='chess-progress.json';a.click();}else if(act=='2'){var j=prompt(t('貼上備份 JSON','Paste backup JSON'));try{var o=JSON.parse(j);xp=o.xp||0;lang=o.lang||'zh';localStorage.setItem('chess_xp',xp);localStorage.setItem('chess_lang',lang);render();alert(t('匯入完成','Imported'));}catch(e){alert(t('格式錯誤','Invalid format'))}}else if(act=='3'){if(confirm(t('確定重置？','Reset all?'))){xp=0;localStorage.setItem('chess_xp',0);render();}}};
