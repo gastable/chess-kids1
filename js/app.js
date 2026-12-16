@@ -9,7 +9,7 @@ d.onclick=function(){clickSq(this.dataset.sq)};b.appendChild(d);}
 document.getElementById('title').textContent=t('西洋棋戰術道場','Chess Tactics Studio');
 document.getElementById('langBtn').textContent=lang=='zh'?'EN':'繁中';
 document.getElementById('xp').textContent='XP '+xp+' · '+t('悔棋','Undos')+' '+undosLeft;
-document.getElementById('catalogBtn').textContent=t('謎題目錄','Puzzle List');if(!document.getElementById('catalogModal').hidden)renderCatalog();
+document.getElementById('puzzleBtn').textContent=t('謎題','Puzzles');if(!document.getElementById('catalogModal').hidden)renderCatalog();
 var s='';if(game.in_checkmate())s=t('將殺！','Checkmate!');else if(game.in_draw())s=t('和棋','Draw');else if(game.in_check())s=t('將軍！','Check!');else s=mode=='puzzle'?(puzzle?t(puzzle.zh,puzzle.en):''):t(game.turn()=='w'?'白方走':'黑方思考','White to move');
 document.getElementById('status').textContent=s;}
 function clickSq(sq){if(mode=='game'&&game.turn()=='b')return;var p=game.get(sq);
@@ -30,7 +30,7 @@ document.getElementById('langBtn').onclick=function(){lang=lang=='zh'?'en':'zh';
 var pIdx=0,pStep=0,pWrong=0,curP=-1,catPage=0;var allP=[],catUnits=[];
 if(window.CHESS_CURRICULUM)CHESS_CURRICULUM.forEach(function(u){var items=[];u.lessons.forEach(function(l){l.steps.forEach(function(st){if(st.solution.length){st._idx=allP.length;st._unit=catUnits.length;allP.push(st);items.push(st)}})});catUnits.push({title:u.title,items:items})});
 function startPuzzle(i){mode='puzzle';curP=i;puzzle=allP[i];pIdx=i+1;pStep=0;pWrong=0;puzzle.zh=puzzle.title.zh;puzzle.en=puzzle.title.en;puzzle.sol=puzzle.solution[0];game.load(puzzle.fen);selected=null;render()}
-document.getElementById('puzzleBtn').onclick=function(){if(allP.length)startPuzzle(pIdx%allP.length)};
+
 function renderCatalog(){var u=catUnits[catPage];if(!u)return;document.getElementById('catalogTitle').textContent=t('謎題目錄','Puzzle List');
 document.getElementById('catalogUnit').textContent=t('第'+(catPage+1)+'單元 ','Unit '+(catPage+1)+' ')+t(u.title.zh,u.title.en)+(lang=='zh'?'（'+u.items.length+'題）':' ('+u.items.length+' puzzles)');
 var list=document.getElementById('catalogList');list.innerHTML='';
@@ -38,8 +38,9 @@ u.items.forEach(function(st){var b=document.createElement('button');b.textConten
 document.getElementById('catalogPage').textContent=(catPage+1)+' / '+catUnits.length;
 var prev=document.getElementById('catalogPrev'),next=document.getElementById('catalogNext');
 prev.textContent=t('上一頁','Prev');next.textContent=t('下一頁','Next');prev.disabled=catPage<=0;next.disabled=catPage>=catUnits.length-1;
-document.getElementById('catalogClose').textContent=t('關閉','Close')}
-document.getElementById('catalogBtn').onclick=function(){if(curP>=0&&allP[curP])catPage=allP[curP]._unit;document.getElementById('catalogModal').hidden=false;renderCatalog()};
+document.getElementById('catalogNextPuzzle').textContent=t('下一題','Next Puzzle');document.getElementById('catalogClose').textContent=t('關閉','Close')}
+document.getElementById('puzzleBtn').onclick=function(){if(curP>=0&&allP[curP])catPage=allP[curP]._unit;document.getElementById('catalogModal').hidden=false;renderCatalog()};
+document.getElementById('catalogNextPuzzle').onclick=function(){document.getElementById('catalogModal').hidden=true;if(allP.length)startPuzzle(pIdx%allP.length)};
 document.getElementById('catalogPrev').onclick=function(){if(catPage>0){catPage--;renderCatalog()}};
 document.getElementById('catalogNext').onclick=function(){if(catPage<catUnits.length-1){catPage++;renderCatalog()}};
 document.getElementById('catalogClose').onclick=function(){document.getElementById('catalogModal').hidden=true};
