@@ -46,5 +46,22 @@ window.CHESS_CURRICULUM=[
 {id:'u4_l2_s3',type:'puzzle',title:{zh:'殘局挑戰 1',en:'Endgame Challenge 1'},fen:'1Q2q2k/3b3p/pp6/2pP3n/2Pb4/7P/PP4P1/5R1K w - - 2 38',solution:['f1f8','h8g7','f8e8']},
 {id:'u4_l2_s4',type:'puzzle',title:{zh:'殘局挑戰 2',en:'Endgame Challenge 2'},fen:'8/p2b4/1pk5/3p1p1p/1K1P1Pp1/2PB2P1/P6P/8 w - - 8 35',solution:['d3b5','c6d6','b5d7','d6d7','b4b5']},
 {id:'u4_l2_s5',type:'puzzle',title:{zh:'殘局挑戰 3',en:'Endgame Challenge 3'},fen:'8/4r1pk/1R2N3/p6n/8/r7/3K4/8 w - - 4 44',solution:['e6g5','h7h8','b6b8','e7e8','b8e8']},
-{id:'u4_l2_s6',type:'puzzle',title:{zh:'殘局挑戰 4',en:'Endgame Challenge 4'},fen:'6k1/5qn1/p5Q1/1p2B3/6PP/P4P1K/1r6/8 w - - 1 48',solution:['g6f7','g8f7','e5b2']}]}]}
+{id:'u4_l2_s6',type:'puzzle',title:{zh:'殘局挑戰 4',en:'Endgame Challenge 4'},fen:'6k1/5qn1/p5Q1/1p2B3/6PP/P4P1K/1r6/8 w - - 1 48',solution:['g6f7','g8f7','e5b2']}]}]},
+{unitId:'u5',title:{zh:'進階戰術 II',en:'Advanced Tactics II'},lessons:[
+{id:'u5_l1',steps:[
+{id:'u5_l1_s1',type:'puzzle',title:{zh:'牽制挑戰 3',en:'Pin Challenge 3'},fen:'1r2r3/1p1k1p1p/1Qpq1pb1/3Pp3/1PB1P3/5P2/P1P2P2/1K1R4 w - - 1 30',solution:['d5c6','d7e7','d1d6']},
+{id:'u5_l1_s2',type:'puzzle',title:{zh:'捉雙挑戰 3',en:'Fork Challenge 3'},fen:'5k2/5p1r/8/4p3/4P3/6Q1/1r4pP/6K1 w - - 1 43',solution:['g3a3','f8e8','a3b2']},
+{id:'u5_l1_s3',type:'puzzle',title:{zh:'捉雙挑戰 4',en:'Fork Challenge 4'},fen:'1r3r2/pppb1pk1/4p3/3n1nNQ/8/2q3P1/2P2PBP/1R2R1K1 w - - 2 22',solution:['h5h7','g7f6','g5e4','f6e7','e4c3']},
+{id:'u5_l1_s4',type:'puzzle',title:{zh:'牽制挑戰 4',en:'Pin Challenge 4'},fen:'4r3/p3bk2/1p3p1B/3p4/1P1Qp1q1/8/7P/2R4K w - - 0 29',solution:['d4d5','f7g6','c1g1']},
+{id:'u5_l1_s5',type:'puzzle',title:{zh:'捉雙挑戰 5',en:'Fork Challenge 5'},fen:'5rk1/1pp3p1/3p4/2Pnp1Pp/1P1b1p2/3B1P1K/r7/1R2BR2 w - - 0 32',solution:['d3c4','c7c6','c4a2']},
+{id:'u5_l1_s6',type:'puzzle',title:{zh:'捉雙挑戰 6',en:'Fork Challenge 6'},fen:'3k4/p2b1R2/2p5/2ppB3/5npq/1P6/P1PP4/R4K2 w - - 0 32',solution:['e5f6','h4f6','f7f6']},
+{id:'u5_l1_s7',type:'puzzle',title:{zh:'捉雙挑戰 7',en:'Fork Challenge 7'},fen:'8/1b1p2k1/3qn3/6r1/1p5N/4Q2P/1P3PP1/4R2K w - - 13 34',solution:['e3g5','e6g5','h4f5','g7f6','f5d6']}]},
+{id:'u5_l2',steps:[
+{id:'u5_l2_s1',type:'puzzle',title:{zh:'串攻挑戰 3',en:'Skewer Challenge 3'},fen:'r4k2/pp5p/3q2p1/3p4/3Q1r2/2PP3P/PP4P1/4R1K1 w - - 0 28',solution:['d4h8','f8f7','h8a8']},
+{id:'u5_l2_s2',type:'puzzle',title:{zh:'串攻挑戰 4',en:'Skewer Challenge 4'},fen:'2r5/8/2pBk1p1/1pP3p1/pPb4P/P1R2B2/5PK1/4r3 w - - 0 40',solution:['f3g4','e6d5','g4c8']},
+{id:'u5_l2_s3',type:'puzzle',title:{zh:'牽制挑戰 5',en:'Pin Challenge 5'},fen:'2r2k2/5ppp/2p2n2/1p3p2/p4N2/3Q4/1qP2PPP/3R2K1 w - - 0 23',solution:['d3d6','f8g8','d6d8','f6e8','d8c8']},
+{id:'u5_l2_s4',type:'puzzle',title:{zh:'串攻挑戰 5',en:'Skewer Challenge 5'},fen:'3qk3/2r4p/3P4/2p2p2/1nP5/1p5P/1P1KBP2/6R1 w - - 0 39',solution:['g1g8','e8d7','g8d8','d7d8','d6c7']},
+{id:'u5_l2_s5',type:'puzzle',title:{zh:'牽制挑戰 6',en:'Pin Challenge 6'},fen:'rn4k1/ppq1n3/2p1r2p/3p4/2P2R2/1Q6/PP4PP/R5K1 w - - 1 23',solution:['b3g3','e7g6','f4f8','g8f8','g3c7']},
+{id:'u5_l2_s6',type:'puzzle',title:{zh:'牽制挑戰 7',en:'Pin Challenge 7'},fen:'8/pk2b1r1/2q5/2p5/4QPr1/6B1/PPP3PP/3R2K1 w - - 1 33',solution:['d1d7','b7b6','d7e7','g7e7','e4e7']}]}
+]}
 ];
