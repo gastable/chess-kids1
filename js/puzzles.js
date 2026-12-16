@@ -63,5 +63,21 @@ window.CHESS_CURRICULUM=[
 {id:'u5_l2_s4',type:'puzzle',title:{zh:'串攻挑戰 5',en:'Skewer Challenge 5'},fen:'3qk3/2r4p/3P4/2p2p2/1nP5/1p5P/1P1KBP2/6R1 w - - 0 39',solution:['g1g8','e8d7','g8d8','d7d8','d6c7']},
 {id:'u5_l2_s5',type:'puzzle',title:{zh:'牽制挑戰 6',en:'Pin Challenge 6'},fen:'rn4k1/ppq1n3/2p1r2p/3p4/2P2R2/1Q6/PP4PP/R5K1 w - - 1 23',solution:['b3g3','e7g6','f4f8','g8f8','g3c7']},
 {id:'u5_l2_s6',type:'puzzle',title:{zh:'牽制挑戰 7',en:'Pin Challenge 7'},fen:'8/pk2b1r1/2q5/2p5/4QPr1/6B1/PPP3PP/3R2K1 w - - 1 33',solution:['d1d7','b7b6','d7e7','g7e7','e4e7']}]}
+]},
+{unitId:'u6',title:{zh:'進階戰術 III',en:'Advanced Tactics III'},lessons:[
+{id:'u6_l1',steps:[
+{id:'u6_l1_s1',type:'puzzle',title:{zh:'閃擊挑戰 3',en:'Discovered Attack Challenge 3'},fen:'4r1k1/pp4pp/3p4/4n1q1/5Rb1/3BQ3/PPP3P1/6K1 w - - 8 28',solution:['f4f8','g8f8','e3g5']},
+{id:'u6_l1_s2',type:'puzzle',title:{zh:'閃擊挑戰 4',en:'Discovered Attack Challenge 4'},fen:'1kr5/pp1rb1pp/5n2/1PB5/P1R1P3/5P2/4K1PP/R7 w - - 1 23',solution:['c5a7','b8a7','c4c8']},
+{id:'u6_l1_s3',type:'puzzle',title:{zh:'閃擊挑戰 5',en:'Discovered Attack Challenge 5'},fen:'r4r2/3b1pk1/pp2p1p1/3p2qp/P4N2/1P5P/2PQ1RB1/5nK1 w - - 0 29',solution:['f4e6','d7e6','d2g5']},
+{id:'u6_l1_s4',type:'puzzle',title:{zh:'串攻挑戰 6',en:'Skewer Challenge 6'},fen:'r6r/pp3p2/3k1p1p/3p4/QP6/6PB/4q2P/6K1 w - - 0 24',solution:['a4d7','d6e5','d7e7','e5d4','e7e2']},
+{id:'u6_l1_s5',type:'puzzle',title:{zh:'閃擊挑戰 6',en:'Discovered Attack Challenge 6'},fen:'2r2rk1/p3p2p/1p3pp1/2q5/8/2Q3P1/P2PPP1P/2RR2K1 w - - 0 20',solution:['c3b3','g8g7','c1c5']},
+{id:'u6_l1_s6',type:'puzzle',title:{zh:'串攻挑戰 7',en:'Skewer Challenge 7'},fen:'4k1r1/p4p2/2p1p3/3pPpP1/3P1P2/3Q4/Pq6/5RK1 w - - 0 28',solution:['f1b1','b2a2','b1b8','e8d7','b8g8']}]},
+{id:'u6_l2',steps:[
+{id:'u6_l2_s1',type:'puzzle',title:{zh:'引離挑戰 3',en:'Deflection Challenge 3'},fen:'2b2rk1/1pn3pp/2p1p3/3pP3/3P4/1N6/6PP/1B2KR2 w - - 3 22',solution:['b1h7','g8h7','f1f8']},
+{id:'u6_l2_s2',type:'puzzle',title:{zh:'引離挑戰 4',en:'Deflection Challenge 4'},fen:'3r2k1/3q1p1b/2p2Q1p/p5p1/Pp1P4/1B3P2/1P4PP/2R3K1 w - - 4 28',solution:['b3f7','d7f7','f6d8']},
+{id:'u6_l2_s3',type:'puzzle',title:{zh:'引離挑戰 5',en:'Deflection Challenge 5'},fen:'8/4q3/1p1pr1k1/5Rp1/2P3P1/2P5/1P2p2Q/6K1 w - - 0 42',solution:['h2h5','g6g7','f5g5','e7g5','h5g5']},
+{id:'u6_l2_s4',type:'puzzle',title:{zh:'引離挑戰 6',en:'Deflection Challenge 6'},fen:'8/7p/5ppP/3p4/n2P4/Bk3P2/rp2R1P1/1K6 w - - 0 36',solution:['e2e3','a4c3','e3c3','b3c3','b1a2']},
+{id:'u6_l2_s5',type:'puzzle',title:{zh:'閃擊挑戰 7',en:'Discovered Attack Challenge 7'},fen:'4k1r1/pp3p2/2qp1Q2/2p2B2/8/5nP1/P4R1P/6K1 w - - 22 49',solution:['f2f3','c6f3','f5d7','e8d7','f6f3']},
+{id:'u6_l2_s6',type:'puzzle',title:{zh:'引離挑戰 7',en:'Deflection Challenge 7'},fen:'3R1Q2/p5pk/7p/5p2/8/1Pr4P/2P3q1/1K6 w - - 0 35',solution:['f8f5','g2g6','d8h8','h7h8','f5g6']}]}
 ]}
 ];
