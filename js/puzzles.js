@@ -112,5 +112,37 @@ window.CHESS_CURRICULUM=[
 {id:'u8_l2_s4',type:'puzzle',title:{zh:'殘局挑戰 8',en:'Endgame Challenge 8'},fen:'8/8/4k3/p1Kp3p/1p5P/P1P5/8/8 w - - 0 42',solution:['c3b4','d5d4','c5d4']},
 {id:'u8_l2_s5',type:'puzzle',title:{zh:'三步將殺 7',en:'Mate in 3 7'},fen:'1k1r2r1/b1pq4/2pp3p/N3p3/1P2Ppb1/P2Q1N2/2P2PPK/R5R1 w - - 6 24',solution:['d3a6','d7c8','a5c6','b8a8','a6a7']},
 {id:'u8_l2_s6',type:'puzzle',title:{zh:'殘局挑戰 9',en:'Endgame Challenge 9'},fen:'8/5p1k/1PR3p1/P2n3p/8/2p4P/5PPK/2r5 w - - 0 43',solution:['b6b7','c1b1','a5a6']}]}
+]},
+{unitId:'u9',title:{zh:'挑戰 I',en:'Challenge I'},lessons:[
+{id:'u9_l1',steps:[
+{id:'u9_l1_s1',type:'puzzle',title:{zh:'第86題',en:'Puzzle 86'},fen:'b3rnk1/6pp/p3p3/q7/N2p1QP1/1P6/KP6/2r2R2 w - - 0 36',solution:['f4f7','g8h8','f7f8','e8f8','f1f8']},
+{id:'u9_l1_s2',type:'puzzle',title:{zh:'第87題',en:'Puzzle 87'},fen:'6kr/2R5/8/6K1/8/8/8/8 w - - 73 79',solution:['g5g6','g8f8','c7c8','f8e7','c8h8']},
+{id:'u9_l1_s3',type:'puzzle',title:{zh:'第88題',en:'Puzzle 88'},fen:'2R5/8/8/1K1k4/1P6/7p/8/4r3 w - - 0 71',solution:['c8d8','d5e4','d8e8','e4f3','e8e1']},
+{id:'u9_l1_s4',type:'puzzle',title:{zh:'第89題',en:'Puzzle 89'},fen:'r2k2r1/4nQ2/p1p1P1p1/8/5R2/P6P/1PP3PK/q7 w - - 0 30',solution:['f4d4','d8c8','f7e7','a1b2','e7d7']},
+{id:'u9_l1_s5',type:'puzzle',title:{zh:'第90題',en:'Puzzle 90'},fen:'5rk1/p5pp/2pN2b1/2PpR3/1r6/1P3Qpq/P4P1P/4R1K1 w - - 0 28',solution:['f3f8','g8f8','e5e8','g6e8','e1e8']},
+{id:'u9_l1_s6',type:'puzzle',title:{zh:'第91題',en:'Puzzle 91'},fen:'r5n1/ppp1k3/3p2p1/3Pn2r/2P4q/6Q1/P1P3PP/R1B2RK1 w - - 0 19',solution:['g3h4','h5h4','c1g5','e7d7','g5h4']}]},
+{id:'u9_l2',steps:[
+{id:'u9_l2_s1',type:'puzzle',title:{zh:'第92題',en:'Puzzle 92'},fen:'8/8/8/1p3qk1/1KpQ4/8/2P5/8 w - - 8 65',solution:['d4c5','f5c5','b4c5','g5f6','c5b5']},
+{id:'u9_l2_s2',type:'puzzle',title:{zh:'第93題',en:'Puzzle 93'},fen:'8/pp1r1r2/k1p1Rp2/P1R3p1/1P3pP1/7P/6K1/8 w - - 12 44',solution:['b4b5','a6a5','b5c6','a5b4','c6d7']},
+{id:'u9_l2_s3',type:'puzzle',title:{zh:'第94題',en:'Puzzle 94'},fen:'8/2r1rpk1/6p1/3Bq2p/2P5/2Q4P/6P1/5R1K w - - 4 46',solution:['f1f7','g7h6','c3e5','e7e5','f7c7']},
+{id:'u9_l2_s4',type:'puzzle',title:{zh:'第95題',en:'Puzzle 95'},fen:'r4kn1/1b1p1pp1/p7/1p3qp1/2p2B2/2P2B2/PP2QKPr/RN6 w - - 4 22',solution:['f4d6','g8e7','e2e7','f8g8','d6h2']},
+{id:'u9_l2_s5',type:'puzzle',title:{zh:'第96題',en:'Puzzle 96'},fen:'r3k3/ppp1r1pp/4Npb1/8/2N2PP1/2P4P/P7/2K1R3 w q - 4 22',solution:['e6c7','e8d8','e1e7','d8e7','c7a8']},
+{id:'u9_l2_s6',type:'puzzle',title:{zh:'第97題',en:'Puzzle 97'},fen:'r5kr/5Rn1/6n1/1pPpP1Q1/3P4/P5Pq/3B4/5RK1 w - - 1 41',solution:['f7g7','g8g7','g5f6','g7g8','f6g6']}]}
+]},
+{unitId:'u10',title:{zh:'挑戰 II',en:'Challenge II'},lessons:[
+{id:'u10_l1',steps:[
+{id:'u10_l1_s1',type:'puzzle',title:{zh:'第98題',en:'Puzzle 98'},fen:'rn1qr1k1/pb3pp1/1p1p3p/8/4N3/2PB4/P2Q1PPP/R4RK1 w - - 4 16',solution:['e4d6','d8d6','d3h7','g8h7','d2d6']},
+{id:'u10_l1_s2',type:'puzzle',title:{zh:'第99題',en:'Puzzle 99'},fen:'8/8/pp3k2/3p1p1p/PP1P3p/5K2/5PP1/8 w - - 0 34',solution:['f3f4','f6g6','f4e5','g6g5','e5d5']},
+{id:'u10_l1_s3',type:'puzzle',title:{zh:'第100題',en:'Puzzle 100'},fen:'2r5/5k1p/p3q1p1/1p1Q4/8/6P1/PP2B2P/7K w - - 2 37',solution:['d5e6','f7e6','e2g4','e6e5','g4c8']},
+{id:'u10_l1_s4',type:'puzzle',title:{zh:'第101題',en:'Puzzle 101'},fen:'3rr1k1/3qpp1p/p2P1np1/1pp5/8/1P4P1/PQ3PBP/4RRK1 w - - 1 22',solution:['d6e7','e8e7','b2f6','e7e1','f1e1']},
+{id:'u10_l1_s5',type:'puzzle',title:{zh:'第102題',en:'Puzzle 102'},fen:'2r5/1k5p/4ppp1/P1Rp4/5P1P/5K2/8/8 w - - 2 53',solution:['a5a6','b7b8','a6a7','b8a7','c5c8']},
+{id:'u10_l1_s6',type:'puzzle',title:{zh:'第103題',en:'Puzzle 103'},fen:'6k1/5ppp/4p3/p2p3P/2rq4/6Q1/Pr3PP1/1R3RK1 w - - 0 30',solution:['g3b8','b2b8','b1b8','c4c8','b8c8']}]},
+{id:'u10_l2',steps:[
+{id:'u10_l2_s1',type:'puzzle',title:{zh:'第104題',en:'Puzzle 104'},fen:'r1bq1bkr/pp1n4/2p1pn2/6N1/3P4/3B4/PPP1QPPP/R3K2R w KQ - 1 12',solution:['e2e6','g8g7','e6f7','g7h6','f7g6']},
+{id:'u10_l2_s2',type:'puzzle',title:{zh:'第105題',en:'Puzzle 105'},fen:'2r2r2/4k2p/p1Q3q1/4P3/8/4p1P1/PP3P2/K1R5 w - - 0 32',solution:['c6b7','e7e6','c1c8','f8c8','b7c8']},
+{id:'u10_l2_s3',type:'puzzle',title:{zh:'第106題',en:'Puzzle 106'},fen:'3q1r2/2r3kp/p5p1/1p1b4/3Pp1p1/1PP4R/P2B2QP/5RK1 w - - 0 28',solution:['d2h6','g7g8','f1f8','d8f8','h6f8']},
+{id:'u10_l2_s4',type:'puzzle',title:{zh:'第107題',en:'Puzzle 107'},fen:'3r1rk1/pp4q1/3Np2Q/4P2p/1pR3b1/1B6/P5P1/6K1 w - - 10 38',solution:['c4g4','g7g4','b3e6','g4e6','h6e6']},
+{id:'u10_l2_s5',type:'puzzle',title:{zh:'第108題',en:'Puzzle 108'},fen:'r1b4r/pp1n1kbQ/1q2p3/3p4/3N4/2PB4/PP3PPP/R4RK1 w - - 5 19',solution:['h7g6','f7f8','d4e6','b6e6','g6e6']},
+{id:'u10_l2_s6',type:'puzzle',title:{zh:'第109題',en:'Puzzle 109'},fen:'R7/P4k2/8/8/r4pK1/8/8/8 w - - 2 46',solution:['a8h8','a4a7','h8h7','f7f6','h7a7']}]}
 ]}
 ];
