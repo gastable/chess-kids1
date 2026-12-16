@@ -79,5 +79,22 @@ window.CHESS_CURRICULUM=[
 {id:'u6_l2_s4',type:'puzzle',title:{zh:'引離挑戰 6',en:'Deflection Challenge 6'},fen:'8/7p/5ppP/3p4/n2P4/Bk3P2/rp2R1P1/1K6 w - - 0 36',solution:['e2e3','a4c3','e3c3','b3c3','b1a2']},
 {id:'u6_l2_s5',type:'puzzle',title:{zh:'閃擊挑戰 7',en:'Discovered Attack Challenge 7'},fen:'4k1r1/pp3p2/2qp1Q2/2p2B2/8/5nP1/P4R1P/6K1 w - - 22 49',solution:['f2f3','c6f3','f5d7','e8d7','f6f3']},
 {id:'u6_l2_s6',type:'puzzle',title:{zh:'引離挑戰 7',en:'Deflection Challenge 7'},fen:'3R1Q2/p5pk/7p/5p2/8/1Pr4P/2P3q1/1K6 w - - 0 35',solution:['f8f5','g2g6','d8h8','h7h8','f5g6']}]}
+]},
+{unitId:'u7',title:{zh:'移除守衛與將殺',en:'Remove the Defender and Checkmates'},lessons:[
+{id:'u7_l1',steps:[
+{id:'u7_l1_s1',type:'puzzle',title:{zh:'移除守衛 3',en:'Remove the Defender 3'},fen:'5r2/3b2kp/3P1qp1/1p6/5pP1/1B2Q2P/1P6/3R2K1 w - - 0 33',solution:['e3e7','f6e7','d6e7','f8e8','d1d7']},
+{id:'u7_l1_s2',type:'puzzle',title:{zh:'兩步將殺 4',en:'Mate in 2 4'},fen:'6k1/1r4p1/4ppNp/7P/3P1P2/3b2P1/4pP2/2R3K1 w - - 0 30',solution:['c1c8','g8f7','c8f8']},
+{id:'u7_l1_s3',type:'puzzle',title:{zh:'移除守衛 4',en:'Remove the Defender 4'},fen:'5rk1/5pp1/1qp1r2p/p3pR2/2PpP1Q1/1P5P/2P3PK/5R2 w - - 2 28',solution:['f5f7','f8f7','g4e6']},
+{id:'u7_l1_s4',type:'puzzle',title:{zh:'兩步將殺 5',en:'Mate in 2 5'},fen:'3r2k1/p1R1Qp2/1p4p1/3r1p1p/1p5P/3P4/Pq2B1P1/6K1 w - - 2 38',solution:['e7f7','g8h8','f7h7']},
+{id:'u7_l1_s5',type:'puzzle',title:{zh:'移除守衛 5',en:'Remove the Defender 5'},fen:'8/pp1b1r1k/2pR3p/3p1p2/3P1P2/6P1/PPB3K1/8 w - - 4 34',solution:['d6d7','f7d7','c2f5','h7g7','f5d7']},
+{id:'u7_l1_s6',type:'puzzle',title:{zh:'移除守衛 6',en:'Remove the Defender 6'},fen:'rn1q1rk1/pp2bpp1/5n2/2p1Q1Bb/2Bp3P/5N2/PPP2P2/RN2K1R1 w Q - 0 14',solution:['g5f6','e7f6','e5h5']},
+{id:'u7_l1_s7',type:'puzzle',title:{zh:'移除守衛 7',en:'Remove the Defender 7'},fen:'3r2k1/4bpp1/p3q2p/4pN2/PpB1Pn2/4QP1P/1r3PK1/2R1R3 w - - 4 29',solution:['e3f4','e5f4','c4e6','f7e6','f5e7']}]},
+{id:'u7_l2',steps:[
+{id:'u7_l2_s1',type:'puzzle',title:{zh:'底線將殺 4',en:'Back-Rank Mate 4'},fen:'r2q2k1/ppp1rpp1/6n1/3p1bPQ/5P2/2P5/PP1N1KP1/R6R w - - 2 18',solution:['h5h7','g8f8','h7h8','g6h8','h1h8']},
+{id:'u7_l2_s2',type:'puzzle',title:{zh:'底線將殺 5',en:'Back-Rank Mate 5'},fen:'5rk1/p5pp/1bN5/3pN3/2pPb2P/2P3P1/PP1q2P1/R4RK1 w - - 0 23',solution:['c6e7','g8h8','f1f8']},
+{id:'u7_l2_s3',type:'puzzle',title:{zh:'底線將殺 6',en:'Back-Rank Mate 6'},fen:'r2br1k1/1b3ppp/p1qp4/1p5Q/4n3/3nB3/PPP3PP/1N1RNRK1 w - - 0 21',solution:['h5f7','g8h8','f7f8','e8f8','f1f8']},
+{id:'u7_l2_s4',type:'puzzle',title:{zh:'兩步將殺 6',en:'Mate in 2 6'},fen:'r3kb1r/1pp1pppp/p1n2n2/4NB2/5q2/2N5/PPP2PPP/R2QK2R w KQkq - 0 10',solution:['f5d7','f6d7','d1d7']},
+{id:'u7_l2_s5',type:'puzzle',title:{zh:'兩步將殺 7',en:'Mate in 2 7'},fen:'2b4k/4q2p/1pp1N3/p2p1Q2/P2P3r/4P3/1P3K2/6R1 w - - 8 44',solution:['f5e5','e7f6','e5f6']},
+{id:'u7_l2_s6',type:'puzzle',title:{zh:'兩步將殺 8',en:'Mate in 2 8'},fen:'3kr3/p2b4/3Q1p2/3p4/3N4/2P1p3/PPK4P/4q3 w - - 3 34',solution:['d4c6','d8c8','d6b8']}]}
 ]}
 ];
