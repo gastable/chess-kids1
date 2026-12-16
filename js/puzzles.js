@@ -14,7 +14,22 @@ window.CHESS_CURRICULUM=[
 {id:'u2_l1_s2',type:'puzzle',title:{zh:'雙車殺',en:'Ladder Mate'},fen:'4k3/1R6/8/8/8/8/8/R5K1 w - - 0 1',solution:['a1a8']},
 {id:'u2_l1_s3',type:'puzzle',title:{zh:'后馬殺',en:'Queen and Knight Mate'},fen:'6k1/5ppp/8/4N3/8/7Q/5PPP/6K1 w - - 0 1',solution:['h3c8']}]},
 {id:'u2_l2',steps:[
-{id:'u2_l2_s1',type:'puzzle',title:{zh:'兩步殺',en:'Mate in 2'},fen:'5rk1/6pp/8/4N3/8/8/6Q1/6K1 w - - 0 1',solution:['g2d5','g8h8','e5f7']},
+{id:'u2_l2_s1',type:'puzzle',title:{zh:'兩步殺',en:'Mate in 2'},fen:'3rk2r/2qn2p1/p1Q1p3/3n3p/8/8/PP4PP/5R1K w k - 0 24',solution:['c6e6','d5e7','e6f7']},
 {id:'u2_l2_s2',type:'puzzle',title:{zh:'學者殺防守',en:'Scholar Mate Defence'},fen:'r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3',solution:['g7g6']},
-{id:'u2_l2_s3',type:'game',title:{zh:'完整對局挑戰',en:'Full Game Challenge'},fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',solution:[]}]}]}
+{id:'u2_l2_s3',type:'game',title:{zh:'完整對局挑戰',en:'Full Game Challenge'},fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',solution:[]}]}]},
+{unitId:'u3',title:{zh:'進階戰術',en:'Advanced Tactics'},lessons:[
+{id:'u3_l1',steps:[
+{id:'u3_l1_s1',type:'puzzle',title:{zh:'捉雙挑戰 1',en:'Fork Challenge 1'},fen:'8/4nk2/7p/p4q2/4NQ2/5K1P/6P1/8 w - - 2 54',solution:['e4d6','f7e6','d6f5']},
+{id:'u3_l1_s2',type:'puzzle',title:{zh:'捉雙挑戰 2',en:'Fork Challenge 2'},fen:'r2qr1k1/pb1p3p/1pn3pb/2pN1p2/2P5/PQ1B1N2/1P4PP/1K2R2R w - - 4 22',solution:['e1e8','d8e8','d5f6','g8h8','f6e8']},
+{id:'u3_l1_s3',type:'puzzle',title:{zh:'牽制挑戰 1',en:'Pin Challenge 1'},fen:'8/2r2p1k/2P1p2p/1P1pPq2/p3bP2/P3QBr1/6p1/2RR2K1 w - - 8 47',solution:['f3e4','g3e3','e4f5']},
+{id:'u3_l1_s4',type:'puzzle',title:{zh:'牽制挑戰 2',en:'Pin Challenge 2'},fen:'r1bq1rk1/2p2pp1/p3pb1p/1p2B3/2pPP1Q1/2R3P1/PP3PBP/5RK1 w - - 2 15',solution:['e5f6','d8f6','e4e5','f6e7','g2a8']},
+{id:'u3_l1_s5',type:'puzzle',title:{zh:'串攻挑戰 1',en:'Skewer Challenge 1'},fen:'8/8/p6Q/1pk5/8/q7/6PP/7K w - - 1 39',solution:['h6f8','c5c4','f8a3']},
+{id:'u3_l1_s6',type:'puzzle',title:{zh:'串攻挑戰 2',en:'Skewer Challenge 2'},fen:'8/p3Q3/1p4p1/2p4p/2q2k2/5P1P/P5P1/5n1K w - - 21 45',solution:['e7h4','f4e3','h4c4']}]},
+{id:'u3_l2',steps:[
+{id:'u3_l2_s1',type:'puzzle',title:{zh:'閃擊挑戰 1',en:'Discovered Attack Challenge 1'},fen:'2r2r1k/1p1q1p2/p5pP/1n1pPp2/5P2/1P5Q/7P/B2R1R1K w - - 0 36',solution:['e5e6','h8h7','e6d7']},
+{id:'u3_l2_s2',type:'puzzle',title:{zh:'閃擊挑戰 2',en:'Discovered Attack Challenge 2'},fen:'5r2/pp1q3k/2p1R2p/2P3b1/1Pn1P2r/P1B2P1Q/6P1/5RK1 w - - 3 33',solution:['e6h6','h7h6','h3d7']},
+{id:'u3_l2_s3',type:'puzzle',title:{zh:'引離挑戰 1',en:'Deflection Challenge 1'},fen:'r6r/pbp2pk1/1p1p4/4p3/4P1P1/5Pq1/PPPQ2B1/2KR3R w - - 3 21',solution:['d2g5','g7f8','h1h8']},
+{id:'u3_l2_s4',type:'puzzle',title:{zh:'引離挑戰 2',en:'Deflection Challenge 2'},fen:'6k1/5pp1/Q1n1p2p/2qpb2P/8/4P1N1/P4P1P/5BK1 w - - 0 28',solution:['a6c8','c5f8','c8c6']},
+{id:'u3_l2_s5',type:'puzzle',title:{zh:'移除守衛 1',en:'Remove the Defender 1'},fen:'2r3k1/pq1r1pp1/1p2pb1p/8/1N1P4/2R2Q2/PP3PPP/3R2K1 w - - 15 28',solution:['f3b7','d7b7','c3c8']},
+{id:'u3_l2_s6',type:'puzzle',title:{zh:'移除守衛 2',en:'Remove the Defender 2'},fen:'rn1q2k1/pp3rpp/2pb3n/5bNQ/4pP2/8/PPPP2PP/RNB1K2R w KQ - 0 10',solution:['g5f7','h6f7','h5f5']}]}]}
 ];
