@@ -96,5 +96,21 @@ window.CHESS_CURRICULUM=[
 {id:'u7_l2_s4',type:'puzzle',title:{zh:'兩步將殺 6',en:'Mate in 2 6'},fen:'r3kb1r/1pp1pppp/p1n2n2/4NB2/5q2/2N5/PPP2PPP/R2QK2R w KQkq - 0 10',solution:['f5d7','f6d7','d1d7']},
 {id:'u7_l2_s5',type:'puzzle',title:{zh:'兩步將殺 7',en:'Mate in 2 7'},fen:'2b4k/4q2p/1pp1N3/p2p1Q2/P2P3r/4P3/1P3K2/6R1 w - - 8 44',solution:['f5e5','e7f6','e5f6']},
 {id:'u7_l2_s6',type:'puzzle',title:{zh:'兩步將殺 8',en:'Mate in 2 8'},fen:'3kr3/p2b4/3Q1p2/3p4/3N4/2P1p3/PPK4P/4q3 w - - 3 34',solution:['d4c6','d8c8','d6b8']}]}
+]},
+{unitId:'u8',title:{zh:'將殺與殘局 II',en:'Checkmates and Endgames II'},lessons:[
+{id:'u8_l1',steps:[
+{id:'u8_l1_s1',type:'puzzle',title:{zh:'三步將殺 3',en:'Mate in 3 3'},fen:'1r1qk2r/1p1b2p1/p2p1b1p/3Bp3/2NpPp2/P2P3P/1PP1QPP1/R3K2R w KQk - 4 16',solution:['e2h5','g7g6','h5g6','e8e7','g6f7']},
+{id:'u8_l1_s2',type:'puzzle',title:{zh:'三步將殺 4',en:'Mate in 3 4'},fen:'1R3bk1/5p1p/5Pp1/8/3q4/1p3BKP/1P1rQ3/8 w - - 10 50',solution:['b8f8','g8f8','e2e7','f8g8','e7e8']},
+{id:'u8_l1_s3',type:'puzzle',title:{zh:'三步將殺 5',en:'Mate in 3 5'},fen:'5rk1/5ppp/p3p3/1pp1q3/4n3/P1PR1Q2/1P4PP/5RK1 w - - 0 24',solution:['f3f7','f8f7','d3d8','f7f8','f1f8']},
+{id:'u8_l1_s4',type:'puzzle',title:{zh:'底線將殺 7',en:'Back-Rank Mate 7'},fen:'r2r2k1/pp3ppp/5p2/8/4Q3/2P5/qPb2PPP/2KRR3 w - - 0 19',solution:['d1d8','a8d8','e4e8','d8e8','e1e8']},
+{id:'u8_l1_s5',type:'puzzle',title:{zh:'三步將殺 6',en:'Mate in 3 6'},fen:'6rk/p3b1pp/2p5/q3pP1Q/2P5/6R1/P2r1PPP/R5K1 w - - 0 29',solution:['h5h7','h8h7','g3h3','e7h4','h3h4']},
+{id:'u8_l1_s6',type:'puzzle',title:{zh:'底線將殺 8',en:'Back-Rank Mate 8'},fen:'6k1/pp3rpp/2p5/8/8/1P2Q3/2q3PP/3R2K1 w - - 0 22',solution:['d1d8','f7f8','e3e6','g8h8','d8f8']}]},
+{id:'u8_l2',steps:[
+{id:'u8_l2_s1',type:'puzzle',title:{zh:'殘局挑戰 5',en:'Endgame Challenge 5'},fen:'8/pRr1rk1p/2P3p1/5p2/3p4/8/P2K2PP/1R6 w - - 1 34',solution:['b7c7','e7c7','b1b7','f7e8','b7c7']},
+{id:'u8_l2_s2',type:'puzzle',title:{zh:'殘局挑戰 6',en:'Endgame Challenge 6'},fen:'8/1r3p2/2Pk4/3p2p1/6P1/4K2P/8/8 w - - 0 43',solution:['c6b7','d6c7','e3d4','c7b7','d4d5']},
+{id:'u8_l2_s3',type:'puzzle',title:{zh:'殘局挑戰 7',en:'Endgame Challenge 7'},fen:'8/8/8/p6p/2P3pP/1P1p1kP1/3K4/8 w - - 2 39',solution:['c4c5','f3g3','c5c6','g3h2','c6c7']},
+{id:'u8_l2_s4',type:'puzzle',title:{zh:'殘局挑戰 8',en:'Endgame Challenge 8'},fen:'8/8/4k3/p1Kp3p/1p5P/P1P5/8/8 w - - 0 42',solution:['c3b4','d5d4','c5d4']},
+{id:'u8_l2_s5',type:'puzzle',title:{zh:'三步將殺 7',en:'Mate in 3 7'},fen:'1k1r2r1/b1pq4/2pp3p/N3p3/1P2Ppb1/P2Q1N2/2P2PPK/R5R1 w - - 6 24',solution:['d3a6','d7c8','a5c6','b8a8','a6a7']},
+{id:'u8_l2_s6',type:'puzzle',title:{zh:'殘局挑戰 9',en:'Endgame Challenge 9'},fen:'8/5p1k/1PR3p1/P2n3p/8/2p4P/5PPK/2r5 w - - 0 43',solution:['b6b7','c1b1','a5a6']}]}
 ]}
 ];
