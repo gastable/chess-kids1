@@ -31,5 +31,20 @@ window.CHESS_CURRICULUM=[
 {id:'u3_l2_s3',type:'puzzle',title:{zh:'引離挑戰 1',en:'Deflection Challenge 1'},fen:'r6r/pbp2pk1/1p1p4/4p3/4P1P1/5Pq1/PPPQ2B1/2KR3R w - - 3 21',solution:['d2g5','g7f8','h1h8']},
 {id:'u3_l2_s4',type:'puzzle',title:{zh:'引離挑戰 2',en:'Deflection Challenge 2'},fen:'6k1/5pp1/Q1n1p2p/2qpb2P/8/4P1N1/P4P1P/5BK1 w - - 0 28',solution:['a6c8','c5f8','c8c6']},
 {id:'u3_l2_s5',type:'puzzle',title:{zh:'移除守衛 1',en:'Remove the Defender 1'},fen:'2r3k1/pq1r1pp1/1p2pb1p/8/1N1P4/2R2Q2/PP3PPP/3R2K1 w - - 15 28',solution:['f3b7','d7b7','c3c8']},
-{id:'u3_l2_s6',type:'puzzle',title:{zh:'移除守衛 2',en:'Remove the Defender 2'},fen:'rn1q2k1/pp3rpp/2pb3n/5bNQ/4pP2/8/PPPP2PP/RNB1K2R w KQ - 0 10',solution:['g5f7','h6f7','h5f5']}]}]}
+{id:'u3_l2_s6',type:'puzzle',title:{zh:'移除守衛 2',en:'Remove the Defender 2'},fen:'rn1q2k1/pp3rpp/2pb3n/5bNQ/4pP2/8/PPPP2PP/RNB1K2R w KQ - 0 10',solution:['g5f7','h6f7','h5f5']}]}]},
+{unitId:'u4',title:{zh:'將殺與殘局',en:'Checkmates and Endgames'},lessons:[
+{id:'u4_l1',steps:[
+{id:'u4_l1_s1',type:'puzzle',title:{zh:'兩步將殺 1',en:'Mate in 2 1'},fen:'5r1k/p1p5/7p/2P4b/3q4/3B3P/P2Q2PK/8 w - - 0 39',solution:['d2h6','h8g8','h6h7']},
+{id:'u4_l1_s2',type:'puzzle',title:{zh:'兩步將殺 2',en:'Mate in 2 2'},fen:'8/5p2/k1K1p3/4P1p1/6r1/8/1R6/8 w - - 0 48',solution:['b2a2','g4a4','a2a4']},
+{id:'u4_l1_s3',type:'puzzle',title:{zh:'兩步將殺 3',en:'Mate in 2 3'},fen:'8/ppQ5/2n3k1/4pqN1/3p3P/P5P1/1P2pr2/6RK w - - 2 36',solution:['c7h7','g6f6','h7f7']},
+{id:'u4_l1_s4',type:'puzzle',title:{zh:'底線將殺 1',en:'Back-Rank Mate 1'},fen:'7k/4qppp/p3p3/4P3/2r1QP2/PP6/6P1/6K1 w - - 0 35',solution:['e4a8','c4c8','a8c8','e7d8','c8d8']},
+{id:'u4_l1_s5',type:'puzzle',title:{zh:'底線將殺 2',en:'Back-Rank Mate 2'},fen:'4r1k1/5ppp/p1p5/2Np4/3P2nq/1P3Q2/P1P1r1PP/R4RK1 w - - 9 22',solution:['f3f7','g8h8','f7f8','e8f8','f1f8']},
+{id:'u4_l1_s6',type:'puzzle',title:{zh:'底線將殺 3',en:'Back-Rank Mate 3'},fen:'2r3k1/1Q1b1ppp/3P4/p2P1q2/8/8/P4PPP/4R1K1 w - - 2 25',solution:['b7c8','d7c8','e1e8']}]},
+{id:'u4_l2',steps:[
+{id:'u4_l2_s1',type:'puzzle',title:{zh:'三步將殺 1',en:'Mate in 3 1'},fen:'2k4r/ppp2pp1/1q4bp/8/1P6/P4P2/2PQ2PP/1K1R4 w - - 2 24',solution:['d2d7','c8b8','d7d8','h8d8','d1d8']},
+{id:'u4_l2_s2',type:'puzzle',title:{zh:'三步將殺 2',en:'Mate in 3 2'},fen:'r2q2r1/p1p4k/1p1p2p1/8/2P5/1P1B2R1/PBP4P/2Kb4 w - - 0 24',solution:['g3h3','d8h4','h3h4','d1h5','h4h5']},
+{id:'u4_l2_s3',type:'puzzle',title:{zh:'殘局挑戰 1',en:'Endgame Challenge 1'},fen:'1Q2q2k/3b3p/pp6/2pP3n/2Pb4/7P/PP4P1/5R1K w - - 2 38',solution:['f1f8','h8g7','f8e8']},
+{id:'u4_l2_s4',type:'puzzle',title:{zh:'殘局挑戰 2',en:'Endgame Challenge 2'},fen:'8/p2b4/1pk5/3p1p1p/1K1P1Pp1/2PB2P1/P6P/8 w - - 8 35',solution:['d3b5','c6d6','b5d7','d6d7','b4b5']},
+{id:'u4_l2_s5',type:'puzzle',title:{zh:'殘局挑戰 3',en:'Endgame Challenge 3'},fen:'8/4r1pk/1R2N3/p6n/8/r7/3K4/8 w - - 4 44',solution:['e6g5','h7h8','b6b8','e7e8','b8e8']},
+{id:'u4_l2_s6',type:'puzzle',title:{zh:'殘局挑戰 4',en:'Endgame Challenge 4'},fen:'6k1/5qn1/p5Q1/1p2B3/6PP/P4P1K/1r6/8 w - - 1 48',solution:['g6f7','g8f7','e5b2']}]}]}
 ];
