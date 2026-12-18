@@ -1,4 +1,4 @@
-var CACHE='kids-chess-v1.0.17';
+var CACHE='kids-chess-v1.0.18';
 var ASSETS=['./','./index.html','./css/app.css','./js/app.js','./js/puzzles.js','./vendor/chess.min.js','./vendor/stockfish.js','./vendor/stockfish.wasm','./manifest.json','./pieces/cburnett/wK.svg','./pieces/cburnett/wQ.svg','./pieces/cburnett/wR.svg','./pieces/cburnett/wB.svg','./pieces/cburnett/wN.svg','./pieces/cburnett/wP.svg','./pieces/cburnett/bK.svg','./pieces/cburnett/bQ.svg','./pieces/cburnett/bR.svg','./pieces/cburnett/bB.svg','./pieces/cburnett/bN.svg','./pieces/cburnett/bP.svg'];
 self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(ASSETS)}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(keys){return Promise.all(keys.filter(function(k){return k!==CACHE}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
