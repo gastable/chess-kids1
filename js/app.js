@@ -70,7 +70,7 @@ document.getElementById('catalogNextPuzzle').onclick=function(){document.getElem
 document.getElementById('catalogPrev').onclick=function(){if(catPage>0){catPage--;renderCatalog()}};
 document.getElementById('catalogNext').onclick=function(){if(catPage<catUnits.length-1){catPage++;renderCatalog()}};
 document.getElementById('catalogClose').onclick=function(){document.getElementById('catalogModal').hidden=true};
-if('serviceWorker' in navigator&&location.protocol=='https:')navigator.serviceWorker.register('./sw.js');
+if('serviceWorker' in navigator&&location.protocol=='https:')navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
 render();
 
 var parentStage='pin';
