@@ -18,7 +18,7 @@ d.onclick=function(){clickSq(this.dataset.sq)};b.appendChild(d);}
 document.getElementById('title').textContent=t('西洋棋戰術道場','Chess Tactics Studio');
 document.getElementById('langBtn').textContent=lang=='zh'?'EN':'繁中';
 document.getElementById('xp').textContent='XP '+xp+' · '+t('悔棋','Undos')+' '+((mode=='game'&&playMode=='two')?t('不限','∞'):undosLeft);
-document.getElementById('puzzleBtn').textContent=t('謎題','Puzzles');
+document.getElementById('attackBtn').textContent=t('進攻謎題','Attack Puzzles');document.getElementById('defenseBtn').textContent=t('防守謎題','Defense Puzzles');
 document.getElementById('newBtn').textContent=t('新對局','New Game');document.getElementById('undoBtn').textContent=t('悔棋','Undo');document.getElementById('hintBtn').textContent=t('提示','Hint');document.getElementById('parentBtn').textContent=t('家長區','Parent');
 var mb={white:'modeWhiteBtn',black:'modeBlackBtn',two:'modeTwoBtn'};for(var k in mb){var e=document.getElementById(mb[k]);e.textContent=k=='two'?t('雙人對戰','2 Players'):k=='black'?t('單人執黑','Play Black'):t('單人執白','Play White');e.className=(mode=='game'&&playMode==k)?'active':''}
 if(!document.getElementById('catalogModal').hidden)renderCatalog();
@@ -51,24 +51,26 @@ undosLeft--;var undone=0;while(game.history().length){var m=game.undo();if(m&&m.
 render()};document.getElementById('level').onchange=function(){undosLeft=parseInt(this.value);render()};
 document.getElementById('hintBtn').onclick=function(){if(mode=='puzzle'&&puzzle&&pStep<puzzle.solution.length){hintSq=puzzle.solution[pStep].slice(0,2);flashMsg=t('提示：框起來的棋子先走','Hint: move the outlined piece');render();return}if(mode=='game'&&humanTurn()&&!game.game_over()){var ms=game.moves({verbose:true});if(ms.length){selected=ms[0].from;hintSq=ms[0].from;flashMsg=t('提示：','Hint: ')+ms[0].from+' → '+ms[0].to;render()}}};
 document.getElementById('langBtn').onclick=function(){lang=lang=='zh'?'en':'zh';localStorage.setItem('chess_lang',lang);render()};
-var pIdx=0,pStep=0,pWrong=0,curP=-1,catPage=0;var allP=[],catUnits=[];
-if(window.CHESS_CURRICULUM)CHESS_CURRICULUM.forEach(function(u){var items=[];u.lessons.forEach(function(l){l.steps.forEach(function(st){if(st.solution.length){st._idx=allP.length;st._unit=catUnits.length;allP.push(st);items.push(st)}})});catUnits.push({title:u.title,items:items})});
+var pIdx=0,pStep=0,pWrong=0,curP=-1,catPage=0,catCat='attack';var allP=[],catUnits=[],catLists={attack:[],defense:[]};
+if(window.CHESS_CURRICULUM)CHESS_CURRICULUM.forEach(function(u){var items=[];u.lessons.forEach(function(l){l.steps.forEach(function(st){if(st.solution.length){st._idx=allP.length;st._unit=catUnits.length;allP.push(st);items.push(st)}})});var cat=/^防守/.test(u.title.zh)?'defense':'attack';var unit={title:u.title,items:items,cat:cat,catPage:catLists[cat].length};catUnits.push(unit);catLists[cat].push(unit)});
 function startPuzzle(i){botSeq++;mode='puzzle';curP=i;puzzle=allP[i];pIdx=i+1;pStep=0;pWrong=0;flashMsg='';hintSq=null;puzzle.zh=puzzle.title.zh;puzzle.en=puzzle.title.en;puzzle.sol=puzzle.solution[0];game.load(puzzle.fen);selected=null;saveProgress();render()}
 function finishPuzzle(){var first=!solvedSet[puzzle.id];if(first){solvedSet[puzzle.id]=1;xp+=10;localStorage.setItem('chess_xp',xp)}pIdx=curP+1;saveProgress();flashMsg=first?t('解完了！+10 XP','Solved! +10 XP'):t('解完了！已解過，不加 XP','Solved! Already solved, no XP');mode='game';game.reset();selected=null;hintSq=null;if(botTurn())setTimeout(bot,300)}
 (function(){var sc=parseInt(localStorage.getItem('chess_cur'));if(!isNaN(sc)&&sc>=0&&sc<allP.length){curP=sc;pIdx=sc+1}})();
 
-function renderCatalog(){var u=catUnits[catPage];if(!u)return;document.getElementById('catalogTitle').textContent=t('謎題目錄','Puzzle List');
-document.getElementById('catalogUnit').textContent=t('第'+(catPage+1)+'單元 ','Unit '+(catPage+1)+' ')+t(u.title.zh,u.title.en)+(lang=='zh'?'（'+u.items.length+'題）':' ('+u.items.length+' puzzles)');
+function renderCatalog(){var unitsList=catLists[catCat];var u=unitsList[catPage];if(!u)return;document.getElementById('catalogTitle').textContent=catCat=='defense'?t('防守謎題目錄','Defense Puzzles'):t('進攻謎題目錄','Attack Puzzles');
+document.getElementById('catalogUnit').textContent=t(u.title.zh,u.title.en)+(lang=='zh'?'（'+u.items.length+'題）':' ('+u.items.length+' puzzles)');
 var list=document.getElementById('catalogList');list.innerHTML='';
 u.items.forEach(function(st){var b=document.createElement('button');var ttl=t(st.title.zh,st.title.en);var generic=/^第\d+題$/.test(ttl)||/^Puzzle \d+$/.test(ttl);b.textContent=(solvedSet[st.id]?'✓ ':'')+(generic?ttl:(st._idx+1)+'. '+ttl);if(st._idx==curP)b.className='cur';b.onclick=function(){document.getElementById('catalogModal').hidden=true;startPuzzle(st._idx)};list.appendChild(b)});
-document.getElementById('catalogPage').textContent=(catPage+1)+' / '+catUnits.length;
+document.getElementById('catalogPage').textContent=(catPage+1)+' / '+unitsList.length;
 var prev=document.getElementById('catalogPrev'),next=document.getElementById('catalogNext');
-prev.textContent=t('上一頁','Prev');next.textContent=t('下一頁','Next');prev.disabled=catPage<=0;next.disabled=catPage>=catUnits.length-1;
+prev.textContent=t('上一頁','Prev');next.textContent=t('下一頁','Next');prev.disabled=catPage<=0;next.disabled=catPage>=unitsList.length-1;
 document.getElementById('catalogNextPuzzle').textContent=t('下一題','Next Puzzle');document.getElementById('catalogClose').textContent=t('關閉','Close')}
-document.getElementById('puzzleBtn').onclick=function(){if(curP>=0&&allP[curP])catPage=allP[curP]._unit;document.getElementById('catalogModal').hidden=false;renderCatalog()};
-document.getElementById('catalogNextPuzzle').onclick=function(){document.getElementById('catalogModal').hidden=true;if(allP.length)startPuzzle(pIdx%allP.length)};
+function openCatalog(cat){catCat=cat;catPage=0;if(curP>=0&&allP[curP]){var cu=catUnits[allP[curP]._unit];if(cu&&cu.cat==cat)catPage=cu.catPage}document.getElementById('catalogModal').hidden=false;renderCatalog()}
+document.getElementById('attackBtn').onclick=function(){openCatalog('attack')};
+document.getElementById('defenseBtn').onclick=function(){openCatalog('defense')};
+document.getElementById('catalogNextPuzzle').onclick=function(){document.getElementById('catalogModal').hidden=true;var idxs=[];catLists[catCat].forEach(function(u){u.items.forEach(function(st){idxs.push(st._idx)})});if(!idxs.length)return;var nxt=idxs[0];for(var i=0;i<idxs.length;i++){if(idxs[i]>curP){nxt=idxs[i];break}}startPuzzle(nxt)};
 document.getElementById('catalogPrev').onclick=function(){if(catPage>0){catPage--;renderCatalog()}};
-document.getElementById('catalogNext').onclick=function(){if(catPage<catUnits.length-1){catPage++;renderCatalog()}};
+document.getElementById('catalogNext').onclick=function(){if(catPage<catLists[catCat].length-1){catPage++;renderCatalog()}};
 document.getElementById('catalogClose').onclick=function(){document.getElementById('catalogModal').hidden=true};
 if('serviceWorker' in navigator&&location.protocol=='https:')navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
 render();
