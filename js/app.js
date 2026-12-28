@@ -15,7 +15,7 @@ function serialOf(st){return (st._cat=='defense'?'D':'A')+('00'+st._serial).slic
 function puzzleLabel(st){var ttl=t(st.title.zh,st.title.en);var generic=/^第\d+題$/.test(ttl)||/^Puzzle \d+$/.test(ttl);return generic?serialOf(st):serialOf(st)+' '+ttl}
 function nextPuzzleIdx(cat,cur){var idxs=[];catLists[cat].forEach(function(u){u.items.forEach(function(st){idxs.push(st._idx)})});if(!idxs.length)return -1;for(var i=0;i<idxs.length;i++){if(idxs[i]>cur)return idxs[i]}return idxs[0]}
 function levelLocked(){return mode=='game'&&playMode!='two'&&game.history().length>0&&!game.game_over()}
-function maybeAwardXp(){if(mode!='game'||playMode=='two'||xpAwarded||!game.in_checkmate())return;var winner=game.turn()=='w'?'b':'w';var pc=playMode=='black'?'b':'w';if(winner!=pc)return;xpAwarded=true;lastWinXp=heroOn?heroWinXp(gameLevel):gameLevel*10;xp+=lastWinXp;localStorage.setItem('chess_xp',xp);if(heroOn){heroSyncXp();heroCheckQuests();heroSave()}}
+function maybeAwardXp(){if(mode!='game'||playMode=='two'||xpAwarded||!game.in_checkmate())return;var winner=game.turn()=='w'?'b':'w';var pc=playMode=='black'?'b':'w';if(winner!=pc)return;xpAwarded=true;lastWinXp=heroOn?heroWinXp(gameLevel):gameLevel*10;xp+=lastWinXp;localStorage.setItem('chess_xp',xp);if(heroOn){heroSyncXp();rewardPush(lastWinXp,'贏了 Lv.'+gameLevel+'！','Beat Lv.'+gameLevel+'!');heroCheckQuests();heroSave()}}
 function humanTurn(){return mode=='puzzle'||playMode=='two'||(playMode=='white'&&game.turn()=='w')||(playMode=='black'&&game.turn()=='b')}
 function botTurn(){return mode=='game'&&((playMode=='white'&&game.turn()=='b')||(playMode=='black'&&game.turn()=='w'))}
 function modeLabel(){return playMode=='two'?t('雙人對戰','2 Players'):playMode=='black'?t('單人執黑','Play Black'):t('單人執白','Play White')}
@@ -33,7 +33,7 @@ document.getElementById('attackBtn').textContent=t('進攻謎題','Attack Puzzle
 document.getElementById('newBtn').textContent=t('新對局','New Game');document.getElementById('undoBtn').textContent=t('悔棋','Undo');var _hb=document.getElementById('hintBtn');if(mode=='puzzle'){_hb.textContent=t('提示（剩 '+hintLeft()+'）','Hint ('+hintLeft()+' left)');_hb.disabled=hintLeft()<=0}else{_hb.textContent=t('提示','Hint');_hb.disabled=false}document.getElementById('parentBtn').textContent=t('家長區','Parent');if(heroOn){document.getElementById('heroBtn').innerHTML=t('英雄','Hero')+' '+COIN+hero.coins+' '+t('金幣','coins');heroRenderStage()}
 var mb={white:'modeWhiteBtn',black:'modeBlackBtn',two:'modeTwoBtn'};for(var k in mb){var e=document.getElementById(mb[k]);e.textContent=k=='two'?t('雙人對戰','2 Players'):k=='black'?t('單人執黑','Play Black'):t('單人執白','Play White');e.className=(mode=='game'&&playMode==k)?'active':''}
 document.getElementById('level').disabled=levelLocked();
-if(!document.getElementById('solvedModal').hidden){document.getElementById('solvedTitle').textContent=t('成功解題！','Puzzle Solved!');document.getElementById('solvedMsg').innerHTML=(puzzle?puzzleLabel(puzzle)+' · ':'')+(solvedFirst?t('+'+lastPuzzleReward+' XP +'+lastPuzzleReward+' '+COIN+(hintUsed>0?'（用提示，獎勵減半）':''),'+'+lastPuzzleReward+' XP +'+lastPuzzleReward+' coins'+(hintUsed>0?' (hint used, reward halved)':'')):(hintUsed>0?t('已解過，用提示無金幣','Already solved, no coin with hint'):t('已解過，+1 '+COIN,'Already solved, +1 coin')));document.getElementById('solvedNextBtn').textContent=t('下一題','Next Puzzle');document.getElementById('solvedHomeBtn').textContent=t('回首頁','Home')}
+if(!document.getElementById('solvedModal').hidden){document.getElementById('solvedTitle').textContent=t('成功解題！','Puzzle Solved!');document.getElementById('solvedCoins').textContent=lastPuzzleCoins>0?('+'+lastPuzzleCoins+' '+t('金幣','coins')):'';var _xpLine=solvedFirst?('+'+lastPuzzleReward+' XP'):t('已解過','Already solved');var _det=lastPuzzleDetail.map(function(i2){return t(i2.zh,i2.en)+' +'+i2.n}).join('<br>');document.getElementById('solvedMsg').innerHTML=(puzzle?puzzleLabel(puzzle)+' · ':'')+_xpLine+(_det?'<br>'+_det:'')+(lastPuzzleCoins<=0&&hintUsed>0?'<br>'+t('用提示，無金幣','Hint used, no coins'):'');document.getElementById('solvedTotal').textContent=rewardTotalText();document.getElementById('solvedNextBtn').textContent=t('下一題','Next Puzzle');document.getElementById('solvedHomeBtn').textContent=t('回首頁','Home')}
 if(!document.getElementById('catalogModal').hidden)renderCatalog();
 if(heroOn)heroOnGameEnd();var s='';if(flashMsg)s=flashMsg;else if(mode=='puzzle')s=puzzle?puzzleLabel(puzzle):'';
 else if(game.in_checkmate())s=modeLabel()+' · '+t('將殺！'+(game.turn()=='w'?'黑方勝':'白方勝'),'Checkmate! '+(game.turn()=='w'?'Black wins':'White wins'))+(xpAwarded?' +'+lastWinXp+' XP'+(heroOn?' +'+lastWinXp+' '+COIN:''):'');
@@ -89,7 +89,8 @@ document.getElementById('langBtn').onclick=function(){lang=lang=='zh'?'en':'zh';
 var pIdx=0,pStep=0,pWrong=0,curP=-1,catPage=0,catCat='attack';var allP=[],catUnits=[],catLists={attack:[],defense:[]};
 if(window.CHESS_CURRICULUM)CHESS_CURRICULUM.forEach(function(u){var items=[];var cat=/^防守/.test(u.title.zh)?'defense':'attack';u.lessons.forEach(function(l){l.steps.forEach(function(st){if(st.solution.length){st._idx=allP.length;st._unit=catUnits.length;st._cat=cat;st._serial=catLists[cat].reduce(function(n,uu){return n+uu.items.length},0)+items.length+1;allP.push(st);items.push(st)}})});var unit={title:u.title,items:items,cat:cat,catPage:catLists[cat].length};catUnits.push(unit);catLists[cat].push(unit)});
 function startPuzzle(i){botSeq++;if(allP[i]){var _u=catUnits[allP[i]._unit];if(_u){catCat=_u.cat;catPage=_u.catPage;saveCatPage()}}document.getElementById('solvedModal').hidden=true;mode='puzzle';curP=i;puzzle=allP[i];pIdx=i+1;pStep=0;pWrong=0;hintUsed=0;hintLimit=hintLimitForLevel(document.getElementById('level').value);flashMsg='';hintSq=null;puzzle.zh=puzzle.title.zh;puzzle.en=puzzle.title.en;puzzle.sol=puzzle.solution[0];game.load(puzzle.fen);selected=null;saveProgress();render()}
-function finishPuzzle(){solvedFirst=!solvedSet[puzzle.id];lastPuzzleReward=hintUsed>0?5:10;if(solvedFirst){solvedSet[puzzle.id]=1;xp+=lastPuzzleReward;localStorage.setItem('chess_xp',xp)}if(heroOn)heroOnPuzzleSolved(solvedFirst,hintUsed>0);pIdx=curP+1;saveProgress();flashMsg='';selected=null;hintSq=null;document.getElementById('solvedModal').hidden=false;render()}
+var lastPuzzleCoins=0,lastPuzzleDetail=[];
+function finishPuzzle(){var _cb=heroOn?hero.coins:0;solvedFirst=!solvedSet[puzzle.id];lastPuzzleReward=hintUsed>0?5:10;if(solvedFirst){solvedSet[puzzle.id]=1;xp+=lastPuzzleReward;localStorage.setItem('chess_xp',xp)}if(solvedFirst)rewardPush(lastPuzzleReward,hintUsed>0?'解題（用提示，獎勵減半）':'解題',hintUsed>0?'Puzzle (hint used, reward halved)':'Puzzle');if(heroOn)heroOnPuzzleSolved(solvedFirst,hintUsed>0);lastPuzzleCoins=(heroOn?hero.coins:0)-_cb;lastPuzzleDetail=rewardQueue;rewardQueue=[];pIdx=curP+1;saveProgress();flashMsg='';selected=null;hintSq=null;document.getElementById('solvedModal').hidden=false;render()}
 document.getElementById('solvedNextBtn').onclick=function(){var cat=puzzle?puzzle._cat:'attack';var nxt=nextPuzzleIdx(cat,curP);if(nxt>=0)startPuzzle(nxt)};
 document.getElementById('solvedHomeBtn').onclick=function(){document.getElementById('solvedModal').hidden=true;mode='game';game.reset();selected=null;hintSq=null;flashMsg='';xpAwarded=false;gameCounted=false;gameLevel=parseInt(document.getElementById('level').value)||1;undosLeft=gameLevel;render();if(botTurn()&&!game.game_over())setTimeout(bot,300)};
 (function(){var sc=parseInt(localStorage.getItem('chess_cur'));if(!isNaN(sc)&&sc>=0&&sc<allP.length){curP=sc;pIdx=sc+1}})();
@@ -124,7 +125,7 @@ if(heroOn){if(o.hero&&typeof o.hero.coins=='number'){hero=o.hero;var hd=heroDefa
 parentEl('exportBtn').onclick=function(){var data=JSON.stringify({xp:xp,lang:lang,solved:Object.keys(solvedSet),cur:curP,hero:heroOn?hero:undefined,timelock:{enabled:lockCfg.enabled,start:lockCfg.start,end:lockCfg.end},spell:spell});parentEl('importText').value=data;parentEl('importText').hidden=false;parentEl('parentMsg').textContent=t('備份 JSON 已顯示，也會下載檔案','Backup JSON shown and downloaded');var a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(data);a.download='chess-progress.json';document.body.appendChild(a);a.click();a.remove();};
 parentEl('importBtn').onclick=function(){parentStage='import';parentEl('parentActions').hidden=true;parentEl('parentSettings').hidden=true;parentEl('importText').value='';parentEl('importText').hidden=false;parentEl('parentOk').hidden=false;parentEl('parentMsg').textContent=t('貼上備份 JSON 後按確定','Paste backup JSON, then OK')};
 parentEl('resetBtn').onclick=function(){parentStage='reset';parentEl('parentActions').hidden=true;parentEl('parentSettings').hidden=true;parentEl('parentOk').hidden=false;parentEl('parentMsg').textContent=t('確定重置進度？按確定執行','Reset progress? Press OK to confirm')};
-parentEl('applyProgressBtn').onclick=function(){xp=Math.max(0,parseInt(parentEl('parentXp').value)||0);var n=parseInt(parentEl('parentSolved').value)||0;n=Math.max(0,Math.min(allP.length,n));solvedSet={};for(var i=0;i<n;i++)solvedSet[allP[i].id]=1;curP=n>0?n-1:-1;pIdx=n;localStorage.setItem('chess_xp',xp);saveProgress();if(heroOn){heroSyncXp();heroCheckQuests();heroSave()}parentEl('parentXp').value=xp;parentEl('parentSolved').value=n;parentEl('parentMsg').textContent=t('已套用：XP '+xp+'，已解 '+n+' 題','Applied: XP '+xp+', solved '+n);render()};
+parentEl('applyProgressBtn').onclick=function(){xp=Math.max(0,parseInt(parentEl('parentXp').value)||0);var n=parseInt(parentEl('parentSolved').value)||0;n=Math.max(0,Math.min(allP.length,n));solvedSet={};for(var i=0;i<n;i++)solvedSet[allP[i].id]=1;curP=n>0?n-1:-1;pIdx=n;localStorage.setItem('chess_xp',xp);saveProgress();if(heroOn){heroSyncXp();heroCheckQuests();rewardQueue=[];heroSave()}parentEl('parentXp').value=xp;parentEl('parentSolved').value=n;parentEl('parentMsg').textContent=t('已套用：XP '+xp+'，已解 '+n+' 題','Applied: XP '+xp+', solved '+n);render()};
 
 // ===== Hero equipment system (purely cosmetic) =====
 var heroOn=typeof HERO_ITEMS!='undefined';
@@ -168,7 +169,23 @@ function heroDailyReset(){
  }
 }
 function heroSyncXp(){if(!heroOn)return;if(xp>hero.convertedXp)hero.coins+=xp-hero.convertedXp;hero.convertedXp=xp}
-function heroAddCoins(n){if(!heroOn||!n)return;hero.coins+=n;heroSave()}
+function heroAddCoins(n,zh,en){if(!heroOn||!n)return;hero.coins+=n;heroSave();if(zh)rewardPush(n,zh,en)}
+var rewardQueue=[],rewardOnClose=null;
+function rewardPush(n,zh,en){if(n>0)rewardQueue.push({n:n,zh:zh,en:en||zh})}
+function rewardTotalText(){return t('目前金幣 ','Coins: ')+(heroOn?hero.coins:0).toLocaleString()}
+function rewardFlush(onClose){
+ if(!rewardQueue.length){if(onClose)onClose();return}
+ var items=rewardQueue;rewardQueue=[];rewardOnClose=onClose||null;
+ var total=items.reduce(function(a,i){return a+i.n},0);
+ var m=document.getElementById('rewardModal');if(!m){if(rewardOnClose){var f=rewardOnClose;rewardOnClose=null;f()}return}
+ document.getElementById('rewardAmt').textContent='+'+total+' '+t('金幣','coins');
+ document.getElementById('rewardReason').innerHTML=items.map(function(i){return t(i.zh,i.en)+' +'+i.n}).join('<br>');
+ document.getElementById('rewardTotal').textContent=rewardTotalText();
+ document.getElementById('rewardHint').textContent=t('點一下繼續','Tap to continue');
+ m.hidden=false;
+}
+function rewardClose(){var m=document.getElementById('rewardModal');if(m)m.hidden=true;var f=rewardOnClose;rewardOnClose=null;if(f)f()}
+if(typeof document!=='undefined'&&document.getElementById('rewardModal'))document.getElementById('rewardModal').onclick=rewardClose;
 function heroItem(id){for(var i=0;i<HERO_ITEMS.length;i++)if(HERO_ITEMS[i].id==id)return HERO_ITEMS[i];return null}
 function heroUnlocked(it){
  if(it.reqLevel&&hero.bestLevel<it.reqLevel)return false;
@@ -198,13 +215,13 @@ function heroCheckQuests(){
  HERO_QUESTS.concat(HERO_MILESTONES).forEach(function(q){
   if(hero.claimed.indexOf(q.id)>=0)return;
   var m=q.check.match(/(\w+)>=(\d+)/);
-  if(m&&stats[m[1]]>=parseInt(m[2])){hero.claimed.push(q.id);hero.coins+=q.coins;msgs.push(t(q.zh,q.en)+' +'+q.coins+' '+COIN)}
+  if(m&&stats[m[1]]>=parseInt(m[2])){hero.claimed.push(q.id);hero.coins+=q.coins;msgs.push(t(q.zh,q.en)+' +'+q.coins+' '+COIN);rewardPush(q.coins,q.zh,q.en)}
  });
  // daily quests
  var dq=[{id:'d_solve3',coins:30,ok:hero.daily.solved>=3,zh:'今日解 3 題',en:'Solve 3 puzzles today'},
          {id:'d_game1',coins:20,ok:hero.daily.games>=1,zh:'今日下完 1 局',en:'Finish 1 game today'}];
  dq.forEach(function(q){
-  if(q.ok&&hero.daily.claimed.indexOf(q.id)<0){hero.daily.claimed.push(q.id);hero.coins+=q.coins;msgs.push(t(q.zh,q.en)+' +'+q.coins+' '+COIN)}
+  if(q.ok&&hero.daily.claimed.indexOf(q.id)<0){hero.daily.claimed.push(q.id);hero.coins+=q.coins;msgs.push(t(q.zh,q.en)+' +'+q.coins+' '+COIN);rewardPush(q.coins,q.zh,q.en)}
  });
  if(msgs.length){flashMsg=t('任務完成：','Quest: ')+msgs.join(' · ');heroSave()}
 }
@@ -213,8 +230,8 @@ function heroOnPuzzleSolved(first,usedHint){
  heroDailyReset();
  if(first){
   hero.daily.solved++;
-  if(!hero.daily.firstSolve){hero.daily.firstSolve=true;var _fb=usedHint?5:10;xp+=_fb;localStorage.setItem('chess_xp',xp);heroSyncXp();flashMsg=t('每日首解加倍 +'+_fb+' XP','Daily first solve bonus +'+_fb+' XP')}
- }else if(!usedHint)heroAddCoins(1);
+  if(!hero.daily.firstSolve){hero.daily.firstSolve=true;var _fb=usedHint?5:10;xp+=_fb;localStorage.setItem('chess_xp',xp);heroSyncXp();flashMsg=t('每日首解加倍 +'+_fb+' XP','Daily first solve bonus +'+_fb+' XP');rewardPush(_fb,'每日首解加倍','Daily first solve bonus')}
+ }else if(!usedHint)heroAddCoins(1,'重複解題','Puzzle again');
  heroSyncXp();heroCheckQuests();heroSave();
 }
 function heroWinXp(level){
@@ -236,8 +253,8 @@ function heroOnGameEnd(){
  if(!heroOn||gameCounted||mode!='game'||playMode=='two'||!game.game_over())return;
  gameCounted=true;heroDailyReset();
  hero.games++;hero.daily.games++;
- heroAddCoins(5);
- heroCheckQuests();heroSave();
+ heroAddCoins(5,'完成一局','Finished a game');
+ heroCheckQuests();heroSave();rewardFlush();
 }
 function heroStageHtml(equipped){
  var h='';
@@ -295,7 +312,7 @@ function heroRenderShop(){
     hero.coins-=it.price;hero.owned.push(it.id);hero.equipped[it.slot]=it.id;heroTryOn=null;
     flashMsg=t('買到 ','Bought ')+t(it.zh,it.en)+'！';
    }
-   heroSave();heroCheckQuests();heroRenderShop();render();
+   heroSave();heroCheckQuests();heroRenderShop();render();rewardFlush();
   };
   card.appendChild(btn);
   card.onclick=function(){heroTryOn=(heroTryOn==it.id)?null:it.id;heroRenderShop()};
@@ -504,7 +521,7 @@ function spellComplete(w,errors,practice){
  else{s.strengthen=false;var iv=[1,3,7,14][Math.min(s.stage,3)];s.due=spellAddDays(td,iv);s.stage=Math.min(s.stage+1,4)}
  spell.words[w]=s;
  var coins=0,reward=reward0;
- if(!practice&&spell.today<10){spell.today++;coins=reward;if(typeof heroAddCoins=='function')heroAddCoins(reward)}
+ if(!practice&&spell.today<10){spell.today++;coins=reward;if(typeof heroAddCoins=='function')heroAddCoins(reward,'拼對了！'+w.toUpperCase(),'Correct! '+w.toUpperCase())}
  spellSave();return coins;
 }
 // 字母池：單字字母＋干擾（新字/加強+2、複習+3）
@@ -571,7 +588,8 @@ function spellPick(c,btn){
    spellEl('spellMsg').textContent=coins>0
     ?t('太棒了！+'+coins+' 金幣','Great! +'+coins+' coins'):t('太棒了！','Great!');
    if(typeof render=='function')render();
-   setTimeout(function(){if(!spellEl('spellModal').hidden)spellOpen()},1400);
+   if(coins>0&&typeof rewardFlush=='function')rewardFlush(function(){if(!spellEl('spellModal').hidden)spellOpen()});
+   else setTimeout(function(){if(!spellEl('spellModal').hidden)spellOpen()},1400);
   }
  }else{spellErr++;btn.classList.add('shake');
   setTimeout(function(){btn.classList.remove('shake')},450)}
