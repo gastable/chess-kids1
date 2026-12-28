@@ -61,7 +61,7 @@ document.getElementById('hintBtn').onclick=function(){if(mode=='puzzle'&&puzzle&
 document.getElementById('langBtn').onclick=function(){lang=lang=='zh'?'en':'zh';localStorage.setItem('chess_lang',lang);render()};
 var pIdx=0,pStep=0,pWrong=0,curP=-1,catPage=0,catCat='attack';var allP=[],catUnits=[],catLists={attack:[],defense:[]};
 if(window.CHESS_CURRICULUM)CHESS_CURRICULUM.forEach(function(u){var items=[];var cat=/^防守/.test(u.title.zh)?'defense':'attack';u.lessons.forEach(function(l){l.steps.forEach(function(st){if(st.solution.length){st._idx=allP.length;st._unit=catUnits.length;st._cat=cat;st._serial=catLists[cat].reduce(function(n,uu){return n+uu.items.length},0)+items.length+1;allP.push(st);items.push(st)}})});var unit={title:u.title,items:items,cat:cat,catPage:catLists[cat].length};catUnits.push(unit);catLists[cat].push(unit)});
-function startPuzzle(i){botSeq++;document.getElementById('solvedModal').hidden=true;mode='puzzle';curP=i;puzzle=allP[i];pIdx=i+1;pStep=0;pWrong=0;flashMsg='';hintSq=null;puzzle.zh=puzzle.title.zh;puzzle.en=puzzle.title.en;puzzle.sol=puzzle.solution[0];game.load(puzzle.fen);selected=null;saveProgress();render()}
+function startPuzzle(i){botSeq++;if(allP[i]){var _u=catUnits[allP[i]._unit];if(_u){catCat=_u.cat;catPage=_u.catPage;saveCatPage()}}document.getElementById('solvedModal').hidden=true;mode='puzzle';curP=i;puzzle=allP[i];pIdx=i+1;pStep=0;pWrong=0;flashMsg='';hintSq=null;puzzle.zh=puzzle.title.zh;puzzle.en=puzzle.title.en;puzzle.sol=puzzle.solution[0];game.load(puzzle.fen);selected=null;saveProgress();render()}
 function finishPuzzle(){solvedFirst=!solvedSet[puzzle.id];if(solvedFirst){solvedSet[puzzle.id]=1;xp+=10;localStorage.setItem('chess_xp',xp)}if(heroOn)heroOnPuzzleSolved(solvedFirst);pIdx=curP+1;saveProgress();flashMsg='';selected=null;hintSq=null;document.getElementById('solvedModal').hidden=false;render()}
 document.getElementById('solvedNextBtn').onclick=function(){var cat=puzzle?puzzle._cat:'attack';var nxt=nextPuzzleIdx(cat,curP);if(nxt>=0)startPuzzle(nxt)};
 document.getElementById('solvedHomeBtn').onclick=function(){document.getElementById('solvedModal').hidden=true;mode='game';game.reset();selected=null;hintSq=null;flashMsg='';xpAwarded=false;gameCounted=false;gameLevel=parseInt(document.getElementById('level').value)||1;undosLeft=gameLevel;render();if(botTurn()&&!game.game_over())setTimeout(bot,300)};
@@ -75,12 +75,14 @@ document.getElementById('catalogPage').textContent=(catPage+1)+' / '+unitsList.l
 var prev=document.getElementById('catalogPrev'),next=document.getElementById('catalogNext');
 prev.textContent=t('上一頁','Prev');next.textContent=t('下一頁','Next');prev.disabled=catPage<=0;next.disabled=catPage>=unitsList.length-1;
 document.getElementById('catalogNextPuzzle').textContent=t('下一題','Next Puzzle');document.getElementById('catalogClose').textContent=t('關閉','Close')}
-function openCatalog(cat){catCat=cat;catPage=0;if(curP>=0&&allP[curP]){var cu=catUnits[allP[curP]._unit];if(cu&&cu.cat==cat)catPage=cu.catPage}document.getElementById('catalogModal').hidden=false;renderCatalog()}
+var catPages={attack:0,defense:0};try{var _cp=JSON.parse(localStorage.getItem('chess_catpage')||'{}');if(typeof _cp.attack=='number')catPages.attack=_cp.attack;if(typeof _cp.defense=='number')catPages.defense=_cp.defense}catch(e){}
+function saveCatPage(){catPages[catCat]=catPage;localStorage.setItem('chess_catpage',JSON.stringify(catPages))}
+function openCatalog(cat){catCat=cat;catPage=Math.max(0,Math.min(catLists[cat].length-1,catPages[cat]||0));document.getElementById('catalogModal').hidden=false;renderCatalog()}
 document.getElementById('attackBtn').onclick=function(){openCatalog('attack')};
 document.getElementById('defenseBtn').onclick=function(){openCatalog('defense')};
 document.getElementById('catalogNextPuzzle').onclick=function(){document.getElementById('catalogModal').hidden=true;var nxt=nextPuzzleIdx(catCat,curP);if(nxt>=0)startPuzzle(nxt)};
-document.getElementById('catalogPrev').onclick=function(){if(catPage>0){catPage--;renderCatalog()}};
-document.getElementById('catalogNext').onclick=function(){if(catPage<catLists[catCat].length-1){catPage++;renderCatalog()}};
+document.getElementById('catalogPrev').onclick=function(){if(catPage>0){catPage--;saveCatPage();renderCatalog()}};
+document.getElementById('catalogNext').onclick=function(){if(catPage<catLists[catCat].length-1){catPage++;saveCatPage();renderCatalog()}};
 document.getElementById('catalogClose').onclick=function(){document.getElementById('catalogModal').hidden=true};
 if('serviceWorker' in navigator&&location.protocol=='https:')navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
 render();
