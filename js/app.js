@@ -309,8 +309,7 @@ function heroRenderShop(){
    else if(owned){hero.equipped[it.slot]=it.id;heroTryOn=null}
    else{
     if(!heroUnlocked(it)||hero.coins<it.price)return;
-    hero.coins-=it.price;hero.owned.push(it.id);hero.equipped[it.slot]=it.id;heroTryOn=null;
-    flashMsg=t('買到 ','Bought ')+t(it.zh,it.en)+'！';
+    buyConfirm(it);return;
    }
    heroSave();heroCheckQuests();heroRenderShop();render();rewardFlush();
   };
@@ -611,3 +610,29 @@ function spellFillParent(){
   if(typeof parentEl=='function')parentEl('parentMsg').textContent=t('拼字遊戲：','Spelling game: ')+(spell.enabled?t('開啟','on'):t('關閉','off'))};
  spellRenderBtn();
 })();
+
+// 購買確認彈窗：確定才扣錢，取消不扣
+var buyPending=null;
+function buyConfirm(it){
+ buyPending=it;
+ var m=document.getElementById('buyModal');if(!m)return;
+ document.getElementById('buyTitle').textContent=t('確定購買？','Buy this?');
+ document.getElementById('buyImg').src='./hero/thumb_'+it.id+'.webp';
+ document.getElementById('buyName').textContent=t(it.zh,it.en);
+ document.getElementById('buyPrice').innerHTML=COIN+' '+it.price+' '+t('金幣','coins');
+ document.getElementById('buyAfter').textContent=t('買完剩 ','After buying: ')+(hero.coins-it.price).toLocaleString()+' '+t('金幣','coins');
+ document.getElementById('buyYes').textContent=t('確定購買','Buy');
+ document.getElementById('buyNo').textContent=t('取消','Cancel');
+ m.hidden=false;
+}
+function buyClose(){var m=document.getElementById('buyModal');if(m)m.hidden=true;buyPending=null}
+if(typeof document!=='undefined'&&document.getElementById('buyYes')){
+ document.getElementById('buyNo').onclick=buyClose;
+ document.getElementById('buyYes').onclick=function(){
+  var it=buyPending;buyClose();if(!it)return;
+  if(!heroUnlocked(it)||hero.coins<it.price||hero.owned.indexOf(it.id)>=0)return;
+  hero.coins-=it.price;hero.owned.push(it.id);hero.equipped[it.slot]=it.id;heroTryOn=null;
+  flashMsg=t('買到 ','Bought ')+t(it.zh,it.en)+'！';
+  heroSave();heroCheckQuests();heroRenderShop();render();rewardFlush();
+ };
+}
