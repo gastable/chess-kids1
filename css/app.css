@@ -110,3 +110,11 @@ button:disabled,select:disabled{opacity:.45}
 
 #xp,#heroCoins{font-weight:bold;color:#1F1206;font-size:clamp(15px,2.6vmin,20px)}
 #status{color:#1F1206;font-weight:bold}
+
+/* coin + lock icons (no emoji: e-ink/font safe, grayscale-distinguishable) */
+.coin{display:inline-block;width:1.05em;height:1.05em;border-radius:50%;vertical-align:-0.18em;margin:0 .08em;
+ background:radial-gradient(circle at 38% 34%,#FFE9A8 0 34%,#F2C230 55%,#C98F12 100%);
+ border:.11em solid #5B3A1A;box-shadow:inset 0 0 0 .09em #FFF3C4;position:relative}
+.coin::after{content:'\2605';position:absolute;left:50%;top:50%;transform:translate(-50%,-54%);
+ font-size:.62em;line-height:1;color:#5B3A1A}
+.lockIco{display:inline-block;width:1.05em;height:1.05em;vertical-align:-0.18em;margin:0 .08em}
