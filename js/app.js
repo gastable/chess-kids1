@@ -23,9 +23,9 @@ if(selected==sq)d.classList.add('sel');if(hintSq==sq)d.classList.add('hintSq');v
 d.onclick=function(){clickSq(this.dataset.sq)};b.appendChild(d);}
 document.getElementById('title').textContent=t('西洋棋戰術道場','Chess Tactics Studio');
 document.getElementById('langBtn').textContent=lang=='zh'?'EN':'繁中';
-document.getElementById('xp').textContent='XP '+xp+(heroOn?' · 🪙 '+hero.coins:'')+' · '+t('悔棋','Undos')+' '+((mode=='game'&&playMode=='two')?t('不限','∞'):undosLeft);
+document.getElementById('xp').textContent='XP '+xp+(heroOn?' · 🪙 '+hero.coins+' '+t('金幣','coins'):'')+' · '+t('悔棋','Undos')+' '+((mode=='game'&&playMode=='two')?t('不限','∞'):undosLeft);
 document.getElementById('attackBtn').textContent=t('進攻謎題','Attack Puzzles');document.getElementById('defenseBtn').textContent=t('防守謎題','Defense Puzzles');
-document.getElementById('newBtn').textContent=t('新對局','New Game');document.getElementById('undoBtn').textContent=t('悔棋','Undo');document.getElementById('hintBtn').textContent=t('提示','Hint');document.getElementById('parentBtn').textContent=t('家長區','Parent');if(heroOn){document.getElementById('heroBtn').textContent=t('英雄','Hero')+' 🪙'+hero.coins;heroRenderStage()}
+document.getElementById('newBtn').textContent=t('新對局','New Game');document.getElementById('undoBtn').textContent=t('悔棋','Undo');document.getElementById('hintBtn').textContent=t('提示','Hint');document.getElementById('parentBtn').textContent=t('家長區','Parent');if(heroOn){document.getElementById('heroBtn').textContent=t('英雄','Hero')+' 🪙'+hero.coins+' '+t('金幣','coins');heroRenderStage()}
 var mb={white:'modeWhiteBtn',black:'modeBlackBtn',two:'modeTwoBtn'};for(var k in mb){var e=document.getElementById(mb[k]);e.textContent=k=='two'?t('雙人對戰','2 Players'):k=='black'?t('單人執黑','Play Black'):t('單人執白','Play White');e.className=(mode=='game'&&playMode==k)?'active':''}
 document.getElementById('level').disabled=levelLocked();
 if(!document.getElementById('solvedModal').hidden){document.getElementById('solvedTitle').textContent=t('成功解題！','Puzzle Solved!');document.getElementById('solvedMsg').textContent=(puzzle?puzzleLabel(puzzle)+' · ':'')+(solvedFirst?t('+10 XP +10 🪙','+10 XP +10 coins'):t('已解過，+1 🪙','Already solved, +1 coin'));document.getElementById('solvedNextBtn').textContent=t('下一題','Next Puzzle');document.getElementById('solvedHomeBtn').textContent=t('回首頁','Home')}
@@ -93,7 +93,7 @@ function closeParent(){parentEl('parentModal').hidden=true;parentStage='pin';par
 document.getElementById('parentBtn').onclick=function(){parentStage='pin';parentEl('parentTitle').textContent=t('家長區','Parent Area');parentEl('parentMsg').textContent=t('輸入家長 PIN','Enter parent PIN');parentEl('exportBtn').textContent=t('匯出進度','Export');parentEl('importBtn').textContent=t('匯入進度','Import');parentEl('resetBtn').textContent=t('重置進度','Reset');parentEl('parentOk').textContent=t('確定','OK');parentEl('parentClose').textContent=t('關閉','Close');parentEl('parentXpLabel').textContent=t('設定 XP','Set XP');parentEl('parentSolvedLabel').textContent=t('設定已解題數（全球題數）','Set solved count (global)');parentEl('applyProgressBtn').textContent=t('套用','Apply');parentEl('parentXp').value=xp;parentEl('parentSolved').value=solvedCount();parentEl('parentModal').hidden=false;parentEl('parentPin').focus()};
 parentEl('parentClose').onclick=closeParent;
 parentEl('parentOk').onclick=function(){if(parentStage=='pin'){if(parentEl('parentPin').value!='1228'){parentEl('parentMsg').textContent=t('PIN 錯誤','Wrong PIN');return}parentStage='menu';parentEl('parentPin').hidden=true;parentEl('parentActions').hidden=false;parentEl('parentSettings').hidden=false;parentEl('parentXp').value=xp;parentEl('parentSolved').value=solvedCount();parentEl('parentOk').hidden=true;parentEl('parentMsg').textContent=t('選擇操作','Choose an action');}else if(parentStage=='import'){try{var o=JSON.parse(parentEl('importText').value);xp=Math.max(0,parseInt(o.xp)||0);lang=o.lang=='en'?'en':'zh';solvedSet={};if(Array.isArray(o.solved))o.solved.forEach(function(id){if(allP.some(function(st){return st.id==id}))solvedSet[id]=1});var ic=parseInt(o.cur);curP=(!isNaN(ic)&&ic>=0&&ic<allP.length)?ic:-1;pIdx=curP+1;localStorage.setItem('chess_xp',xp);localStorage.setItem('chess_lang',lang);saveProgress();
-if(heroOn){if(o.hero&&typeof o.hero.coins=='number'){hero=o.hero;var hd=heroDefault();for(var hk in hd)if(hero[hk]==undefined)hero[hk]=hd[hk];heroDailyReset();heroSyncXp()}else{hero.coins=xp;hero.convertedXp=xp}heroSave()}parentEl('parentXp').value=xp;parentEl('parentSolved').value=solvedCount();render();parentEl('parentMsg').textContent=t('匯入完成','Imported');parentStage='menu';parentEl('importText').hidden=true;parentEl('parentActions').hidden=false;parentEl('parentSettings').hidden=false;parentEl('parentOk').hidden=true;}catch(e){parentEl('parentMsg').textContent=t('格式錯誤','Invalid format')}}else if(parentStage=='reset'){xp=0;solvedSet={};curP=-1;pIdx=0;localStorage.setItem('chess_xp',0);saveProgress();if(heroOn){hero=heroDefault();heroDailyReset();heroSave()}parentEl('parentXp').value=0;parentEl('parentSolved').value=0;render();parentEl('parentMsg').textContent=t('已重置','Reset complete');parentStage='menu';parentEl('parentActions').hidden=false;parentEl('parentSettings').hidden=false;parentEl('parentOk').hidden=true;}};
+if(heroOn){if(o.hero&&typeof o.hero.coins=='number'){hero=o.hero;var hd=heroDefault();for(var hk in hd)if(hero[hk]==undefined)hero[hk]=hd[hk];heroMigrate();heroDailyReset();heroSyncXp()}else{hero.coins=xp;hero.convertedXp=xp}heroSave()}parentEl('parentXp').value=xp;parentEl('parentSolved').value=solvedCount();render();parentEl('parentMsg').textContent=t('匯入完成','Imported');parentStage='menu';parentEl('importText').hidden=true;parentEl('parentActions').hidden=false;parentEl('parentSettings').hidden=false;parentEl('parentOk').hidden=true;}catch(e){parentEl('parentMsg').textContent=t('格式錯誤','Invalid format')}}else if(parentStage=='reset'){xp=0;solvedSet={};curP=-1;pIdx=0;localStorage.setItem('chess_xp',0);saveProgress();if(heroOn){hero=heroDefault();heroDailyReset();heroSave()}parentEl('parentXp').value=0;parentEl('parentSolved').value=0;render();parentEl('parentMsg').textContent=t('已重置','Reset complete');parentStage='menu';parentEl('parentActions').hidden=false;parentEl('parentSettings').hidden=false;parentEl('parentOk').hidden=true;}};
 parentEl('exportBtn').onclick=function(){var data=JSON.stringify({xp:xp,lang:lang,solved:Object.keys(solvedSet),cur:curP,hero:heroOn?hero:undefined});parentEl('importText').value=data;parentEl('importText').hidden=false;parentEl('parentMsg').textContent=t('備份 JSON 已顯示，也會下載檔案','Backup JSON shown and downloaded');var a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(data);a.download='chess-progress.json';document.body.appendChild(a);a.click();a.remove();};
 parentEl('importBtn').onclick=function(){parentStage='import';parentEl('parentActions').hidden=true;parentEl('parentSettings').hidden=true;parentEl('importText').value='';parentEl('importText').hidden=false;parentEl('parentOk').hidden=false;parentEl('parentMsg').textContent=t('貼上備份 JSON 後按確定','Paste backup JSON, then OK')};
 parentEl('resetBtn').onclick=function(){parentStage='reset';parentEl('parentActions').hidden=true;parentEl('parentSettings').hidden=true;parentEl('parentOk').hidden=false;parentEl('parentMsg').textContent=t('確定重置進度？按確定執行','Reset progress? Press OK to confirm')};
@@ -103,14 +103,31 @@ parentEl('applyProgressBtn').onclick=function(){xp=Math.max(0,parseInt(parentEl(
 var heroOn=typeof HERO_ITEMS!='undefined';
 var hero=null,heroFilter='all',heroTryOn=null,lastWinXp=0,gameCounted=false;
 function heroToday(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
-function heroDefault(){return{coins:0,convertedXp:0,owned:[],equipped:{},bestLevel:0,games:0,wins:0,winsByDay:{},daily:{date:'',solved:0,games:0,firstSolve:false,firstWin:false,claimed:[]},claimed:[],streak:{last:'',count:0}}}
+function heroDefault(){return{coins:0,convertedXp:0,owned:[],equipped:{},capeRefunded:false,bestLevel:0,games:0,wins:0,winsByDay:{},daily:{date:'',solved:0,games:0,firstSolve:false,firstWin:false,claimed:[]},claimed:[],streak:{last:'',count:0}}}
 function heroSave(){if(heroOn)localStorage.setItem('chess_hero',JSON.stringify(hero))}
 function heroLoad(){
  if(!heroOn)return;
  try{hero=JSON.parse(localStorage.getItem('chess_hero')||'null')}catch(e){hero=null}
  if(!hero||typeof hero.coins!='number'){hero=heroDefault();hero.coins=xp;hero.convertedXp=xp}
  var d=heroDefault();for(var k in d)if(hero[k]==undefined)hero[k]=d[k];
- heroDailyReset();heroSyncXp();heroSave();
+ heroMigrate();heroDailyReset();heroSyncXp();heroSave();
+}
+function heroMigrate(){
+ if(!heroOn||!hero)return;
+ if(!hero.capeRefunded){
+  var refund=0;
+  ['cape_red','cape_star'].forEach(function(id){
+   if(hero.owned.indexOf(id)>=0)refund+=HERO_CAPE_REFUND[id];
+   hero.owned=hero.owned.filter(function(x){return x!=id});
+   if(hero.equipped.cape==id)delete hero.equipped.cape;
+  });
+  hero.coins+=refund;hero.capeRefunded=true;
+ }
+ delete hero.equipped.cape;
+ hero.owned=hero.owned.filter(function(id){return !!heroItem(id)});
+ ['right','left','head','body','pet'].forEach(function(s){
+  if(hero.equipped[s]&&(!heroItem(hero.equipped[s])||heroItem(hero.equipped[s]).slot!=s))delete hero.equipped[s];
+ });
 }
 function heroDailyReset(){
  var today=heroToday();
@@ -141,9 +158,12 @@ function heroTitles(){
  HERO_SETS.forEach(function(s){if(s.items.every(function(id){return hero.owned.indexOf(id)>=0}))out.push(t(s.zh,s.en))});
  return out;
 }
-function heroAuraOn(equipped){
- return HERO_SETS.some(function(s){return s.items.every(function(id){var it=heroItem(id);return equipped[it.slot]==id})});
+function heroAuraRoute(equipped){
+ for(var i=0;i<HERO_SETS.length;i++){var s=HERO_SETS[i];
+  if(s.items.every(function(id){var it=heroItem(id);return equipped[it.slot]==id}))return s.route}
+ return null;
 }
+function heroAuraOn(equipped){return !!heroAuraRoute(equipped)}
 function heroCheckQuests(){
  if(!heroOn)return;
  var stats={solved:solvedCount(),wins:hero.wins,games:hero.games,owned:hero.owned.length,streak:hero.streak.count};
@@ -194,16 +214,16 @@ function heroOnGameEnd(){
 }
 function heroStageHtml(equipped){
  var h='';
- if(heroAuraOn(equipped))h+='<div class="heroAura"></div>';
- function img(src,a){return '<img class="heroLayer" src="'+src+'" style="width:'+a.w+'%;left:'+a.cx+'%;top:'+a.y+'%;z-index:'+a.z+';transform:translate(-50%,'+(a.anchor=='bottom'?'-100%':'0')+')'+(a.rot?' rotate('+a.rot+'deg)':'')+'">'}
- function anch(slot,id){return (window.HERO_ITEM_ANCHORS&&HERO_ITEM_ANCHORS[id])||HERO_ANCHORS[slot]}
- if(equipped.cape)h+=img('./hero/'+equipped.cape+'.webp',anch('cape',equipped.cape));
- h+=img('./hero/hero_base.webp',HERO_ANCHORS.base);
- if(equipped.body)h+=img('./hero/'+equipped.body+'.webp',anch('body',equipped.body));
- if(equipped.right)h+=img('./hero/'+equipped.right+'.webp',anch('right',equipped.right));
- if(equipped.left)h+=img('./hero/'+equipped.left+'.webp',anch('left',equipped.left));
- if(equipped.head)h+=img('./hero/'+equipped.head+'.webp',anch('head',equipped.head));
- if(equipped.pet)h+=img('./hero/'+equipped.pet+'.webp',anch('pet',equipped.pet));
+ var aura=heroAuraRoute(equipped);
+ if(aura)h+='<div class="heroAura '+aura+'"></div><div class="heroStars '+aura+'">✦ ✧ ✦</div>';
+ function img(src,an){return '<img class="heroLayer" src="'+src+'" style="width:'+an.w+'%;left:'+an.cx+'%;top:'+an.y+'%;z-index:'+an.z+';transform:translate(-50%,'+(an.anchor=='bottom'?'-100%':'0')+')'+(an.rot?' rotate('+an.rot+'deg)':'')+'">'}
+ var bodyKey=(equipped.body&&HERO_BODIES[equipped.body]!=undefined)?equipped.body:'none';
+ var headKey=equipped.head||'none';
+ h+=img('./hero/'+HERO_BODY_IMG(bodyKey,headKey)+'.webp',{w:HERO_BODIES[bodyKey],cx:50,y:99,z:2,anchor:'bottom'});
+ if(equipped.right)h+=img('./hero/'+equipped.right+'.webp',HERO_ITEM_ANCHORS[equipped.right]);
+ if(equipped.right)h+=img('./hero/hand_'+bodyKey+'.webp',{w:9,cx:18.5,y:62.5,z:5});
+ if(equipped.left)h+=img('./hero/'+equipped.left+'.webp',HERO_ITEM_ANCHORS[equipped.left]);
+ if(equipped.pet)h+=img('./hero/'+equipped.pet+'.webp',HERO_ITEM_ANCHORS[equipped.pet]);
  return h;
 }
 function heroRenderStage(){
@@ -223,7 +243,7 @@ function heroRenderShop(){
  document.getElementById('heroModalTitle').textContent=t('我的英雄','My Hero');
  document.getElementById('heroClose').textContent=t('關閉','Close');
  var filters=[['all',t('全部','All')],['knight',t('騎士','Knight')],['mage',t('法師','Mage')],['pet',t('寵物','Pets')],
-  ['right',t('右手','Right')],['left',t('左手','Left')],['head',t('頭','Head')],['body',t('身體','Body')],['cape',t('披風','Cape')]];
+  ['right',t('右手','Right')],['left',t('左手','Left')],['head',t('頭','Head')],['body',t('身體','Body')]];
  var fb=document.getElementById('heroFilters');fb.innerHTML='';
  filters.forEach(function(f){
   var b=document.createElement('button');b.textContent=f[1];if(heroFilter==f[0])b.className='active';
@@ -235,7 +255,7 @@ function heroRenderShop(){
   var owned=hero.owned.indexOf(it.id)>=0,equipped=hero.equipped[it.slot]==it.id,unlocked=heroUnlocked(it);
   var card=document.createElement('div');card.className='heroCard'+(heroTryOn==it.id?' trying':'')+(equipped?' equipped':'');
   var status=equipped?t('穿戴中','Equipped'):owned?t('已擁有','Owned'):!unlocked?'🔒 '+heroReqText(it):'🪙 '+it.price;
-  card.innerHTML='<img src="./hero/'+it.id+'.webp"><div class="heroName">'+t(it.zh,it.en)+'</div><div class="heroStatus">'+status+'</div>';
+  card.innerHTML='<img src="./hero/thumb_'+it.id+'.webp"><div class="heroName">'+t(it.zh,it.en)+'</div><div class="heroStatus">'+status+'</div>';
   var btn=document.createElement('button');
   btn.textContent=equipped?t('卸下','Unequip'):owned?t('穿上','Equip'):t('購買','Buy');
   btn.disabled=!owned&&(!unlocked||hero.coins<it.price);
@@ -254,17 +274,40 @@ function heroRenderShop(){
   card.onclick=function(){heroTryOn=(heroTryOn==it.id)?null:it.id;heroRenderShop()};
   grid.appendChild(card);
  });
- // quests list
+ // daily + titles + quests sections (bilingual, high contrast)
  var ql=document.getElementById('heroQuests');
  var stats={solved:solvedCount(),wins:hero.wins,games:hero.games,owned:hero.owned.length,streak:hero.streak.count};
- var lines=[];
- lines.push('<b>'+t('每日任務','Daily Quests')+'</b>: '+t('解3題','Solve 3')+' '+Math.min(hero.daily.solved,3)+'/3 (+30🪙) · '+t('下完1局','Finish 1 game')+' '+Math.min(hero.daily.games,1)+'/1 (+20🪙)');
- HERO_QUESTS.concat(HERO_MILESTONES).forEach(function(q){
-  var done=hero.claimed.indexOf(q.id)>=0;
-  var m=q.check.match(/(\w+)>=(\d+)/);
-  lines.push((done?'✓ ':'○ ')+t(q.zh,q.en)+' ('+Math.min(stats[m[1]],parseInt(m[2]))+'/'+m[2]+') +'+q.coins+'🪙');
+ function bar(c,tt){return '<div class="heroBar"><div style="width:'+Math.round(Math.min(c,tt)/tt*100)+'%"></div></div>'}
+ function qcard(label,c,tt,coins,done){
+  return '<div class="heroQCard"><div class="heroQHead">'+(done?'✓ ':'')+label+'　'+Math.min(c,tt)+'/'+tt
+   +'<span class="heroQCoins">+'+coins+' 🪙'+(done?'　'+t('已完成 ✓','Done ✓'):'')+'</span></div>'+bar(c,tt)+'</div>';
+ }
+ var html='<div class="heroSection"><h3>'+t('每日任務','Daily Quests')+'</h3>'
+  +qcard(t('解 3 題','Solve 3 puzzles'),hero.daily.solved,3,30,hero.daily.claimed.indexOf('d_solve3')>=0)
+  +qcard(t('下完 1 局','Finish 1 game'),hero.daily.games,1,20,hero.daily.claimed.indexOf('d_game1')>=0)+'</div>';
+ html+='<div class="heroSection"><h3>'+t('稱號','Titles')+'</h3><p class="heroNote">'
+  +t('買齊一套裝備就能得到稱號；穿齊一整套，英雄會有光環！','Collect a full set to earn its title; wear the full set for an aura!')+'</p>';
+ HERO_SETS.forEach(function(s){
+  var n=s.items.filter(function(id){return hero.owned.indexOf(id)>=0}).length;
+  html+='<div class="heroQCard"><div class="heroQHead">'+'★'.repeat(s.tier)+' '+t(s.zh,s.en)+'　'+n+'/4'
+   +(n==4?'　'+t('已獲得 ✓','Earned ✓'):'')+'</div><div class="heroTitleItems">'
+   +s.items.map(function(id){var it=heroItem(id);return (hero.owned.indexOf(id)>=0?'✓ ':'○ ')+t(it.zh,it.en)}).join('　')
+   +'</div></div>';
  });
- ql.innerHTML=lines.join('<br>');
+ html+='</div><div class="heroSection"><h3>'+t('任務','Quests')+'</h3><p class="heroNote">'
+  +t('完成任務拿金幣，買裝備變強！任務只完成一次，獎勵自動入帳。','Finish quests to earn coins! Each quest pays once, automatically.')
+  +'</p><h4>'+t('新手任務','Starter quests')+'</h4>';
+ HERO_QUESTS.forEach(function(q){
+  var m=q.check.match(/(\w+)>=(\d+)/);
+  html+=qcard(t(q.zh,q.en),stats[m[1]],parseInt(m[2]),q.coins,hero.claimed.indexOf(q.id)>=0);
+ });
+ html+='<h4>'+t('里程碑','Milestones')+'</h4>';
+ HERO_MILESTONES.forEach(function(q){
+  var m=q.check.match(/(\w+)>=(\d+)/);
+  html+=qcard(t(q.zh,q.en),stats[m[1]],parseInt(m[2]),q.coins,hero.claimed.indexOf(q.id)>=0);
+ });
+ html+='</div>';
+ ql.innerHTML=html;
 }
 if(heroOn){
  heroLoad();
