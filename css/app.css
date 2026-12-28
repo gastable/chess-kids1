@@ -17,7 +17,7 @@ h1{font-size:clamp(18px,3.2vmin,28px);margin:0;color:#2E1A08}
 .sq img{position:relative;z-index:1}
 .dot::after,.cap::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;z-index:3;pointer-events:none}
 .dot::after{width:22%;height:22%;background:#1D4ED8}
-.cap::after{width:68%;height:68%;border:6px solid #DC2626;background:rgba(220,38,38,.22)}
+.cap::after{width:68%;height:68%;border:7px solid #000;background:rgba(0,0,0,.18);box-shadow:0 0 0 2px rgba(255,255,255,.85)}
 .controls{margin:5px 8px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;align-items:center}
 button,select{min-height:clamp(38px,6.2vmin,54px);font-size:clamp(14px,2.4vmin,20px);padding:6px 13px;border:2px solid #7C4A21;background:#FBF3E4;color:#1F1206;font-weight:bold;border-radius:8px}
 button:disabled,select:disabled{opacity:.45}
