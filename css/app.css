@@ -1,7 +1,7 @@
 *{box-sizing:border-box;transition:none!important;animation:none!important}
-body{margin:0;font-family:sans-serif;background:#F7EFE0;color:#3B2A17;text-align:center;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+body{margin:0;font-family:sans-serif;background:#F7EFE0;color:#1F1206;text-align:center;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
 header{display:flex;justify-content:space-between;align-items:center;padding:6px 14px;flex:none}
-h1{font-size:clamp(18px,3.2vmin,28px);margin:0;color:#5B3A1A}
+h1{font-size:clamp(18px,3.2vmin,28px);margin:0;color:#2E1A08}
 #status{font-size:clamp(15px,2.6vmin,22px);font-weight:bold;min-height:1.4em;line-height:1.4;flex:none}
 #layout{flex:1;min-height:0;display:flex;flex-direction:column}
 #boardCol{display:flex;flex-direction:column;align-items:center;min-height:0}
@@ -19,7 +19,7 @@ h1{font-size:clamp(18px,3.2vmin,28px);margin:0;color:#5B3A1A}
 .dot::after{width:22%;height:22%;background:#1D4ED8}
 .cap::after{width:68%;height:68%;border:6px solid #DC2626;background:rgba(220,38,38,.22)}
 .controls{margin:5px 8px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;align-items:center}
-button,select{min-height:clamp(38px,6.2vmin,54px);font-size:clamp(14px,2.4vmin,20px);padding:6px 13px;border:2px solid #7C4A21;background:#FBF3E4;color:#3B2A17;font-weight:bold;border-radius:8px}
+button,select{min-height:clamp(38px,6.2vmin,54px);font-size:clamp(14px,2.4vmin,20px);padding:6px 13px;border:2px solid #7C4A21;background:#FBF3E4;color:#1F1206;font-weight:bold;border-radius:8px}
 button:disabled,select:disabled{opacity:.45}
 #xp{font-weight:bold;font-size:clamp(14px,2.4vmin,20px)}
 .modeControls button{flex:1;max-width:260px}
@@ -31,7 +31,7 @@ button:disabled,select:disabled{opacity:.45}
 #parentModal,#catalogModal,#solvedModal{position:fixed;inset:0;background:rgba(59,42,23,.55);display:flex;align-items:center;justify-content:center;z-index:10}
 #parentModal[hidden],#catalogModal[hidden],#solvedModal[hidden]{display:none}
 .modalCard{background:#FBF3E4;border:3px solid #7C4A21;border-radius:12px;padding:20px;width:min(92vw,460px);max-height:94dvh;overflow:auto}
-.modalCard h2{margin:0 0 12px;color:#5B3A1A;font-size:clamp(19px,3vmin,26px)}
+.modalCard h2{margin:0 0 12px;color:#2E1A08;font-size:clamp(19px,3vmin,26px)}
 .modalCard input,.modalCard textarea{width:100%;font-size:20px;padding:12px;border:2px solid #7C4A21;border-radius:8px;margin:10px 0;background:#fff}
 #parentMsg{min-height:24px;font-weight:bold}
 #parentActions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
@@ -43,7 +43,7 @@ button:disabled,select:disabled{opacity:.45}
 #applyProgressBtn{width:100%}
 .modalButtons{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
 .catalogCard{background:#FBF3E4;border:3px solid #7C4A21;border-radius:12px;padding:16px;width:min(96vw,760px);max-height:94dvh;overflow:auto}
-.catalogCard h2{margin:0 0 8px;color:#5B3A1A}
+.catalogCard h2{margin:0 0 8px;color:#2E1A08}
 #catalogUnit{font-size:clamp(16px,2.6vmin,22px);font-weight:bold;margin-bottom:10px}
 #catalogList{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #catalogList button{min-height:clamp(46px,7vmin,60px);font-size:clamp(15px,2.4vmin,20px);text-align:left;padding:8px 10px}
@@ -69,8 +69,8 @@ button:disabled,select:disabled{opacity:.45}
 #heroModal{position:fixed;inset:0;background:rgba(59,42,23,.55);display:flex;align-items:center;justify-content:center;z-index:11}
 #heroModal[hidden]{display:none}
 .heroCard2{background:#FBF3E4;border:3px solid #7C4A21;border-radius:12px;padding:14px;width:min(98vw,980px);max-height:96dvh;overflow:auto}
-.heroCard2 h2{margin:0;color:#5B3A1A;font-size:clamp(19px,3vmin,26px)}
-#heroTitle{font-weight:bold;color:#B8860B;min-height:1.2em}
+.heroCard2 h2{margin:0;color:#2E1A08;font-size:clamp(19px,3vmin,26px)}
+#heroTitle{font-weight:bold;color:#6B4E00;font-size:17px;min-height:1.2em}
 #heroCoins{font-weight:bold;font-size:clamp(15px,2.6vmin,21px)}
 .heroShop{display:flex;gap:12px;align-items:flex-start}
 .heroStage{position:relative;width:min(38vw,320px);aspect-ratio:78/108;flex:none;margin:0 auto;background:radial-gradient(circle at 50% 32%,#FFF8E8,#F3E2C2 72%);border:2px solid #7C4A21;border-radius:12px;overflow:visible}
@@ -82,12 +82,15 @@ button:disabled,select:disabled{opacity:.45}
 #heroFilters button{min-height:36px;font-size:14px;padding:4px 10px}
 #heroFilters button.active{background:#7C4A21;color:#FFF7E8}
 #heroGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;max-height:52dvh;overflow:auto;padding:2px}
-.heroCard{background:#fff;border:2px solid #D8C39A;border-radius:10px;padding:6px;cursor:pointer}
+.heroCard{background:#fff;border:2px solid #7C4A21;color:#1F1206;border-radius:10px;padding:6px;cursor:pointer}
 .heroCard.trying{border-color:#1D4ED8;outline:2px solid #1D4ED8}
 .heroCard.equipped{border-color:#B8860B;background:#FFF7E0}
 .heroCard img{width:100%;height:92px;object-fit:contain}
-.heroName{font-weight:bold;font-size:14px}
-.heroStatus{font-size:12.5px;color:#7C4A21;min-height:2.2em}
+.heroName{font-weight:bold;font-size:15px;color:#1F1206}
+.heroStatus{font-size:14px;font-weight:bold;color:#1F1206;min-height:2.2em}
 .heroCard button{width:100%;min-height:36px;font-size:14px;padding:4px}
-#heroQuests{text-align:left;font-size:13.5px;line-height:1.55;margin-top:10px;background:#F7EFE0;border-radius:8px;padding:8px 12px;max-height:22dvh;overflow:auto}
+#heroQuests{text-align:left;font-size:14.5px;color:#1F1206;font-weight:bold;line-height:1.55;margin-top:10px;background:#F7EFE0;border-radius:8px;padding:8px 12px;max-height:22dvh;overflow:auto}
 @media (orientation:portrait){.heroShop{flex-direction:column;align-items:center}.heroStage{width:min(52vw,250px)}#heroGrid{max-height:34dvh}}
+
+#xp,#heroCoins{font-weight:bold;color:#1F1206;font-size:clamp(15px,2.6vmin,20px)}
+#status{color:#1F1206;font-weight:bold}
