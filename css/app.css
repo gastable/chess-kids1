@@ -126,3 +126,14 @@ button:disabled,select:disabled{opacity:.45}
 .lockCard #lockWindow{font-size:clamp(22px,4vmin,32px);font-weight:800;color:#1F1206;margin:14px 0}
 .modalCard input[type=checkbox]{width:28px;height:28px;vertical-align:middle}
 #lockNote,#pinNote{font-size:15px;font-weight:700;color:#1F1206;line-height:1.5;margin:8px 0}
+
+#promoModal{position:fixed;inset:0;background:rgba(59,42,23,.55);display:flex;align-items:center;justify-content:center;z-index:20}
+#promoModal[hidden]{display:none}
+.promoCard{width:min(94vw,560px);text-align:center}
+.promoGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.promoBtn{background:#FBF3E4;border:3px solid #7C4A21;border-radius:12px;padding:12px 4px;min-height:120px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.promoBtn img{width:min(76px,16vw);height:min(76px,16vw)}
+.promoBtn span{font-size:clamp(17px,3vmin,22px);font-weight:800;color:#1F1206}
+.promoBtn:active{background:#EAD9B8}
+#promoCancel{min-width:140px;min-height:56px;font-size:clamp(17px,3vmin,21px);font-weight:800;color:#1F1206}
+@media (max-width:520px){.promoGrid{grid-template-columns:1fr 1fr}.promoBtn{min-height:132px}.promoBtn img{width:84px;height:84px}}
