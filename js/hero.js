@@ -1,5 +1,5 @@
 // Hero equipment catalog (data-driven; add items here + image in hero/ to expand).
-// slot: right/left/head/body/cape/pet. route: knight/mage/pet.
+// slot: right/left/head/body/pet. Body+head are whole-outfit images (49). route: knight/mage/pet.
 // reqLevel: must have beaten AI at this level. reqSolved: cumulative puzzles solved.
 window.HERO_ITEMS=[
  // Knight right hand: 6 sword tiers
@@ -21,18 +21,21 @@ window.HERO_ITEMS=[
  {id:'armor_leather',slot:'body',route:'knight',price:200,reqLevel:1,zh:'皮甲',en:'Leather Armor'},
  {id:'armor_chain',slot:'body',route:'knight',price:800,reqLevel:5,zh:'鎖子甲',en:'Chainmail Armor'},
  {id:'armor_dragon',slot:'body',route:'knight',price:2000,reqLevel:8,zh:'龍鱗甲',en:'Dragon Armor'},
- {id:'cape_red',slot:'cape',route:'knight',price:500,reqLevel:4,zh:'紅披風',en:'Red Cape'},
  // Mage right hand: 4 staff tiers
  {id:'staff_apprentice',slot:'right',route:'mage',price:150,reqSolved:0,zh:'學徒法杖',en:'Apprentice Staff'},
  {id:'staff_crystal',slot:'right',route:'mage',price:700,reqSolved:150,zh:'水晶法杖',en:'Crystal Staff'},
  {id:'staff_star',slot:'right',route:'mage',price:2000,reqSolved:300,zh:'星辰法杖',en:'Star Staff'},
  {id:'staff_legend',slot:'right',route:'mage',price:3500,reqSolved:500,zh:'傳說法杖',en:'Legendary Staff'},
  // Mage left/head/body/cape
+ {id:'book_magic',slot:'left',route:'mage',price:100,reqSolved:0,zh:'魔法書',en:'Magic Book'},
  {id:'orb_crystal',slot:'left',route:'mage',price:400,reqSolved:50,zh:'水晶球',en:'Crystal Orb'},
+ {id:'orb_star',slot:'left',route:'mage',price:900,reqSolved:300,zh:'星辰水晶球',en:'Star Crystal Orb'},
+ {id:'hat_apprentice',slot:'head',route:'mage',price:60,reqSolved:0,zh:'學徒帽',en:'Apprentice Hat'},
  {id:'hat_mage',slot:'head',route:'mage',price:300,reqSolved:50,zh:'法師帽',en:'Mage Hat'},
+ {id:'hat_star',slot:'head',route:'mage',price:800,reqSolved:300,zh:'星空法師帽',en:'Starry Wizard Hat'},
+ {id:'robe_apprentice',slot:'body',route:'mage',price:150,reqSolved:0,zh:'學徒法袍',en:'Apprentice Robe'},
  {id:'robe_mage',slot:'body',route:'mage',price:600,reqSolved:150,zh:'法師袍',en:'Mage Robe'},
  {id:'robe_star',slot:'body',route:'mage',price:1800,reqSolved:500,zh:'星空法袍',en:'Starry Robe'},
- {id:'cape_star',slot:'cape',route:'mage',price:600,reqSolved:300,zh:'星空披風',en:'Starry Cape'},
  // Pets
  {id:'pet_cat',slot:'pet',route:'pet',price:200,zh:'小貓',en:'Kitten'},
  {id:'pet_owl',slot:'pet',route:'pet',price:500,zh:'貓頭鷹',en:'Owl'},
@@ -40,9 +43,16 @@ window.HERO_ITEMS=[
  {id:'pet_unicorn',slot:'pet',route:'pet',price:2500,reqSolved:300,zh:'獨角獸',en:'Unicorn'}
 ];
 window.HERO_SETS=[
- {id:'knight',items:['sword_gold','shield_knight','helm_knight','armor_chain','cape_red'],zh:'屠龍騎士',en:'Dragon Knight'},
- {id:'mage',items:['staff_crystal','orb_crystal','hat_mage','robe_mage','cape_star'],zh:'大法師',en:'Archmage'}
+ {id:'knight1',route:'knight',tier:1,items:['sword_wood','shield_leather','cap_cloth','armor_leather'],zh:'見習騎士',en:'Knight Squire'},
+ {id:'knight2',route:'knight',tier:2,items:['sword_steel','shield_iron','helm_iron','armor_chain'],zh:'精英騎士',en:'Elite Knight'},
+ {id:'knight3',route:'knight',tier:3,items:['sword_gold','shield_knight','helm_knight','armor_chain'],zh:'屠龍騎士',en:'Dragon Knight'},
+ {id:'mage1',route:'mage',tier:1,items:['staff_apprentice','book_magic','hat_apprentice','robe_apprentice'],zh:'學徒法師',en:'Apprentice Mage'},
+ {id:'mage2',route:'mage',tier:2,items:['staff_crystal','orb_crystal','hat_mage','robe_mage'],zh:'大法師',en:'Archmage'},
+ {id:'mage3',route:'mage',tier:3,items:['staff_star','orb_star','hat_star','robe_star'],zh:'傳奇法師',en:'Legendary Mage'}
 ];
+window.HERO_BODIES={none:64.1,armor_leather:64.2,armor_chain:67.0,armor_dragon:80.7,robe_apprentice:64.2,robe_mage:70.9,robe_star:69.4};
+window.HERO_BODY_IMG=function(body,head){body=body||'none';head=head||'none';return 'body_'+body+(head==='none'?'':'_'+head)};
+window.HERO_CAPE_REFUND={cape_red:500,cape_star:600};
 // Layer anchors on hero stage (percent of stage; stage aspect 78/108).
 // w: width %, cx: center x %, y: anchor y % (top edge, or bottom edge if anchor:'bottom')
 window.HERO_ANCHORS={
@@ -62,35 +72,26 @@ window.HERO_ANCHORS={
 // Per-item anchors verified by PIL composite check (2026-12-27): sword/staff grip in right hand,
 // blade tilts outward (rot negative), hats above eyes, body gear fits torso.
 window.HERO_ITEM_ANCHORS={
- sword_wood:{w:20,cx:18.5,y:68,z:4,anchor:'bottom',rot:-7},
- sword_iron:{w:20,cx:18.5,y:68,z:4,anchor:'bottom',rot:-7},
- sword_steel:{w:23,cx:18.5,y:68,z:4,anchor:'bottom',rot:-7},
- sword_gold:{w:26,cx:18.5,y:68,z:4,anchor:'bottom',rot:-7},
- sword_dragon:{w:27,cx:18.5,y:68,z:4,anchor:'bottom',rot:-7},
- sword_holy:{w:25,cx:18.5,y:68,z:4,anchor:'bottom',rot:-7},
- staff_apprentice:{w:23,cx:18.5,y:90,z:4,anchor:'bottom',rot:-4},
- staff_crystal:{w:25,cx:18.5,y:90,z:4,anchor:'bottom',rot:-4},
- staff_star:{w:31,cx:18.5,y:90,z:4,anchor:'bottom',rot:-4},
- staff_legend:{w:28,cx:18.5,y:90,z:4,anchor:'bottom',rot:-4},
- shield_leather:{w:34,cx:82,y:45,z:4},
- shield_iron:{w:33,cx:82,y:43,z:4},
- shield_knight:{w:33,cx:82,y:43,z:4},
- orb_crystal:{w:27,cx:83,y:45,z:4},
- cap_cloth:{w:27,cx:50,y:20.5,z:5,anchor:'bottom'},
- helm_iron:{w:27,cx:50,y:24,z:5,anchor:'bottom'},
- helm_knight:{w:30,cx:50,y:36,z:5,anchor:'bottom'},
- hat_mage:{w:38,cx:50,y:21.5,z:5,anchor:'bottom'},
- armor_leather:{w:46,cx:50,y:32,z:3},
- armor_chain:{w:55,cx:50,y:31.5,z:3},
- armor_dragon:{w:64,cx:50,y:30,z:3},
- robe_mage:{w:54,cx:50,y:31,z:3},
- robe_star:{w:60,cx:49,y:30.6,z:3},
- cape_red:{w:66,cx:50,y:31,z:1},
- cape_star:{w:68,cx:50,y:31,z:1},
- pet_cat:{w:32,cx:82,y:97.2,z:6,anchor:'bottom'},
- pet_owl:{w:32,cx:82,y:97.2,z:6,anchor:'bottom'},
- pet_dragon:{w:32,cx:82,y:97.2,z:6,anchor:'bottom'},
- pet_unicorn:{w:32,cx:82,y:97.2,z:6,anchor:'bottom'}
+ sword_wood:{w:20,cx:20.5,y:71.4,z:4,anchor:'bottom',rot:-7},
+ sword_iron:{w:20,cx:20.5,y:71.1,z:4,anchor:'bottom',rot:-7},
+ sword_steel:{w:23,cx:20.5,y:70.6,z:4,anchor:'bottom',rot:-7},
+ sword_gold:{w:26,cx:20.5,y:71.1,z:4,anchor:'bottom',rot:-7},
+ sword_dragon:{w:27,cx:20.5,y:71.7,z:4,anchor:'bottom',rot:-7},
+ sword_holy:{w:25,cx:20.5,y:71.3,z:4,anchor:'bottom',rot:-7},
+ staff_apprentice:{w:23,cx:21.5,y:97,z:4,anchor:'bottom',rot:-4},
+ staff_crystal:{w:25,cx:21.5,y:97,z:4,anchor:'bottom',rot:-4},
+ staff_star:{w:31,cx:21.5,y:97,z:4,anchor:'bottom',rot:-4},
+ staff_legend:{w:28,cx:21.5,y:97,z:4,anchor:'bottom',rot:-4},
+ shield_leather:{w:33,cx:79,y:42.3,z:4},
+ shield_iron:{w:33,cx:79,y:42.3,z:4},
+ shield_knight:{w:33,cx:79,y:42.3,z:4},
+ book_magic:{w:30,cx:79,y:45,z:4,rot:-8},
+ orb_crystal:{w:27,cx:80.5,y:37.9,z:4},
+ orb_star:{w:29,cx:80.5,y:37.9,z:4},
+ pet_cat:{w:34,cx:82,y:98.5,z:7,anchor:'bottom'},
+ pet_owl:{w:34,cx:82,y:98.5,z:7,anchor:'bottom'},
+ pet_dragon:{w:34,cx:82,y:98.5,z:7,anchor:'bottom'},
+ pet_unicorn:{w:34,cx:82,y:98.5,z:7,anchor:'bottom'}
 };
 window.HERO_QUESTS=[
  {id:'q_solve1',coins:50,check:'solved>=1',zh:'解開第 1 題',en:'Solve your 1st puzzle'},
