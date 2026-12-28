@@ -168,3 +168,13 @@ button:disabled,select:disabled{opacity:.45}
 .rewardHint{font-size:14px;opacity:.8;margin-top:14px}
 .rewardCard .modalButtons button{background:#E8B93C;color:#2E1A08;border-color:#E8B93C;font-weight:bold}
 #solvedHero{margin:0 auto}
+
+/* 購買確認 v1.0.55 */
+#buyModal{position:fixed;inset:0;background:rgba(30,18,6,.72);display:flex;align-items:center;justify-content:center;z-index:65}
+#buyModal[hidden]{display:none}
+.buyCard{text-align:center}
+#buyImg{width:150px;height:150px;object-fit:contain}
+#buyName{font-size:26px;font-weight:bold;color:#1F1206}
+#buyPrice{font-size:22px;font-weight:bold;color:#1F1206;margin-top:6px}
+#buyAfter{font-size:18px;color:#2E1A08;margin-top:6px}
+#buyYes{background:#7C4A21;color:#FFF3D6;font-weight:bold}
