@@ -494,16 +494,17 @@ function spellQueue(){
  return spell.queue.filter(function(w){var s=spell.words[w];return !(s&&s.last===td)});
 }
 function spellKind(w){var s=spell.words[w];if(!s)return'new';if(s.strengthen)return'strengthen';return'review'}
-// 完成一題：errors=點錯次數。回傳金幣（每日上限10題、每題5）
+// 完成一題：errors=點錯次數。回傳金幣（每日上限10題；新字+5、複習/加強+2）
+function spellReward(w){return spellKind(w)=='new'?5:2}
 function spellComplete(w,errors,practice){
- var td=spellToday();spellDayReset();
+ var td=spellToday();spellDayReset();var reward0=spellReward(w);
  var s=spell.words[w]||{stage:0,err:0};
  s.last=td;s.err=errors;
  if(errors>=3){s.stage=0;s.strengthen=true;s.due=spellAddDays(td,1)}
  else{s.strengthen=false;var iv=[1,3,7,14][Math.min(s.stage,3)];s.due=spellAddDays(td,iv);s.stage=Math.min(s.stage+1,4)}
  spell.words[w]=s;
- var coins=0;
- if(!practice&&spell.today<10){spell.today++;coins=5;if(typeof heroAddCoins=='function')heroAddCoins(5)}
+ var coins=0,reward=reward0;
+ if(!practice&&spell.today<10){spell.today++;coins=reward;if(typeof heroAddCoins=='function')heroAddCoins(reward)}
  spellSave();return coins;
 }
 // 字母池：單字字母＋干擾（新字/加強+2、複習+3）
@@ -558,7 +559,7 @@ function spellRender(){
  }
  spellEl('spellMsg').textContent=spellPhase=='show'
   ?t('先看一看、聽一聽，記住怎麼拼！','Look and listen, remember the spelling!')
-  :(spellPractice?t('拼拼看！','Spell it!'):t('拼對 +5 金幣','Spell it for +5 coins'));
+  :(spellPractice?t('拼拼看！','Spell it!'):t('拼對 +'+spellReward(w)+' 金幣','Spell it for +'+spellReward(w)+' coins'));
 }
 function spellPick(c,btn){
  var w=spellCur;
@@ -568,7 +569,7 @@ function spellPick(c,btn){
   if(spellPos>=w.length){
    var coins=spellComplete(w,spellErr,spellPractice);
    spellEl('spellMsg').textContent=coins>0
-    ?t('太棒了！+5 金幣','Great! +5 coins'):t('太棒了！','Great!');
+    ?t('太棒了！+'+coins+' 金幣','Great! +'+coins+' coins'):t('太棒了！','Great!');
    if(typeof render=='function')render();
    setTimeout(function(){if(!spellEl('spellModal').hidden)spellOpen()},1400);
   }
@@ -578,7 +579,7 @@ function spellPick(c,btn){
 function spellFillParent(){
  var e=spellEl('spellEnable');if(e)e.checked=!!spell.enabled;
  var l=spellEl('spellEnableLabel');if(l)l.textContent=t('拼字遊戲','Spelling game');
- var n=spellEl('spellNote');if(n)n.textContent=t('開啟後首頁出現拼字按鈕。每天10題、每題+5金幣，間隔複習。','Shows a Spelling button on the home screen. 10 words a day, +5 coins each, spaced review.');
+ var n=spellEl('spellNote');if(n)n.textContent=t('開啟後首頁出現拼字按鈕。每天10題、新字+5金幣、複習+2金幣，間隔複習。','Shows a Spelling button on the home screen. 10 words a day, +5 coins for new words, +2 for review, spaced review.');
 }
 (function(){
  var b=spellEl('spellBtn');if(b)b.onclick=spellOpen;
