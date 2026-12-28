@@ -196,13 +196,14 @@ function heroStageHtml(equipped){
  var h='';
  if(heroAuraOn(equipped))h+='<div class="heroAura"></div>';
  function img(src,a){return '<img class="heroLayer" src="'+src+'" style="width:'+a.w+'%;left:'+a.cx+'%;top:'+a.y+'%;z-index:'+a.z+';transform:translate(-50%,'+(a.anchor=='bottom'?'-100%':'0')+')'+(a.rot?' rotate('+a.rot+'deg)':'')+'">'}
- if(equipped.cape)h+=img('./hero/'+equipped.cape+'.webp',HERO_ANCHORS.cape);
+ function anch(slot,id){return (window.HERO_ITEM_ANCHORS&&HERO_ITEM_ANCHORS[id])||HERO_ANCHORS[slot]}
+ if(equipped.cape)h+=img('./hero/'+equipped.cape+'.webp',anch('cape',equipped.cape));
  h+=img('./hero/hero_base.webp',HERO_ANCHORS.base);
- if(equipped.body)h+=img('./hero/'+equipped.body+'.webp',equipped.body.indexOf('robe')==0?HERO_ANCHORS.robe:HERO_ANCHORS.body);
- if(equipped.right)h+=img('./hero/'+equipped.right+'.webp',equipped.right.indexOf('staff')==0?HERO_ANCHORS.staff:HERO_ANCHORS.right);
- if(equipped.left)h+=img('./hero/'+equipped.left+'.webp',equipped.left.indexOf('orb')==0?HERO_ANCHORS.orb:HERO_ANCHORS.left);
- if(equipped.head)h+=img('./hero/'+equipped.head+'.webp',equipped.head=='hat_mage'?HERO_ANCHORS.hat:equipped.head=='helm_knight'?HERO_ANCHORS.helmKnight:HERO_ANCHORS.head);
- if(equipped.pet)h+=img('./hero/'+equipped.pet+'.webp',HERO_ANCHORS.pet);
+ if(equipped.body)h+=img('./hero/'+equipped.body+'.webp',anch('body',equipped.body));
+ if(equipped.right)h+=img('./hero/'+equipped.right+'.webp',anch('right',equipped.right));
+ if(equipped.left)h+=img('./hero/'+equipped.left+'.webp',anch('left',equipped.left));
+ if(equipped.head)h+=img('./hero/'+equipped.head+'.webp',anch('head',equipped.head));
+ if(equipped.pet)h+=img('./hero/'+equipped.pet+'.webp',anch('pet',equipped.pet));
  return h;
 }
 function heroRenderStage(){
