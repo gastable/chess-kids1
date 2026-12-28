@@ -59,6 +59,39 @@ window.HERO_ANCHORS={
  orb:{w:29.5,cx:84.6,y:44.4,z:4},
  pet:{w:32,cx:82,y:97.2,z:6,anchor:'bottom'}
 };
+// Per-item anchors verified by PIL composite check (2026-12-27): sword/staff grip in right hand,
+// blade tilts outward (rot negative), hats above eyes, body gear fits torso.
+window.HERO_ITEM_ANCHORS={
+ sword_wood:{w:20,cx:18.5,y:68,z:4,anchor:'bottom',rot:-7},
+ sword_iron:{w:20,cx:18.5,y:68,z:4,anchor:'bottom',rot:-7},
+ sword_steel:{w:23,cx:18.5,y:68,z:4,anchor:'bottom',rot:-7},
+ sword_gold:{w:26,cx:18.5,y:68,z:4,anchor:'bottom',rot:-7},
+ sword_dragon:{w:27,cx:18.5,y:68,z:4,anchor:'bottom',rot:-7},
+ sword_holy:{w:25,cx:18.5,y:68,z:4,anchor:'bottom',rot:-7},
+ staff_apprentice:{w:23,cx:18.5,y:90,z:4,anchor:'bottom',rot:-4},
+ staff_crystal:{w:25,cx:18.5,y:90,z:4,anchor:'bottom',rot:-4},
+ staff_star:{w:31,cx:18.5,y:90,z:4,anchor:'bottom',rot:-4},
+ staff_legend:{w:28,cx:18.5,y:90,z:4,anchor:'bottom',rot:-4},
+ shield_leather:{w:34,cx:82,y:45,z:4},
+ shield_iron:{w:33,cx:82,y:43,z:4},
+ shield_knight:{w:33,cx:82,y:43,z:4},
+ orb_crystal:{w:27,cx:83,y:45,z:4},
+ cap_cloth:{w:27,cx:50,y:20.5,z:5,anchor:'bottom'},
+ helm_iron:{w:27,cx:50,y:24,z:5,anchor:'bottom'},
+ helm_knight:{w:30,cx:50,y:36,z:5,anchor:'bottom'},
+ hat_mage:{w:38,cx:50,y:21.5,z:5,anchor:'bottom'},
+ armor_leather:{w:46,cx:50,y:32,z:3},
+ armor_chain:{w:55,cx:50,y:31.5,z:3},
+ armor_dragon:{w:64,cx:50,y:30,z:3},
+ robe_mage:{w:54,cx:50,y:31,z:3},
+ robe_star:{w:60,cx:49,y:30.6,z:3},
+ cape_red:{w:66,cx:50,y:31,z:1},
+ cape_star:{w:68,cx:50,y:31,z:1},
+ pet_cat:{w:32,cx:82,y:97.2,z:6,anchor:'bottom'},
+ pet_owl:{w:32,cx:82,y:97.2,z:6,anchor:'bottom'},
+ pet_dragon:{w:32,cx:82,y:97.2,z:6,anchor:'bottom'},
+ pet_unicorn:{w:32,cx:82,y:97.2,z:6,anchor:'bottom'}
+};
 window.HERO_QUESTS=[
  {id:'q_solve1',coins:50,check:'solved>=1',zh:'解開第 1 題',en:'Solve your 1st puzzle'},
  {id:'q_solve5',coins:50,check:'solved>=5',zh:'累計解 5 題',en:'Solve 5 puzzles'},
