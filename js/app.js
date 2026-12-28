@@ -534,7 +534,7 @@ function spellPool(w,kind,rng){
  return letters;
 }
 // ===== UI =====
-var spellCur=null,spellPos=0,spellErr=0,spellPractice=false,spellPhase='show';
+var spellCur=null,spellPos=0,spellErr=0,spellPractice=false,spellPhase='spell',spellPeeked=false;
 function spellEl(id){return document.getElementById(id)}
 function spellRenderBtn(){var b=spellEl('spellBtn');if(b){b.hidden=!spell.enabled;b.textContent=t('拼字','Spelling')}}
 function spellOpen(){
@@ -547,10 +547,10 @@ function spellOpen(){
   var pool=learned.length?learned:SPELL_WORDS.slice(0,10);
   spellCur=pool[Math.floor(Math.random()*pool.length)];
  }else spellCur=q[0];
- spellErr=0;spellPos=0;
- var kind=spellPractice?'review':spellKind(spellCur);
- spellPhase=(kind=='review')?'spell':'show';
+ spellErr=0;spellPos=0;spellPeeked=false;
+ spellPhase='spell'; // 新字/加強/複習都直接拼，不先給答案
  spellEl('spellModal').hidden=false;spellRender();
+ try{var au=new Audio('spell/'+spellCur+'.mp3');au.play()}catch(e){}
 }
 function spellRender(){
  var w=spellCur,kind=spellPractice?'review':spellKind(w);
@@ -559,22 +559,24 @@ function spellRender(){
   ?t('練習（不給金幣）','Practice (no coins)')
   :t('今天第 ','Today ')+(spell.today+1)+' / 10'+t(' 題','');
  spellEl('spellImg').src='spell/'+w+'.webp';
- spellEl('spellWord').textContent=(spellPhase=='show')?w.toUpperCase():'';
- spellEl('spellStart').hidden=(spellPhase!=='show');
- spellEl('spellStart').textContent=t('開始拼！','Start spelling!');
+ spellEl('spellWord').textContent=(spellPhase=='peek')?w.toUpperCase():'';
+ spellEl('spellStart').hidden=(spellPhase!=='peek');
+ spellEl('spellStart').textContent=t('繼續拼！','Keep spelling!');
  spellEl('spellAudio').textContent=t('聽發音','Listen');
  spellEl('spellClose').textContent=t('關閉','Close');
  var slots=spellEl('spellSlots');slots.innerHTML='';
  for(var i=0;i<w.length;i++){var d=document.createElement('span');d.className='spellSlot';
-  d.textContent=(spellPhase=='spell'&&i<spellPos)?w[i].toUpperCase():'';slots.appendChild(d)}
+  d.textContent=(i<spellPos)?w[i].toUpperCase():'';slots.appendChild(d)}
  var poolEl=spellEl('spellPool');poolEl.innerHTML='';
  if(spellPhase=='spell'){
+  var usedCnt={};for(var u=0;u<spellPos;u++)usedCnt[w[u]]=(usedCnt[w[u]]||0)+1;
   spellPool(w,kind).forEach(function(c){
    var b=document.createElement('button');b.className='spellLetter';b.textContent=c.toUpperCase();
+   if(usedCnt[c]>0){usedCnt[c]--;b.disabled=true;b.classList.add('used')}
    b.onclick=function(){spellPick(c,b)};poolEl.appendChild(b)});
  }
- spellEl('spellMsg').textContent=spellPhase=='show'
-  ?t('先看一看、聽一聽，記住怎麼拼！','Look and listen, remember the spelling!')
+ spellEl('spellMsg').textContent=spellPhase=='peek'
+  ?t('看一次，記住怎麼拼！','Look once and remember the spelling!')
   :(spellPractice?t('拼拼看！','Spell it!'):t('拼對 +'+spellReward(w)+' 金幣','Spell it for +'+spellReward(w)+' coins'));
 }
 function spellPick(c,btn){
@@ -591,19 +593,22 @@ function spellPick(c,btn){
    else setTimeout(function(){if(!spellEl('spellModal').hidden)spellOpen()},1400);
   }
  }else{spellErr++;btn.classList.add('shake');
-  setTimeout(function(){btn.classList.remove('shake')},450)}
+  setTimeout(function(){btn.classList.remove('shake')},450);
+  // 新字/加強：累計點錯2次才顯示正確拼字看一次；複習/練習不給答案
+  if(!spellPractice&&spellKind(w)!=='review'&&spellErr>=2&&!spellPeeked){
+   spellPeeked=true;spellPhase='peek';spellRender()}}
 }
 function spellFillParent(){
  var e=spellEl('spellEnable');if(e)e.checked=!!spell.enabled;
  var l=spellEl('spellEnableLabel');if(l)l.textContent=t('拼字遊戲','Spelling game');
- var n=spellEl('spellNote');if(n)n.textContent=t('開啟後首頁出現拼字按鈕。每天10題、新字+5金幣、複習+2金幣，間隔複習。','Shows a Spelling button on the home screen. 10 words a day, +5 coins for new words, +2 for review, spaced review.');
+ var n=spellEl('spellNote');if(n)n.textContent=t('開啟後首頁出現拼字按鈕。每天10題、新字+5金幣、複習+2金幣，間隔複習。新字直接拼，錯2次才看一次答案。','Shows a Spelling button on the home screen. 10 words a day, +5 coins for new words, +2 for review, spaced review. New words are spelled right away; the answer shows once after 2 mistakes.');
 }
 (function(){
  var b=spellEl('spellBtn');if(b)b.onclick=spellOpen;
  var c=spellEl('spellClose');if(c)c.onclick=function(){spellEl('spellModal').hidden=true};
  var a=spellEl('spellAudio');if(a)a.onclick=function(){
   try{var au=new Audio('spell/'+spellCur+'.mp3');au.play()}catch(e){}};
- var s=spellEl('spellStart');if(s)s.onclick=function(){spellPhase='spell';spellPos=0;spellRender();
+ var s=spellEl('spellStart');if(s)s.onclick=function(){spellPhase='spell';spellRender(); // 已填字母保留
   try{var au=new Audio('spell/'+spellCur+'.mp3');au.play()}catch(e){}};
  var en=spellEl('spellEnable');if(en)en.onchange=function(){
   spell.enabled=en.checked;spellSave();spellRenderBtn();
