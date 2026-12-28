@@ -117,11 +117,11 @@ render();
 var parentStage='pin';
 function parentEl(id){return document.getElementById(id)}
 function closeParent(){parentEl('parentModal').hidden=true;parentStage='pin';parentEl('parentPin').value='';parentEl('importText').value='';parentEl('importText').hidden=true;parentEl('parentActions').hidden=true;parentEl('parentSettings').hidden=true;parentEl('parentPin').hidden=false;parentEl('parentOk').hidden=false}
-document.getElementById('parentBtn').onclick=function(){parentStage='pin';parentEl('parentTitle').textContent=t('家長區','Parent Area');parentEl('parentMsg').textContent=t('輸入家長 PIN','Enter parent PIN');parentEl('exportBtn').textContent=t('匯出進度','Export');parentEl('importBtn').textContent=t('匯入進度','Import');parentEl('resetBtn').textContent=t('重置進度','Reset');parentEl('parentOk').textContent=t('確定','OK');parentEl('parentClose').textContent=t('關閉','Close');parentEl('parentXpLabel').textContent=t('設定 XP','Set XP');parentEl('parentSolvedLabel').textContent=t('設定已解題數（全球題數）','Set solved count (global)');parentEl('applyProgressBtn').textContent=t('套用','Apply');parentEl('parentXp').value=xp;parentEl('parentSolved').value=solvedCount();parentEl('parentModal').hidden=false;lockFillParent();parentEl('parentPin').focus()};
+document.getElementById('parentBtn').onclick=function(){parentStage='pin';parentEl('parentTitle').textContent=t('家長區','Parent Area');parentEl('parentMsg').textContent=t('輸入家長 PIN','Enter parent PIN');parentEl('exportBtn').textContent=t('匯出進度','Export');parentEl('importBtn').textContent=t('匯入進度','Import');parentEl('resetBtn').textContent=t('重置進度','Reset');parentEl('parentOk').textContent=t('確定','OK');parentEl('parentClose').textContent=t('關閉','Close');parentEl('parentXpLabel').textContent=t('設定 XP','Set XP');parentEl('parentSolvedLabel').textContent=t('設定已解題數（全球題數）','Set solved count (global)');parentEl('applyProgressBtn').textContent=t('套用','Apply');parentEl('parentXp').value=xp;parentEl('parentSolved').value=solvedCount();parentEl('parentModal').hidden=false;lockFillParent();spellFillParent();parentEl('parentPin').focus()};
 parentEl('parentClose').onclick=closeParent;
 parentEl('parentOk').onclick=function(){if(parentStage=='pin'){if(!pinCheck(parentEl('parentPin').value)){parentEl('parentMsg').textContent=t('PIN 錯誤','Wrong PIN');return}parentStage='menu';parentEl('parentPin').hidden=true;parentEl('parentActions').hidden=false;parentEl('parentSettings').hidden=false;parentEl('parentXp').value=xp;parentEl('parentSolved').value=solvedCount();parentEl('parentOk').hidden=true;parentEl('parentMsg').textContent=t('選擇操作','Choose an action');}else if(parentStage=='import'){try{var o=JSON.parse(parentEl('importText').value);xp=Math.max(0,parseInt(o.xp)||0);lang=o.lang=='en'?'en':'zh';solvedSet={};if(Array.isArray(o.solved))o.solved.forEach(function(id){if(allP.some(function(st){return st.id==id}))solvedSet[id]=1});var ic=parseInt(o.cur);curP=(!isNaN(ic)&&ic>=0&&ic<allP.length)?ic:-1;pIdx=curP+1;localStorage.setItem('chess_xp',xp);localStorage.setItem('chess_lang',lang);saveProgress();
-if(heroOn){if(o.hero&&typeof o.hero.coins=='number'){hero=o.hero;var hd=heroDefault();for(var hk in hd)if(hero[hk]==undefined)hero[hk]=hd[hk];heroMigrate();heroDailyReset();heroSyncXp()}else{hero.coins=xp;hero.convertedXp=xp}heroSave()}if(o.timelock)lockApplyCfg(o.timelock);parentEl('parentXp').value=xp;parentEl('parentSolved').value=solvedCount();render();parentEl('parentMsg').textContent=t('匯入完成','Imported');parentStage='menu';parentEl('importText').hidden=true;parentEl('parentActions').hidden=false;parentEl('parentSettings').hidden=false;parentEl('parentOk').hidden=true;}catch(e){parentEl('parentMsg').textContent=t('格式錯誤','Invalid format')}}else if(parentStage=='reset'){xp=0;solvedSet={};curP=-1;pIdx=0;localStorage.setItem('chess_xp',0);saveProgress();if(heroOn){hero=heroDefault();heroDailyReset();heroSave()}parentEl('parentXp').value=0;parentEl('parentSolved').value=0;render();parentEl('parentMsg').textContent=t('已重置','Reset complete');parentStage='menu';parentEl('parentActions').hidden=false;parentEl('parentSettings').hidden=false;parentEl('parentOk').hidden=true;}};
-parentEl('exportBtn').onclick=function(){var data=JSON.stringify({xp:xp,lang:lang,solved:Object.keys(solvedSet),cur:curP,hero:heroOn?hero:undefined,timelock:{enabled:lockCfg.enabled,start:lockCfg.start,end:lockCfg.end}});parentEl('importText').value=data;parentEl('importText').hidden=false;parentEl('parentMsg').textContent=t('備份 JSON 已顯示，也會下載檔案','Backup JSON shown and downloaded');var a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(data);a.download='chess-progress.json';document.body.appendChild(a);a.click();a.remove();};
+if(heroOn){if(o.hero&&typeof o.hero.coins=='number'){hero=o.hero;var hd=heroDefault();for(var hk in hd)if(hero[hk]==undefined)hero[hk]=hd[hk];heroMigrate();heroDailyReset();heroSyncXp()}else{hero.coins=xp;hero.convertedXp=xp}heroSave()}if(o.timelock)lockApplyCfg(o.timelock);if(o.spell&&typeof o.spell=='object'){spell=o.spell;if(!spell.words)spell.words={};if(!spell.queue)spell.queue=[];spellSave();spellRenderBtn()}parentEl('parentXp').value=xp;parentEl('parentSolved').value=solvedCount();render();parentEl('parentMsg').textContent=t('匯入完成','Imported');parentStage='menu';parentEl('importText').hidden=true;parentEl('parentActions').hidden=false;parentEl('parentSettings').hidden=false;parentEl('parentOk').hidden=true;}catch(e){parentEl('parentMsg').textContent=t('格式錯誤','Invalid format')}}else if(parentStage=='reset'){xp=0;solvedSet={};curP=-1;pIdx=0;localStorage.setItem('chess_xp',0);saveProgress();if(heroOn){hero=heroDefault();heroDailyReset();heroSave()}spell={enabled:spell.enabled,words:{},day:'',today:0,queue:[],qday:''};spellSave();parentEl('parentXp').value=0;parentEl('parentSolved').value=0;render();parentEl('parentMsg').textContent=t('已重置','Reset complete');parentStage='menu';parentEl('parentActions').hidden=false;parentEl('parentSettings').hidden=false;parentEl('parentOk').hidden=true;}};
+parentEl('exportBtn').onclick=function(){var data=JSON.stringify({xp:xp,lang:lang,solved:Object.keys(solvedSet),cur:curP,hero:heroOn?hero:undefined,timelock:{enabled:lockCfg.enabled,start:lockCfg.start,end:lockCfg.end},spell:spell});parentEl('importText').value=data;parentEl('importText').hidden=false;parentEl('parentMsg').textContent=t('備份 JSON 已顯示，也會下載檔案','Backup JSON shown and downloaded');var a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(data);a.download='chess-progress.json';document.body.appendChild(a);a.click();a.remove();};
 parentEl('importBtn').onclick=function(){parentStage='import';parentEl('parentActions').hidden=true;parentEl('parentSettings').hidden=true;parentEl('importText').value='';parentEl('importText').hidden=false;parentEl('parentOk').hidden=false;parentEl('parentMsg').textContent=t('貼上備份 JSON 後按確定','Paste backup JSON, then OK')};
 parentEl('resetBtn').onclick=function(){parentStage='reset';parentEl('parentActions').hidden=true;parentEl('parentSettings').hidden=true;parentEl('parentOk').hidden=false;parentEl('parentMsg').textContent=t('確定重置進度？按確定執行','Reset progress? Press OK to confirm')};
 parentEl('applyProgressBtn').onclick=function(){xp=Math.max(0,parseInt(parentEl('parentXp').value)||0);var n=parseInt(parentEl('parentSolved').value)||0;n=Math.max(0,Math.min(allP.length,n));solvedSet={};for(var i=0;i<n;i++)solvedSet[allP[i].id]=1;curP=n>0?n-1:-1;pIdx=n;localStorage.setItem('chess_xp',xp);saveProgress();if(heroOn){heroSyncXp();heroCheckQuests();heroSave()}parentEl('parentXp').value=xp;parentEl('parentSolved').value=n;parentEl('parentMsg').textContent=t('已套用：XP '+xp+'，已解 '+n+' 題','Applied: XP '+xp+', solved '+n);render()};
@@ -467,3 +467,128 @@ function lockFillParent(){
  if(typeof setInterval==='function')setInterval(lockCheck,30000);
 })();
 
+
+// ===== 拼字遊戲 (spelling) =====
+var SPELL_WORDS=(typeof window!=='undefined'&&window.SPELL_WORDS)||[];
+var spell={enabled:false,words:{},day:'',today:0,queue:[],qday:''};
+try{var _sp=JSON.parse(localStorage.getItem('chess_spell')||'null');if(_sp&&typeof _sp=='object')spell=_sp}catch(e){}
+if(!spell.words)spell.words={}; if(!spell.queue)spell.queue=[];
+function spellSave(){try{localStorage.setItem('chess_spell',JSON.stringify(spell))}catch(e){}}
+function spellToday(d){d=d||new Date();var p=function(n){return(n<10?'0':'')+n};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
+function spellAddDays(ds,n){var d=new Date(ds+'T12:00:00');d.setDate(d.getDate()+n);return spellToday(d)}
+function spellDayReset(){var td=spellToday();if(spell.day!==td){spell.day=td;spell.today=0;spellSave()}}
+// 每日題組：到期複習（錯多優先）＋新字（依序），共10題
+function spellBuildQueue(today){
+ var due=[],fresh=[];
+ SPELL_WORDS.forEach(function(w,i){var s=spell.words[w];
+  if(!s)fresh.push(w); else if(s.due&&s.due<=today)due.push(w);});
+ due.sort(function(a,b){return (spell.words[b].err||0)-(spell.words[a].err||0)});
+ var q=due.slice(0,10);
+ for(var i=0;q.length<10&&i<fresh.length;i++)q.push(fresh[i]);
+ return q;
+}
+function spellQueue(){
+ spellDayReset();var td=spellToday();
+ if(spell.qday!==td){spell.queue=spellBuildQueue(td);spell.qday=td;spellSave()}
+ // 已完成（今天做過）的不再出：以 last==today 過濾
+ return spell.queue.filter(function(w){var s=spell.words[w];return !(s&&s.last===td)});
+}
+function spellKind(w){var s=spell.words[w];if(!s)return'new';if(s.strengthen)return'strengthen';return'review'}
+// 完成一題：errors=點錯次數。回傳金幣（每日上限10題、每題5）
+function spellComplete(w,errors,practice){
+ var td=spellToday();spellDayReset();
+ var s=spell.words[w]||{stage:0,err:0};
+ s.last=td;s.err=errors;
+ if(errors>=3){s.stage=0;s.strengthen=true;s.due=spellAddDays(td,1)}
+ else{s.strengthen=false;var iv=[1,3,7,14][Math.min(s.stage,3)];s.due=spellAddDays(td,iv);s.stage=Math.min(s.stage+1,4)}
+ spell.words[w]=s;
+ var coins=0;
+ if(!practice&&spell.today<10){spell.today++;coins=5;if(typeof heroAddCoins=='function')heroAddCoins(5)}
+ spellSave();return coins;
+}
+// 字母池：單字字母＋干擾（新字/加強+2、複習+3）
+function spellPool(w,kind,rng){
+ rng=rng||Math.random;
+ var letters=w.split(''),need=(kind=='review')?3:2,alpha='abcdefghijklmnopqrstuvwxyz',added=0,guard=0;
+ while(added<need&&guard++<200){var c=alpha[Math.floor(rng()*26)];
+  if(w.indexOf(c)<0&&letters.indexOf(c)<0){letters.push(c);added++}}
+ for(var i=letters.length-1;i>0;i--){var j=Math.floor(rng()*(i+1));var tmp=letters[i];letters[i]=letters[j];letters[j]=tmp}
+ if(letters.join('')===w&&letters.length>1){var t2=letters[0];letters[0]=letters[1];letters[1]=t2}
+ return letters;
+}
+// ===== UI =====
+var spellCur=null,spellPos=0,spellErr=0,spellPractice=false,spellPhase='show';
+function spellEl(id){return document.getElementById(id)}
+function spellRenderBtn(){var b=spellEl('spellBtn');if(b){b.hidden=!spell.enabled;b.textContent=t('拼字','Spelling')}}
+function spellOpen(){
+ spellDayReset();
+ var q=spellQueue();
+ spellPractice=(spell.today>=10||q.length===0);
+ if(spellPractice){
+  // 練習：已學過的字隨機，或下一個新字
+  var learned=SPELL_WORDS.filter(function(w){return spell.words[w]});
+  var pool=learned.length?learned:SPELL_WORDS.slice(0,10);
+  spellCur=pool[Math.floor(Math.random()*pool.length)];
+ }else spellCur=q[0];
+ spellErr=0;spellPos=0;
+ var kind=spellPractice?'review':spellKind(spellCur);
+ spellPhase=(kind=='review')?'spell':'show';
+ spellEl('spellModal').hidden=false;spellRender();
+}
+function spellRender(){
+ var w=spellCur,kind=spellPractice?'review':spellKind(w);
+ spellEl('spellTitle').textContent=t('拼字遊戲','Spelling');
+ spellEl('spellProgress').textContent=spellPractice
+  ?t('練習（不給金幣）','Practice (no coins)')
+  :t('今天第 ','Today ')+(spell.today+1)+' / 10'+t(' 題','');
+ spellEl('spellImg').src='spell/'+w+'.webp';
+ spellEl('spellWord').textContent=(spellPhase=='show')?w.toUpperCase():'';
+ spellEl('spellStart').hidden=(spellPhase!=='show');
+ spellEl('spellStart').textContent=t('開始拼！','Start spelling!');
+ spellEl('spellAudio').textContent=t('聽發音','Listen');
+ spellEl('spellClose').textContent=t('關閉','Close');
+ var slots=spellEl('spellSlots');slots.innerHTML='';
+ for(var i=0;i<w.length;i++){var d=document.createElement('span');d.className='spellSlot';
+  d.textContent=(spellPhase=='spell'&&i<spellPos)?w[i].toUpperCase():'';slots.appendChild(d)}
+ var poolEl=spellEl('spellPool');poolEl.innerHTML='';
+ if(spellPhase=='spell'){
+  spellPool(w,kind).forEach(function(c){
+   var b=document.createElement('button');b.className='spellLetter';b.textContent=c.toUpperCase();
+   b.onclick=function(){spellPick(c,b)};poolEl.appendChild(b)});
+ }
+ spellEl('spellMsg').textContent=spellPhase=='show'
+  ?t('先看一看、聽一聽，記住怎麼拼！','Look and listen, remember the spelling!')
+  :(spellPractice?t('拼拼看！','Spell it!'):t('拼對 +5 金幣','Spell it for +5 coins'));
+}
+function spellPick(c,btn){
+ var w=spellCur;
+ if(c===w[spellPos]){btn.disabled=true;btn.classList.add('used');spellPos++;
+  var slots=spellEl('spellSlots').children;
+  if(slots[spellPos-1])slots[spellPos-1].textContent=c.toUpperCase();
+  if(spellPos>=w.length){
+   var coins=spellComplete(w,spellErr,spellPractice);
+   spellEl('spellMsg').textContent=coins>0
+    ?t('太棒了！+5 金幣','Great! +5 coins'):t('太棒了！','Great!');
+   if(typeof render=='function')render();
+   setTimeout(function(){if(!spellEl('spellModal').hidden)spellOpen()},1400);
+  }
+ }else{spellErr++;btn.classList.add('shake');
+  setTimeout(function(){btn.classList.remove('shake')},450)}
+}
+function spellFillParent(){
+ var e=spellEl('spellEnable');if(e)e.checked=!!spell.enabled;
+ var l=spellEl('spellEnableLabel');if(l)l.textContent=t('拼字遊戲','Spelling game');
+ var n=spellEl('spellNote');if(n)n.textContent=t('開啟後首頁出現拼字按鈕。每天10題、每題+5金幣，間隔複習。','Shows a Spelling button on the home screen. 10 words a day, +5 coins each, spaced review.');
+}
+(function(){
+ var b=spellEl('spellBtn');if(b)b.onclick=spellOpen;
+ var c=spellEl('spellClose');if(c)c.onclick=function(){spellEl('spellModal').hidden=true};
+ var a=spellEl('spellAudio');if(a)a.onclick=function(){
+  try{var au=new Audio('spell/'+spellCur+'.mp3');au.play()}catch(e){}};
+ var s=spellEl('spellStart');if(s)s.onclick=function(){spellPhase='spell';spellPos=0;spellRender();
+  try{var au=new Audio('spell/'+spellCur+'.mp3');au.play()}catch(e){}};
+ var en=spellEl('spellEnable');if(en)en.onchange=function(){
+  spell.enabled=en.checked;spellSave();spellRenderBtn();
+  if(typeof parentEl=='function')parentEl('parentMsg').textContent=t('拼字遊戲：','Spelling game: ')+(spell.enabled?t('開啟','on'):t('關閉','off'))};
+ spellRenderBtn();
+})();
