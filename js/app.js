@@ -36,8 +36,30 @@ else if(game.in_checkmate())s=modeLabel()+' · '+t('將殺！'+(game.turn()=='w'
 else if(game.in_draw())s=modeLabel()+' · '+t('和棋','Draw');
 else{var turnTxt=botTurn()?t(game.turn()=='w'?'白方思考':'黑方思考',(game.turn()=='w'?'White':'Black')+' thinking'):t(game.turn()=='w'?'白方走':'黑方走',(game.turn()=='w'?'White':'Black')+' to move');s=modeLabel()+' · '+turnTxt+(game.in_check()?t(' · 將軍！',' · Check!'):'')}
 document.getElementById('status').innerHTML=s;}
-function clickSq(sq){if(mode=='game'&&(!humanTurn()||game.game_over()))return;var p=game.get(sq);
-if(selected){var mv=game.move({from:selected,to:sq,promotion:'q'});if(mv){selected=null;var wasPuzzle=(mode=='puzzle');if(!wasPuzzle){flashMsg='';hintSq=null}if(mode=='puzzle'){if(mv.from+mv.to==puzzle.solution[pStep]){pStep++;pWrong=0;hintSq=null;if(pStep>=puzzle.solution.length){finishPuzzle();}else{var opp=puzzle.solution[pStep];game.move({from:opp.slice(0,2),to:opp.slice(2,4),promotion:'q'});pStep++;if(pStep>=puzzle.solution.length){finishPuzzle();}else flashMsg=t('對！繼續','Correct! Keep going');}}else{pWrong++;game.undo();if(pWrong>=2){hintSq=puzzle.solution[pStep].slice(0,2);flashMsg=t('提示：框起來的棋子先走','Hint: move the outlined piece');}else{hintSq=null;flashMsg=t('再想想','Try again');}}}if(!wasPuzzle)maybeAwardXp();render();if(!wasPuzzle&&botTurn()&&!game.game_over())setTimeout(bot,300);return;}}
+var promoPending=null;
+function isPromoMove(from,to){var p=game.get(from);if(!p||p.type!='p')return false;
+ if(!((p.color=='w'&&to[1]=='8')||(p.color=='b'&&to[1]=='1')))return false;
+ var ms=game.moves({square:from,verbose:true});
+ for(var i=0;i<ms.length;i++)if(ms[i].to==to&&ms[i].promotion)return true;
+ return false}
+function renderPromo(){var c=promoPending?promoPending.color:'w';
+ document.getElementById('promoTitle').textContent=t('升變成哪一個？','Promote to which piece?');
+ var items=[['Q','皇后','Queen'],['R','城堡','Rook'],['B','主教','Bishop'],['N','騎士','Knight']];
+ items.forEach(function(it){document.getElementById('promo'+it[0]+'Img').src='./pieces/cburnett/'+c+it[0]+'.svg';
+  document.getElementById('promo'+it[0]+'Label').textContent=t(it[1],it[2])});
+ document.getElementById('promoCancel').textContent=t('取消','Cancel')}
+function showPromo(from,to){promoPending={from:from,to:to,color:game.get(from).color};renderPromo();document.getElementById('promoModal').hidden=false}
+function hidePromo(){document.getElementById('promoModal').hidden=true}
+// 取消（按取消或點彈窗外面）：不完成移動，小兵保持選取狀態，可改走別步
+function cancelPromo(){promoPending=null;hidePromo();render()}
+function choosePromo(pr){if(!promoPending)return;var pp=promoPending;promoPending=null;hidePromo();doMove(pp.from,pp.to,pr)}
+['Q','R','B','N'].forEach(function(k){document.getElementById('promo'+k).onclick=function(){choosePromo(k.toLowerCase())}});
+document.getElementById('promoCancel').onclick=cancelPromo;
+document.getElementById('promoModal').onclick=function(e){if(e&&e.target===this)cancelPromo()};
+function doMove(from,to,promo){var mv=game.move({from:from,to:to,promotion:promo||'q'});if(!mv)return false;selected=null;var wasPuzzle=(mode=='puzzle');if(!wasPuzzle){flashMsg='';hintSq=null}if(mode=='puzzle'){if(mv.from+mv.to==puzzle.solution[pStep]){pStep++;pWrong=0;hintSq=null;if(pStep>=puzzle.solution.length){finishPuzzle();}else{var opp=puzzle.solution[pStep];game.move({from:opp.slice(0,2),to:opp.slice(2,4),promotion:'q'});pStep++;if(pStep>=puzzle.solution.length){finishPuzzle();}else flashMsg=t('對！繼續','Correct! Keep going');}}else{pWrong++;game.undo();if(pWrong>=2){hintSq=puzzle.solution[pStep].slice(0,2);flashMsg=t('提示：框起來的棋子先走','Hint: move the outlined piece');}else{hintSq=null;flashMsg=t('再想想','Try again');}}}if(!wasPuzzle)maybeAwardXp();render();if(!wasPuzzle&&botTurn()&&!game.game_over())setTimeout(bot,300);return true}
+function clickSq(sq){if(promoPending)return;if(mode=='game'&&(!humanTurn()||game.game_over()))return;var p=game.get(sq);
+if(selected){if(mode=='game'&&isPromoMove(selected,sq)){showPromo(selected,sq);return}
+ if(doMove(selected,sq,'q'))return;}
 if(p&&p.color==game.turn())selected=sq;else selected=null;render();}
 
 var sfWorker=null,sfReady=false;
