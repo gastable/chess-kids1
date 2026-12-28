@@ -375,25 +375,35 @@ function lockTrustedNow(){
  }catch(e){}
  return null;
 }
-var lockTempUntil=0; // 家長 PIN 臨時解鎖到期（推算/系統時間 ms）
+var lockTempUntil=0; // 家長 PIN 臨時解鎖到期（以 eff 推算時間為準，ms）
 function lockState(nowMs){
  if(!lockCfg.enabled)return{locked:false,reason:'off'};
  var sys=(typeof nowMs==='number')?nowMs:Date.now();
  var trusted=lockTrustedNow();
  var eff=(trusted!==null)?trusted:sys;
- if(sys<lockTempUntil||eff<lockTempUntil)return{locked:false,reason:'temp',eff:eff};
- if(trusted!==null&&Math.abs(sys-trusted)>5*60*1000)return{locked:true,reason:'tamper',eff:eff};
+ // 有網路對時且系統時間已改回正常（差<=5分鐘）：自癒——lastseen 重置為 trusted，
+ // 清除先前竄改/臨時解鎖寫入的未來時間污染，自動解除 tamper 鎖。
+ if(trusted!==null&&Math.abs(sys-trusted)<=5*60*1000){
+  try{localStorage.setItem('chess_lastseen',String(trusted))}catch(e){}
+ }
+ if(eff<lockTempUntil)return{locked:false,reason:'temp',eff:eff,trusted:trusted};
+ if(trusted!==null&&Math.abs(sys-trusted)>5*60*1000)return{locked:true,reason:'tamper',eff:eff,trusted:trusted};
  if(trusted===null){
   var last=parseInt(localStorage.getItem('chess_lastseen')||'0');
-  if(last&&sys<last-5*60*1000)return{locked:true,reason:'tamper',eff:eff};
+  if(last&&sys<last-5*60*1000)return{locked:true,reason:'tamper',eff:eff,trusted:null};
  }
- if(!lockInWindow(new Date(eff)))return{locked:true,reason:'window',eff:eff};
- return{locked:false,reason:'ok',eff:eff};
+ if(!lockInWindow(new Date(eff)))return{locked:true,reason:'window',eff:eff,trusted:trusted};
+ return{locked:false,reason:'ok',eff:eff,trusted:trusted};
 }
 function lockTouch(eff){try{var v=eff||Date.now(),last=parseInt(localStorage.getItem('chess_lastseen')||'0');if(v>last)localStorage.setItem('chess_lastseen',String(v))}catch(e){}}
+// 只記錄可信時間：temp 解鎖且無 trusted 時 eff 是未驗證的系統時間（可能被竄改到未來），
+// 寫入 lastseen 會在時間改回後永久誤觸 tamper，故跳過。
+function lockTouchState(st){if(!st||st.locked)return;
+ if(st.reason=='temp'&&st.trusted===null)return;
+ lockTouch(st.eff)}
 function lockRender(st){
  var m=document.getElementById('lockModal');if(!m)return;
- if(!st.locked){m.hidden=true;lockTouch(st.eff);return}
+ if(!st.locked){m.hidden=true;lockTouchState(st);return}
  m.hidden=false;
  document.getElementById('lockTitle').textContent=st.reason=='tamper'?t('時間異常','Time Problem'):t('休息時間','Rest Time');
  document.getElementById('lockMsg').textContent=st.reason=='tamper'
@@ -424,7 +434,11 @@ function lockFillParent(){
  var ok=document.getElementById('lockOk');
  if(ok)ok.onclick=function(){
   var v=document.getElementById('lockPin').value;
-  if(pinCheck(v)){var st=lockState();lockTempUntil=Math.max(Date.now(),st.eff||0)+30*60*1000;
+  if(pinCheck(v)){var st=lockState();lockTempUntil=(st.eff||Date.now())+30*60*1000;
+   // PIN 解鎖清除 tamper 污染：有 trusted 以 trusted 為準，無 trusted 直接清掉 lastseen，
+   // 時間改回正常後不再重鎖（舊版只增不減，未來時間永久卡住）。
+   try{if(st.trusted!==null&&st.trusted!==undefined)localStorage.setItem('chess_lastseen',String(st.trusted));
+   else localStorage.removeItem('chess_lastseen')}catch(e){}
    document.getElementById('lockPin').value='';lockCheck()}
   else document.getElementById('lockMsg').textContent=t('PIN 錯誤','Wrong PIN');
  };
