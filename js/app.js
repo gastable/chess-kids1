@@ -91,11 +91,11 @@ render();
 var parentStage='pin';
 function parentEl(id){return document.getElementById(id)}
 function closeParent(){parentEl('parentModal').hidden=true;parentStage='pin';parentEl('parentPin').value='';parentEl('importText').value='';parentEl('importText').hidden=true;parentEl('parentActions').hidden=true;parentEl('parentSettings').hidden=true;parentEl('parentPin').hidden=false;parentEl('parentOk').hidden=false}
-document.getElementById('parentBtn').onclick=function(){parentStage='pin';parentEl('parentTitle').textContent=t('家長區','Parent Area');parentEl('parentMsg').textContent=t('輸入家長 PIN','Enter parent PIN');parentEl('exportBtn').textContent=t('匯出進度','Export');parentEl('importBtn').textContent=t('匯入進度','Import');parentEl('resetBtn').textContent=t('重置進度','Reset');parentEl('parentOk').textContent=t('確定','OK');parentEl('parentClose').textContent=t('關閉','Close');parentEl('parentXpLabel').textContent=t('設定 XP','Set XP');parentEl('parentSolvedLabel').textContent=t('設定已解題數（全球題數）','Set solved count (global)');parentEl('applyProgressBtn').textContent=t('套用','Apply');parentEl('parentXp').value=xp;parentEl('parentSolved').value=solvedCount();parentEl('parentModal').hidden=false;parentEl('parentPin').focus()};
+document.getElementById('parentBtn').onclick=function(){parentStage='pin';parentEl('parentTitle').textContent=t('家長區','Parent Area');parentEl('parentMsg').textContent=t('輸入家長 PIN','Enter parent PIN');parentEl('exportBtn').textContent=t('匯出進度','Export');parentEl('importBtn').textContent=t('匯入進度','Import');parentEl('resetBtn').textContent=t('重置進度','Reset');parentEl('parentOk').textContent=t('確定','OK');parentEl('parentClose').textContent=t('關閉','Close');parentEl('parentXpLabel').textContent=t('設定 XP','Set XP');parentEl('parentSolvedLabel').textContent=t('設定已解題數（全球題數）','Set solved count (global)');parentEl('applyProgressBtn').textContent=t('套用','Apply');parentEl('parentXp').value=xp;parentEl('parentSolved').value=solvedCount();parentEl('parentModal').hidden=false;lockFillParent();parentEl('parentPin').focus()};
 parentEl('parentClose').onclick=closeParent;
-parentEl('parentOk').onclick=function(){if(parentStage=='pin'){if(parentEl('parentPin').value!='1228'){parentEl('parentMsg').textContent=t('PIN 錯誤','Wrong PIN');return}parentStage='menu';parentEl('parentPin').hidden=true;parentEl('parentActions').hidden=false;parentEl('parentSettings').hidden=false;parentEl('parentXp').value=xp;parentEl('parentSolved').value=solvedCount();parentEl('parentOk').hidden=true;parentEl('parentMsg').textContent=t('選擇操作','Choose an action');}else if(parentStage=='import'){try{var o=JSON.parse(parentEl('importText').value);xp=Math.max(0,parseInt(o.xp)||0);lang=o.lang=='en'?'en':'zh';solvedSet={};if(Array.isArray(o.solved))o.solved.forEach(function(id){if(allP.some(function(st){return st.id==id}))solvedSet[id]=1});var ic=parseInt(o.cur);curP=(!isNaN(ic)&&ic>=0&&ic<allP.length)?ic:-1;pIdx=curP+1;localStorage.setItem('chess_xp',xp);localStorage.setItem('chess_lang',lang);saveProgress();
-if(heroOn){if(o.hero&&typeof o.hero.coins=='number'){hero=o.hero;var hd=heroDefault();for(var hk in hd)if(hero[hk]==undefined)hero[hk]=hd[hk];heroMigrate();heroDailyReset();heroSyncXp()}else{hero.coins=xp;hero.convertedXp=xp}heroSave()}parentEl('parentXp').value=xp;parentEl('parentSolved').value=solvedCount();render();parentEl('parentMsg').textContent=t('匯入完成','Imported');parentStage='menu';parentEl('importText').hidden=true;parentEl('parentActions').hidden=false;parentEl('parentSettings').hidden=false;parentEl('parentOk').hidden=true;}catch(e){parentEl('parentMsg').textContent=t('格式錯誤','Invalid format')}}else if(parentStage=='reset'){xp=0;solvedSet={};curP=-1;pIdx=0;localStorage.setItem('chess_xp',0);saveProgress();if(heroOn){hero=heroDefault();heroDailyReset();heroSave()}parentEl('parentXp').value=0;parentEl('parentSolved').value=0;render();parentEl('parentMsg').textContent=t('已重置','Reset complete');parentStage='menu';parentEl('parentActions').hidden=false;parentEl('parentSettings').hidden=false;parentEl('parentOk').hidden=true;}};
-parentEl('exportBtn').onclick=function(){var data=JSON.stringify({xp:xp,lang:lang,solved:Object.keys(solvedSet),cur:curP,hero:heroOn?hero:undefined});parentEl('importText').value=data;parentEl('importText').hidden=false;parentEl('parentMsg').textContent=t('備份 JSON 已顯示，也會下載檔案','Backup JSON shown and downloaded');var a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(data);a.download='chess-progress.json';document.body.appendChild(a);a.click();a.remove();};
+parentEl('parentOk').onclick=function(){if(parentStage=='pin'){if(!pinCheck(parentEl('parentPin').value)){parentEl('parentMsg').textContent=t('PIN 錯誤','Wrong PIN');return}parentStage='menu';parentEl('parentPin').hidden=true;parentEl('parentActions').hidden=false;parentEl('parentSettings').hidden=false;parentEl('parentXp').value=xp;parentEl('parentSolved').value=solvedCount();parentEl('parentOk').hidden=true;parentEl('parentMsg').textContent=t('選擇操作','Choose an action');}else if(parentStage=='import'){try{var o=JSON.parse(parentEl('importText').value);xp=Math.max(0,parseInt(o.xp)||0);lang=o.lang=='en'?'en':'zh';solvedSet={};if(Array.isArray(o.solved))o.solved.forEach(function(id){if(allP.some(function(st){return st.id==id}))solvedSet[id]=1});var ic=parseInt(o.cur);curP=(!isNaN(ic)&&ic>=0&&ic<allP.length)?ic:-1;pIdx=curP+1;localStorage.setItem('chess_xp',xp);localStorage.setItem('chess_lang',lang);saveProgress();
+if(heroOn){if(o.hero&&typeof o.hero.coins=='number'){hero=o.hero;var hd=heroDefault();for(var hk in hd)if(hero[hk]==undefined)hero[hk]=hd[hk];heroMigrate();heroDailyReset();heroSyncXp()}else{hero.coins=xp;hero.convertedXp=xp}heroSave()}if(o.timelock)lockApplyCfg(o.timelock);parentEl('parentXp').value=xp;parentEl('parentSolved').value=solvedCount();render();parentEl('parentMsg').textContent=t('匯入完成','Imported');parentStage='menu';parentEl('importText').hidden=true;parentEl('parentActions').hidden=false;parentEl('parentSettings').hidden=false;parentEl('parentOk').hidden=true;}catch(e){parentEl('parentMsg').textContent=t('格式錯誤','Invalid format')}}else if(parentStage=='reset'){xp=0;solvedSet={};curP=-1;pIdx=0;localStorage.setItem('chess_xp',0);saveProgress();if(heroOn){hero=heroDefault();heroDailyReset();heroSave()}parentEl('parentXp').value=0;parentEl('parentSolved').value=0;render();parentEl('parentMsg').textContent=t('已重置','Reset complete');parentStage='menu';parentEl('parentActions').hidden=false;parentEl('parentSettings').hidden=false;parentEl('parentOk').hidden=true;}};
+parentEl('exportBtn').onclick=function(){var data=JSON.stringify({xp:xp,lang:lang,solved:Object.keys(solvedSet),cur:curP,hero:heroOn?hero:undefined,timelock:{enabled:lockCfg.enabled,start:lockCfg.start,end:lockCfg.end}});parentEl('importText').value=data;parentEl('importText').hidden=false;parentEl('parentMsg').textContent=t('備份 JSON 已顯示，也會下載檔案','Backup JSON shown and downloaded');var a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(data);a.download='chess-progress.json';document.body.appendChild(a);a.click();a.remove();};
 parentEl('importBtn').onclick=function(){parentStage='import';parentEl('parentActions').hidden=true;parentEl('parentSettings').hidden=true;parentEl('importText').value='';parentEl('importText').hidden=false;parentEl('parentOk').hidden=false;parentEl('parentMsg').textContent=t('貼上備份 JSON 後按確定','Paste backup JSON, then OK')};
 parentEl('resetBtn').onclick=function(){parentStage='reset';parentEl('parentActions').hidden=true;parentEl('parentSettings').hidden=true;parentEl('parentOk').hidden=false;parentEl('parentMsg').textContent=t('確定重置進度？按確定執行','Reset progress? Press OK to confirm')};
 parentEl('applyProgressBtn').onclick=function(){xp=Math.max(0,parseInt(parentEl('parentXp').value)||0);var n=parseInt(parentEl('parentSolved').value)||0;n=Math.max(0,Math.min(allP.length,n));solvedSet={};for(var i=0;i<n;i++)solvedSet[allP[i].id]=1;curP=n>0?n-1:-1;pIdx=n;localStorage.setItem('chess_xp',xp);saveProgress();if(heroOn){heroSyncXp();heroCheckQuests();heroSave()}parentEl('parentXp').value=xp;parentEl('parentSolved').value=n;parentEl('parentMsg').textContent=t('已套用：XP '+xp+'，已解 '+n+' 題','Applied: XP '+xp+', solved '+n);render()};
@@ -322,3 +322,108 @@ if(heroOn){
 }
 
 if(heroOn)render();
+
+// ===== 時間鎖 + 家長 PIN (v1.0.48) =====
+// PIN: 本機儲存雜湊，預設沿用舊 PIN；匯出不含 PIN；重置進度不重置 PIN，忘記無後門。
+function pinHash(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return 'h'+h.toString(36)}
+function pinStored(){return localStorage.getItem('chess_pin')||pinHash('1228')}
+function pinCheck(v){return !!v&&pinHash(String(v))===pinStored()}
+function pinChange(oldPin,newPin,newPin2){
+ if(!pinCheck(oldPin))return 'old';
+ if(!/^\d{4,8}$/.test(newPin||''))return 'format';
+ if(newPin!==newPin2)return 'match';
+ localStorage.setItem('chess_pin',pinHash(newPin));return 'ok';
+}
+var lockCfg={enabled:true,start:'07:00',end:'22:00'};
+try{var _lc=JSON.parse(localStorage.getItem('chess_timelock')||'null');if(_lc)lockCfg={enabled:_lc.enabled!==false,start:_lc.start||'07:00',end:_lc.end||'22:00'}}catch(e){}
+function lockSaveCfg(){localStorage.setItem('chess_timelock',JSON.stringify(lockCfg))}
+function lockApplyCfg(c){lockCfg={enabled:c.enabled!==false,start:/^\d{2}:\d{2}$/.test(c.start||'')?c.start:'07:00',end:/^\d{2}:\d{2}$/.test(c.end||'')?c.end:'22:00'};lockSaveCfg();lockCheck()}
+function lockMins(hm){var p=String(hm).split(':');return (+p[0])*60+(+p[1])}
+function lockInWindow(date){var m=date.getHours()*60+date.getMinutes(),s=lockMins(lockCfg.start),e=lockMins(lockCfg.end);
+ if(s===e)return true; return s<e?(m>=s&&m<e):(m>=s||m<e)}
+// 精準對時：APK 原生 bridge 提供 elapsedRealtime 與 NTP 網路時間；
+// trusted = 網路時間 + (elapsedNow - 網路時間取得時的 elapsed)，改系統時間影響不了。
+function lockTrustedNow(){
+ try{
+  var n=(typeof window!=='undefined'&&window.ChessNative)||null;
+  if(n&&n.getNetworkTimeMs&&n.getElapsedRealtimeMs){
+   var net=n.getNetworkTimeMs(),netEl=n.getNetworkElapsedMs(),el=n.getElapsedRealtimeMs();
+   if(net>0&&el>=netEl)return net+(el-netEl);
+  }
+ }catch(e){}
+ return null;
+}
+var lockTempUntil=0; // 家長 PIN 臨時解鎖到期（推算/系統時間 ms）
+function lockState(nowMs){
+ if(!lockCfg.enabled)return{locked:false,reason:'off'};
+ var sys=(typeof nowMs==='number')?nowMs:Date.now();
+ var trusted=lockTrustedNow();
+ var eff=(trusted!==null)?trusted:sys;
+ if(sys<lockTempUntil||eff<lockTempUntil)return{locked:false,reason:'temp',eff:eff};
+ if(trusted!==null&&Math.abs(sys-trusted)>5*60*1000)return{locked:true,reason:'tamper',eff:eff};
+ if(trusted===null){
+  var last=parseInt(localStorage.getItem('chess_lastseen')||'0');
+  if(last&&sys<last-5*60*1000)return{locked:true,reason:'tamper',eff:eff};
+ }
+ if(!lockInWindow(new Date(eff)))return{locked:true,reason:'window',eff:eff};
+ return{locked:false,reason:'ok',eff:eff};
+}
+function lockTouch(eff){try{var v=eff||Date.now(),last=parseInt(localStorage.getItem('chess_lastseen')||'0');if(v>last)localStorage.setItem('chess_lastseen',String(v))}catch(e){}}
+function lockRender(st){
+ var m=document.getElementById('lockModal');if(!m)return;
+ if(!st.locked){m.hidden=true;lockTouch(st.eff);return}
+ m.hidden=false;
+ document.getElementById('lockTitle').textContent=st.reason=='tamper'?t('時間異常','Time Problem'):t('休息時間','Rest Time');
+ document.getElementById('lockMsg').textContent=st.reason=='tamper'
+  ?t('裝置時間好像被改過，請家長輸入 PIN 解鎖。','The device time seems to have been changed. A parent PIN is needed to unlock.')
+  :t('現在不是可玩時間，休息一下吧！','It is not play time right now. Take a break!');
+ document.getElementById('lockWindow').textContent=t('可玩時間 ','Play time ')+lockCfg.start+' – '+lockCfg.end;
+ document.getElementById('lockOk').textContent=t('家長解鎖（30 分鐘）','Parent unlock (30 min)');
+ document.getElementById('lockLang').textContent=lang=='zh'?'EN':'中文';
+}
+function lockCheck(){var st=lockState();lockRender(st);return st}
+function lockFillParent(){
+ var set=function(id,zh,en){var e=document.getElementById(id);if(e)e.textContent=t(zh,en)};
+ set('lockEnableLabel','時間鎖','Time lock');set('lockStartLabel','可玩開始','Play from');set('lockEndLabel','可玩結束','Play until');
+ set('applyLockBtn','套用時間鎖','Apply time lock');
+ set('pinOldLabel','舊 PIN','Old PIN');set('pinNewLabel','新 PIN（4-8 碼數字）','New PIN (4-8 digits)');
+ set('pinNew2Label','再輸入新 PIN','Repeat new PIN');set('changePinBtn','更改 PIN','Change PIN');
+ var en=document.getElementById('lockEnable');if(en)en.checked=lockCfg.enabled;
+ var s=document.getElementById('lockStart');if(s)s.value=lockCfg.start;
+ var e2=document.getElementById('lockEnd');if(e2)e2.value=lockCfg.end;
+ var note=document.getElementById('lockNote');
+ if(note)note.textContent=t('時段外開啟會鎖定，家長 PIN 可臨時解鎖 30 分鐘。APK 連網時自動對時，改系統時間會被鎖定；網頁版以裝置時間為準。',
+  'Outside play hours the app locks; parent PIN unlocks for 30 minutes. The app syncs time online and locks if the device clock is changed; the web version uses the device clock.');
+ var pn=document.getElementById('pinNote');
+ if(pn)pn.textContent=t('PIN 只存在這台裝置，不會匯出。忘記 PIN 沒有後門，重置進度也不會重置 PIN，請記好。',
+  'The PIN stays on this device and is never exported. There is no back door if forgotten, and resetting progress does not reset the PIN.');
+}
+(function(){
+ var ok=document.getElementById('lockOk');
+ if(ok)ok.onclick=function(){
+  var v=document.getElementById('lockPin').value;
+  if(pinCheck(v)){var st=lockState();lockTempUntil=Math.max(Date.now(),st.eff||0)+30*60*1000;
+   document.getElementById('lockPin').value='';lockCheck()}
+  else document.getElementById('lockMsg').textContent=t('PIN 錯誤','Wrong PIN');
+ };
+ var lg=document.getElementById('lockLang');
+ if(lg)lg.onclick=function(){lang=lang=='zh'?'en':'zh';localStorage.setItem('chess_lang',lang);render();lockCheck()};
+ var ab=document.getElementById('applyLockBtn');
+ if(ab)ab.onclick=function(){
+  lockApplyCfg({enabled:document.getElementById('lockEnable').checked,
+   start:document.getElementById('lockStart').value,end:document.getElementById('lockEnd').value});
+  parentEl('parentMsg').textContent=t('時間鎖已套用：','Time lock applied: ')+(lockCfg.enabled?lockCfg.start+' – '+lockCfg.end:t('關閉','off'));
+ };
+ var cb=document.getElementById('changePinBtn');
+ if(cb)cb.onclick=function(){
+  var r=pinChange(document.getElementById('pinOld').value,document.getElementById('pinNew').value,document.getElementById('pinNew2').value);
+  parentEl('parentMsg').textContent=r=='ok'?t('PIN 已更改','PIN changed')
+   :r=='old'?t('舊 PIN 錯誤','Old PIN is wrong')
+   :r=='format'?t('新 PIN 要 4-8 碼數字','New PIN must be 4-8 digits')
+   :t('兩次新 PIN 不一樣','New PINs do not match');
+  if(r=='ok'){document.getElementById('pinOld').value='';document.getElementById('pinNew').value='';document.getElementById('pinNew2').value=''}
+ };
+ lockCheck();
+ if(typeof setInterval==='function')setInterval(lockCheck,30000);
+})();
+
