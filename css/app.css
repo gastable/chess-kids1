@@ -68,7 +68,8 @@ button:disabled,select:disabled{opacity:.45}
 }
 #heroModal{position:fixed;inset:0;background:rgba(59,42,23,.55);display:flex;align-items:center;justify-content:center;z-index:11}
 #heroModal[hidden]{display:none}
-.heroCard2{background:#FBF3E4;border:3px solid #7C4A21;border-radius:12px;padding:14px;width:min(98vw,980px);max-height:96dvh;overflow:auto}
+.heroCard2{position:relative;background:#FBF3E4;border:3px solid #7C4A21;border-radius:12px;padding:14px;width:min(98vw,980px);max-height:96dvh;overflow:auto}
+#heroClose{position:absolute;top:10px;right:10px;z-index:5;min-width:76px;min-height:48px;font-size:17px;font-weight:bold}
 .heroCard2 h2{margin:0;color:#2E1A08;font-size:clamp(19px,3vmin,26px)}
 #heroTitle{font-weight:bold;color:#6B4E00;font-size:17px;min-height:1.2em}
 #heroCoins{font-weight:bold;font-size:clamp(15px,2.6vmin,21px)}
@@ -77,20 +78,20 @@ button:disabled,select:disabled{opacity:.45}
 .heroStage.small{width:min(34vw,170px)}
 .heroLayer{position:absolute;pointer-events:none}
 .heroAura{position:absolute;left:8%;right:8%;bottom:1%;height:12%;border-radius:50%;background:radial-gradient(ellipse,#FFE9A3 0%,rgba(255,233,163,0) 70%);border:3px solid rgba(227,185,60,.8);z-index:0}
-.heroSide{flex:1;min-width:0}
+.heroSide{flex:1;min-width:0;width:100%}
 #heroFilters{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-bottom:8px}
 #heroFilters button{min-height:36px;font-size:14px;padding:4px 10px}
 #heroFilters button.active{background:#7C4A21;color:#FFF7E8}
-#heroGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;max-height:52dvh;overflow:auto;padding:2px}
+#heroGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:52dvh;overflow:auto;padding:2px}
 .heroCard{background:#fff;border:2px solid #7C4A21;color:#1F1206;border-radius:10px;padding:6px;cursor:pointer}
 .heroCard.trying{border-color:#1D4ED8;outline:2px solid #1D4ED8}
 .heroCard.equipped{border-color:#B8860B;background:#FFF7E0}
-.heroCard img{width:100%;height:92px;object-fit:contain}
+.heroCard img{width:100%;height:76px;object-fit:contain}
 .heroName{font-weight:bold;font-size:15px;color:#1F1206}
 .heroStatus{font-size:14px;font-weight:bold;color:#1F1206;min-height:2.2em}
 .heroCard button{width:100%;min-height:36px;font-size:14px;padding:4px}
 #heroQuests{text-align:left;font-size:14.5px;color:#1F1206;font-weight:bold;line-height:1.55;margin-top:10px;background:#F7EFE0;border-radius:8px;padding:8px 12px;max-height:22dvh;overflow:auto}
-@media (orientation:portrait){.heroShop{flex-direction:column;align-items:center}.heroStage{width:min(52vw,250px)}#heroGrid{max-height:34dvh}}
+@media (orientation:portrait){.heroShop{flex-direction:column;align-items:center}.heroStage{width:min(44vw,220px)}#heroGrid{max-height:38dvh;width:100%}#heroQuests{max-height:18dvh}}
 
 #xp,#heroCoins{font-weight:bold;color:#1F1206;font-size:clamp(15px,2.6vmin,20px)}
 #status{color:#1F1206;font-weight:bold}
