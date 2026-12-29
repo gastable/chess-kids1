@@ -265,3 +265,26 @@ button:disabled,select:disabled{opacity:.45}
 #feedModal.feedPet-pet_unicorn.feedBite1 #feedFoodImg{transform:translate(-38%,-10%) scale(0.66)}
 #feedModal.feedPet-pet_unicorn.feedBite2 #feedFoodImg{transform:translate(-46%,-12%) scale(0.33)}
 #feedModal.feedPet-pet_unicorn.feedBite3 #feedFoodImg{transform:translate(-48%,-13%) scale(0.05);opacity:0}
+
+/* v1.0.64 餵食結算愛心反應：吃完大愛心爆發上飄停留+寵物開心搖晃
+   根因：舊版 .feedHearts 只在 feedPhaseEat 顯示（opacity:1），進結算段
+   class 換掉愛心立刻 opacity:0，且 petHeartFloat 結尾淡出，吃完看不到反應 */
+#feedModal.feedPhaseSettle .feedHearts{opacity:1;left:50%;right:auto;bottom:56%}
+#feedModal.feedPhaseSettle .feedHearts span{animation:feedHeartBurst 2.4s ease-out forwards;text-shadow:0 0 6px #fff,0 2px 4px rgba(0,0,0,.25)}
+@keyframes feedHeartBurst{0%{opacity:0;transform:translateY(18px) scale(.5)}18%{opacity:1;transform:translateY(-8px) scale(1.2)}65%{opacity:1;transform:translateY(-48px) scale(1.1)}100%{opacity:.92;transform:translateY(-66px) scale(1)}}
+#feedModal.feedPhaseSettle .feedHearts span:nth-child(1){left:-118px;font-size:44px;animation-delay:0s!important}
+#feedModal.feedPhaseSettle .feedHearts span:nth-child(2){left:-82px;font-size:56px;animation-delay:.18s!important}
+#feedModal.feedPhaseSettle .feedHearts span:nth-child(3){left:-44px;font-size:48px;animation-delay:.36s!important}
+#feedModal.feedPhaseSettle .feedHearts span:nth-child(4){left:-8px;font-size:62px;animation-delay:.1s!important}
+#feedModal.feedPhaseSettle .feedHearts span:nth-child(5){left:34px;font-size:50px;animation-delay:.45s!important}
+#feedModal.feedPhaseSettle .feedHearts span:nth-child(6){left:74px;font-size:58px;animation-delay:.27s!important}
+#feedModal.feedPhaseSettle .feedHearts span:nth-child(7){left:-100px;font-size:52px;animation-delay:.6s!important}
+#feedModal.feedPhaseSettle .feedHearts span:nth-child(8){left:12px;font-size:66px;animation-delay:.72s!important}
+#feedModal.feedPhaseSettle .feedHearts span:nth-child(9){left:104px;font-size:46px;animation-delay:.54s!important}
+#feedModal.feedPhaseSettle .feedHearts.fav span{font-size:62px}
+#feedModal.feedPhaseSettle .feedHearts.fav span:nth-child(2){font-size:74px}
+#feedModal.feedPhaseSettle .feedHearts.fav span:nth-child(4){font-size:82px}
+#feedModal.feedPhaseSettle .feedHearts.fav span:nth-child(6){font-size:76px}
+#feedModal.feedPhaseSettle .feedHearts.fav span:nth-child(8){font-size:86px}
+#feedModal.feedPhaseSettle #feedPetImg{animation:feedHappy 1.1s ease-in-out 2}
+@keyframes feedHappy{0%,100%{transform:rotate(0) translateY(0)}20%{transform:rotate(-4deg) translateY(-10px)}45%{transform:rotate(4deg) translateY(0)}70%{transform:rotate(-3deg) translateY(-8px)}}
