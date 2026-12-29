@@ -292,3 +292,18 @@ button:disabled,select:disabled{opacity:.45}
 #feedFoodImg{width:150px;height:150px;max-width:42%;object-fit:contain;right:auto;bottom:auto}
 #feedModal.feedPhaseEat #feedFoodImg{transition:left .45s ease-out,top .45s ease-out,transform .45s ease-out,opacity .3s}
 #feedModal.feedPhaseCard #feedFoodImg{width:32%;height:120px;left:auto;top:auto;right:4%;bottom:2%;transform:none;opacity:1}
+
+/* v1.0.67 結算愛心 e-ink 修正：靜態 opacity:1 不靠動畫 fill-mode，
+   JS 分 3 批（heartsStep1/2/3）逐批亮起、每批 DOM 變更強制重繪；
+   SVG 愛心取代 ♥ 字元；位置上移寵物頭上方、z-index 壓過寵物圖。
+   根因：舊版 span 基礎 opacity:0 靠 feedHeartBurst 連續動畫升到 .92，
+   e-ink 只在 DOM 變更時刷新，停在首幀透明；且全域 animation:none。 */
+.feedHearts span svg{width:1em;height:1em;display:block}
+#feedModal.feedPhaseSettle .feedHearts{opacity:1;left:50%;right:auto;bottom:72%;z-index:5}
+#feedModal.feedPhaseSettle .feedHearts span{animation:none;opacity:0}
+#feedModal.feedPhaseSettle .feedHearts.heartsStep1 .hb1{opacity:1}
+#feedModal.feedPhaseSettle .feedHearts.heartsStep2 .hb2{opacity:1}
+#feedModal.feedPhaseSettle .feedHearts.heartsStep3 .hb3{opacity:1}
+/* v1.0.67 選食物彈窗：Feed 實心深棕底白字、Buy in Shop 空心框線，一眼區隔 */
+#feedPickGrid .feedPickFeedBtn{background:#7C4A21;color:#FFF7E8;border:2px solid #7C4A21;font-weight:bold}
+#feedPickGrid .feedPickBuyBtn{background:transparent;color:#7C4A21;border:2px solid #7C4A21;font-weight:bold}

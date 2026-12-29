@@ -717,7 +717,10 @@ function feedShow(pet,food){
  feedEl('feedHint').textContent='';
  var _fh=(typeof document.querySelector=='function')?document.querySelector('#feedModal .feedHearts'):null;
  if(_fh){_fh.className='feedHearts'+(feedState.fav?' fav':'');
-  _fh.innerHTML='<span>♥</span>'.repeat(feedState.fav?9:6);}
+  var _heart='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#D6336C" stroke="#fff" stroke-width="1.2"/></svg>';
+  var _n=feedState.fav?9:6,_hh='';
+  for(var _i=0;_i<_n;_i++)_hh+='<span class="hb'+(_i%3+1)+'">'+_heart+'</span>';
+  _fh.innerHTML=_hh;}
  feedTimers.push(setTimeout(feedEat,1000));
 }
 function feedPlaceFood(bite){
@@ -753,6 +756,10 @@ function feedEat(){
 function feedSettle(){
  if(!feedState)return;feedState.phase='settle';
  var m=feedEl('feedModal');if(m)m.className='feedPhaseSettle feedHeartsBurst feedPet-'+feedState.pet.id;
+ var _fh=(typeof document.querySelector=='function')?document.querySelector('#feedModal .feedHearts'):null;
+ if(_fh){_fh.className='feedHearts'+(feedState.fav?' fav':'')+' heartsStep1';
+  feedTimers.push(setTimeout(function(){if(feedState&&feedState.phase=='settle')_fh.className+=' heartsStep2'},500));
+  feedTimers.push(setTimeout(function(){if(feedState&&feedState.phase=='settle')_fh.className+=' heartsStep3'},1000));}
  feedEl('feedAmt').textContent=t(feedState.food.zh+'剩餘 ×'+foodCount(feedState.food.id),feedState.food.en+' left: ×'+foodCount(feedState.food.id));
  feedEl('feedFoodName').textContent=feedState.fav
   ?t(feedState.pet.zh+'超愛！',feedState.pet.en+' loves it!')
@@ -828,6 +835,7 @@ function feedPickOpen(){
   card.innerHTML='<img src="./hero/'+it.id+'.webp"><div class="heroName">'+t(it.zh,it.en)+'</div>'+favBadge
    +'<div class="heroStatus">'+t('持有 ×'+n,'Owned ×'+n)+'</div>';
   var btn=document.createElement('button');
+  btn.className=n>0?'feedPickFeedBtn':'feedPickBuyBtn';
   btn.textContent=n>0?t('餵食','Feed'):t('去商店買','Buy in Shop');
   btn.onclick=function(ev){
    if(ev&&ev.stopPropagation)ev.stopPropagation();
