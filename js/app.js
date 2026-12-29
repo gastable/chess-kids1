@@ -130,7 +130,7 @@ parentEl('applyProgressBtn').onclick=function(){xp=Math.max(0,parseInt(parentEl(
 // ===== Hero equipment system (purely cosmetic) =====
 var heroOn=typeof HERO_ITEMS!='undefined';
 var PET_SUPPLIES=[
- {id:'food_bone',kind:'food',price:2,zh:'骨頭',en:'Bone'},
+ {id:'food_bone',kind:'food',price:1,zh:'骨頭',en:'Bone'},
  {id:'food_fish',kind:'food',price:5,fav:'pet_cat',zh:'小魚乾',en:'Dried Fish'},
  {id:'food_milk',kind:'food',price:5,fav:'pet_cat',zh:'牛奶',en:'Milk'},
  {id:'food_catnip',kind:'food',price:5,fav:'pet_cat',zh:'貓薄荷',en:'Catnip'},
@@ -153,7 +153,7 @@ function petFavFood(it){return !!(it&&it.kind=='food'&&it.fav&&hero&&hero.equipp
 var heroHeartsUntil=0,heroFeedImg=null,heroPetHeartsUntil=0,heroPetWiggleUntil=0;
 function foodCount(id){return (hero&&hero.foodBag&&hero.foodBag[id])||0}
 function bagTotal(){var n=0;if(hero&&hero.foodBag)for(var k in hero.foodBag)n+=hero.foodBag[k]||0;return n}
-var PET_MOUTH={pet_cat:{x:42,y:42},pet_owl:{x:50,y:43},pet_dragon:{x:52,y:47},pet_unicorn:{x:62,y:60}};
+var PET_MOUTH={pet_cat:{x:42,y:46},pet_owl:{x:50,y:43},pet_dragon:{x:50,y:50},pet_unicorn:{x:57,y:57}};
 function petSupply(id){for(var i=0;i<PET_SUPPLIES.length;i++)if(PET_SUPPLIES[i].id==id)return PET_SUPPLIES[i];return null}
 var hero=null,heroFilter='all',heroTryOn=null,lastWinXp=0,gameCounted=false;
 function heroToday(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
@@ -710,7 +710,7 @@ function feedShow(pet,food){
  var m=feedEl('feedModal');if(!m)return;
  m.hidden=false;m.className='feedPhaseCard feedPet-'+pet.id;
  feedEl('feedPetImg').src='./hero/'+pet.id+'.webp';
- feedEl('feedFoodImg').src='./hero/'+food.id+'.webp';
+ var _ff=feedEl('feedFoodImg');_ff.src='./hero/'+food.id+'.webp';_ff.style.left='';_ff.style.top='';_ff.style.transform='';_ff.style.opacity='';
  feedEl('feedPetName').textContent=t(pet.zh,pet.en);
  feedEl('feedFoodName').textContent=t('餵食：','Feeding: ')+t(food.zh,food.en);
  feedEl('feedAmt').textContent='';
@@ -720,14 +720,30 @@ function feedShow(pet,food){
   _fh.innerHTML='<span>♥</span>'.repeat(feedState.fav?9:6);}
  feedTimers.push(setTimeout(feedEat,1000));
 }
+function feedPlaceFood(bite){
+ var f=feedEl('feedFoodImg');if(!f||!feedState)return;
+ var mouth=PET_MOUTH[feedState.pet.id]||{x:50,y:50};
+ var stage=(typeof document.querySelector=='function')?document.querySelector('#feedModal .feedStage'):null;
+ var pet=feedEl('feedPetImg'),mx,my;
+ if(stage&&pet&&stage.getBoundingClientRect&&pet.getBoundingClientRect){
+  var sr=stage.getBoundingClientRect(),pr=pet.getBoundingClientRect();
+  if(sr.width>0&&pr.width>0){mx=(pr.left-sr.left)+pr.width*mouth.x/100;my=(pr.top-sr.top)+pr.height*mouth.y/100}
+ }
+ if(mx==null){mx=380*(0.5+(mouth.x-50)*0.0056);my=260*mouth.y/100}
+ var off=[[95,75,1,1],[0,0,0.66,1],[0,0,0.33,1],[0,0,0.05,0]][bite]||[0,0,1,1];
+ f.style.left=(mx+off[0])+'px';f.style.top=(my+off[1])+'px';
+ f.style.transform='translate(-50%,-50%) scale('+off[2]+')';f.style.opacity=off[3];
+}
 function feedBite(n){
  if(!feedState||feedState.phase!='eat')return;feedState.bite=n;
  var m=feedEl('feedModal');if(m)m.className='feedPhaseEat feedBite'+n+' feedPet-'+feedState.pet.id;
+ feedPlaceFood(n);
  feedEl('feedHint').textContent=n>=3?t('吃光了！','All gone!'):t('咬一口！','Chomp!');
 }
 function feedEat(){
  if(!feedState)return;feedState.phase='eat';feedState.bite=0;
  var m=feedEl('feedModal');if(m)m.className='feedPhaseEat feedBite0 feedPet-'+feedState.pet.id;
+ feedPlaceFood(0);
  feedEl('feedHint').textContent=t('開動！','Yum!');
  feedTimers.push(setTimeout(function(){feedBite(1)},650));
  feedTimers.push(setTimeout(function(){feedBite(2)},1300));
@@ -739,8 +755,8 @@ function feedSettle(){
  var m=feedEl('feedModal');if(m)m.className='feedPhaseSettle feedHeartsBurst feedPet-'+feedState.pet.id;
  feedEl('feedAmt').textContent=t(feedState.food.zh+'剩餘 ×'+foodCount(feedState.food.id),feedState.food.en+' left: ×'+foodCount(feedState.food.id));
  feedEl('feedFoodName').textContent=feedState.fav
-  ?t(feedState.pet.zh+'超開心！這是牠最愛的！',feedState.pet.en+' is so happy! It is their favorite!')
-  :t(feedState.pet.zh,feedState.pet.en)+t('很開心！',' is so happy!');
+  ?t(feedState.pet.zh+'超愛！',feedState.pet.en+' loves it!')
+  :t(feedState.pet.zh+'喜歡！',feedState.pet.en+' likes it!');
  feedEl('feedHint').textContent=t('點一下關閉','Tap to close');
 }
 function feedClose(){
