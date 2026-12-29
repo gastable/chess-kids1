@@ -151,10 +151,13 @@ var PET_SUPPLIES=[
  {id:'toy_bell',kind:'toy',price:150,zh:'鈴鐺',en:'Bell'}];
 function petFavFood(it){return !!(it&&it.kind=='food'&&it.fav&&hero&&hero.equipped.pet==it.fav)}
 var heroHeartsUntil=0,heroFeedImg=null,heroPetHeartsUntil=0,heroPetWiggleUntil=0;
+function foodCount(id){return (hero&&hero.foodBag&&hero.foodBag[id])||0}
+function bagTotal(){var n=0;if(hero&&hero.foodBag)for(var k in hero.foodBag)n+=hero.foodBag[k]||0;return n}
+var PET_MOUTH={pet_cat:{x:42,y:42},pet_owl:{x:50,y:43},pet_dragon:{x:52,y:47},pet_unicorn:{x:62,y:60}};
 function petSupply(id){for(var i=0;i<PET_SUPPLIES.length;i++)if(PET_SUPPLIES[i].id==id)return PET_SUPPLIES[i];return null}
 var hero=null,heroFilter='all',heroTryOn=null,lastWinXp=0,gameCounted=false;
 function heroToday(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
-function heroDefault(){return{coins:0,convertedXp:0,owned:[],equipped:{},capeRefunded:false,bestLevel:0,games:0,wins:0,winsByDay:{},daily:{date:'',solved:0,games:0,firstSolve:false,firstWin:false,petTap:false,claimed:[]},claimed:[],streak:{last:'',count:0},petToys:[],petToysShown:[]}}
+function heroDefault(){return{coins:0,convertedXp:0,owned:[],equipped:{},capeRefunded:false,bestLevel:0,games:0,wins:0,winsByDay:{},daily:{date:'',solved:0,games:0,firstSolve:false,firstWin:false,petTap:false,claimed:[]},claimed:[],streak:{last:'',count:0},petToys:[],petToysShown:[],foodBag:{}}}
 function heroSave(){if(heroOn)localStorage.setItem('chess_hero',JSON.stringify(hero))}
 function heroLoad(){
  if(!heroOn)return;
@@ -332,6 +335,10 @@ function heroRenderStage(){
  if(tt){var _ws=heroWornSet();tt.textContent=(titles.length?'★ '+titles.join(' · '):'')+(_ws?'　'+t('穿整套加成：每局/每題金幣 +'+_ws.tier,'Set bonus: +'+_ws.tier+' coins per game/puzzle'):'' )}
  var hc=document.getElementById('heroCoins');
  if(hc)hc.innerHTML=COIN+' '+hero.coins+' · XP '+xp;
+ var fb2=document.getElementById('feedBtn');
+ if(fb2){fb2.textContent=t('餵食（背包 '+bagTotal()+'）','Feed (Bag '+bagTotal()+')');
+  fb2.disabled=!hero.equipped.pet;
+  fb2.title=hero.equipped.pet?t('選食物餵寵物','Pick food for your pet'):t('先穿上寵物才能餵食','Equip a pet to feed it');}
 }
 function heroRenderShop(){
  if(!heroOn)return;
@@ -374,11 +381,11 @@ function heroRenderShop(){
   var shown=ownedToy&&hero.petToysShown.indexOf(it.id)>=0;
   var isFav=petFavFood(it);
   var card=document.createElement('div');card.className='heroCard'+(shown?' equipped':'')+(isFav?' heroFavCard':'');
-  var status=it.kind=='food'?COIN+' '+it.price+' · '+t('餵食','Feed'):ownedToy?(shown?t('顯示中','Shown'):t('已收藏','Put away')):COIN+' '+it.price;
+  var status=it.kind=='food'?COIN+' '+it.price+' · '+t('持有 ×'+foodCount(it.id),'Owned ×'+foodCount(it.id)):ownedToy?(shown?t('顯示中','Shown'):t('已收藏','Put away')):COIN+' '+it.price;
   var favBadge=isFav?'<div class="heroFavBadge">♥ '+t(heroItem(it.fav).zh+'最愛',heroItem(it.fav).en+"'s favorite")+'</div>':'';
   card.innerHTML='<img src="./hero/'+it.id+'.webp"><div class="heroName">'+t(it.zh,it.en)+'</div>'+favBadge+'<div class="heroStatus">'+status+'</div>';
   var btn=document.createElement('button');
-  btn.textContent=it.kind=='food'?t('買來餵食','Buy & Feed'):ownedToy?(shown?t('收藏','Put Away'):t('顯示','Show')):t('購買','Buy');
+  btn.textContent=it.kind=='food'?t('買進背包','Buy to Bag'):ownedToy?(shown?t('收藏','Put Away'):t('顯示','Show')):t('購買','Buy');
   btn.disabled=!ownedToy&&hero.coins<it.price;
   btn.onclick=function(ev){
    if(ev&&ev.stopPropagation)ev.stopPropagation();
@@ -388,7 +395,6 @@ function heroRenderShop(){
     heroSave();heroRenderShop();render();return;
    }
    if(hero.coins<it.price)return;
-   if(it.kind=='food'&&!hero.equipped.pet){flashMsg=t('先買一隻寵物穿上，才能餵食喔！','Equip a pet first, then you can feed it!');render();return}
    buyConfirm(it);return;
   };
   card.appendChild(btn);
@@ -702,7 +708,7 @@ function feedEl(id){return document.getElementById(id)}
 function feedShow(pet,food){
  feedClearTimers();feedState={pet:pet,food:food,phase:'card',fav:!!(food.fav&&food.fav==pet.id)};
  var m=feedEl('feedModal');if(!m)return;
- m.hidden=false;m.className='feedPhaseCard';
+ m.hidden=false;m.className='feedPhaseCard feedPet-'+pet.id;
  feedEl('feedPetImg').src='./hero/'+pet.id+'.webp';
  feedEl('feedFoodImg').src='./hero/'+food.id+'.webp';
  feedEl('feedPetName').textContent=t(pet.zh,pet.en);
@@ -714,15 +720,24 @@ function feedShow(pet,food){
   _fh.innerHTML=feedState.fav?'<span>♥</span><span>♥</span><span>♥</span><span>♥</span><span>♥</span><span>♥</span>':'<span>♥</span><span>♥</span><span>♥</span>';}
  feedTimers.push(setTimeout(feedEat,1000));
 }
+function feedBite(n){
+ if(!feedState||feedState.phase!='eat')return;feedState.bite=n;
+ var m=feedEl('feedModal');if(m)m.className='feedPhaseEat feedBite'+n+' feedPet-'+feedState.pet.id;
+ feedEl('feedHint').textContent=n>=3?t('吃光了！','All gone!'):t('咬一口！','Chomp!');
+}
 function feedEat(){
- if(!feedState)return;feedState.phase='eat';
- var m=feedEl('feedModal');if(m)m.className='feedPhaseEat';
- feedTimers.push(setTimeout(feedSettle,2000));
+ if(!feedState)return;feedState.phase='eat';feedState.bite=0;
+ var m=feedEl('feedModal');if(m)m.className='feedPhaseEat feedBite0 feedPet-'+feedState.pet.id;
+ feedEl('feedHint').textContent=t('開動！','Yum!');
+ feedTimers.push(setTimeout(function(){feedBite(1)},650));
+ feedTimers.push(setTimeout(function(){feedBite(2)},1300));
+ feedTimers.push(setTimeout(function(){feedBite(3)},1950));
+ feedTimers.push(setTimeout(feedSettle,2600));
 }
 function feedSettle(){
  if(!feedState)return;feedState.phase='settle';
- var m=feedEl('feedModal');if(m)m.className='feedPhaseSettle';
- feedEl('feedAmt').textContent='-'+feedState.food.price+' '+t('金幣','coins');
+ var m=feedEl('feedModal');if(m)m.className='feedPhaseSettle feedPet-'+feedState.pet.id;
+ feedEl('feedAmt').textContent=t(feedState.food.zh+'剩餘 ×'+foodCount(feedState.food.id),feedState.food.en+' left: ×'+foodCount(feedState.food.id));
  feedEl('feedFoodName').textContent=feedState.fav
   ?t(feedState.pet.zh+'超開心！這是牠最愛的！',feedState.pet.en+' is so happy! It is their favorite!')
   :t(feedState.pet.zh,feedState.pet.en)+t('很開心！',' is so happy!');
@@ -759,14 +774,13 @@ if(typeof document!=='undefined'&&document.getElementById('buyYes')){
   var it=buyPending;buyClose();if(!it)return;
   if(it.kind){
    if(hero.coins<it.price)return;
-   if(it.kind=='food'&&!hero.equipped.pet){flashMsg=t('先買一隻寵物穿上，才能餵食喔！','Equip a pet first, then you can feed it!');render();return}
    if(it.kind=='toy'&&hero.petToys.indexOf(it.id)>=0)return;
    hero.coins-=it.price;
    if(it.kind=='food'){
-    flashMsg=t('寵物吃得好開心！','Your pet loves it!');
-    var _pet=heroItem(hero.equipped.pet);
+    if(!hero.foodBag)hero.foodBag={};
+    hero.foodBag[it.id]=(hero.foodBag[it.id]||0)+1;
+    flashMsg=t('買到 '+it.zh+'！放進背包了（持有 ×'+hero.foodBag[it.id]+'）','Bought '+it.en+'! In your bag (×'+hero.foodBag[it.id]+')');
     heroSave();heroRenderShop();render();
-    if(_pet)feedShow(_pet,it);
     return;
    }else{
     hero.petToys.push(it.id);hero.petToysShown.push(it.id);
@@ -779,4 +793,48 @@ if(typeof document!=='undefined'&&document.getElementById('buyYes')){
   flashMsg=t('買到 ','Bought ')+t(it.zh,it.en)+'！';
   heroSave();heroCheckQuests();heroRenderShop();render();rewardFlush();
  };
+}
+
+
+// ===== 食物背包選食物餵食 (v1.0.63) =====
+function feedPickOpen(){
+ if(!heroOn||!hero||!hero.equipped.pet)return;
+ var pet=heroItem(hero.equipped.pet);if(!pet)return;
+ var m=document.getElementById('feedPickModal');if(!m)return;
+ document.getElementById('feedPickTitle').textContent=t('選食物餵'+pet.zh,'Pick food for '+pet.en);
+ document.getElementById('feedPickClose').textContent=t('關閉','Close');
+ var grid=document.getElementById('feedPickGrid');grid.innerHTML='';
+ PET_SUPPLIES.forEach(function(it){
+  if(it.kind!='food')return;
+  var n=foodCount(it.id),isFav=petFavFood(it);
+  var card=document.createElement('div');card.className='heroCard'+(isFav?' heroFavCard':'');
+  var favBadge=isFav?'<div class="heroFavBadge">♥ '+t(pet.zh+'最愛',pet.en+"'s favorite")+'</div>':'';
+  card.innerHTML='<img src="./hero/'+it.id+'.webp"><div class="heroName">'+t(it.zh,it.en)+'</div>'+favBadge
+   +'<div class="heroStatus">'+t('持有 ×'+n,'Owned ×'+n)+'</div>';
+  var btn=document.createElement('button');
+  btn.textContent=n>0?t('餵食','Feed'):t('去商店買','Buy in Shop');
+  btn.onclick=function(ev){
+   if(ev&&ev.stopPropagation)ev.stopPropagation();
+   if(foodCount(it.id)>0)feedFromBag(it.id);
+   else{feedPickClose();heroFilter='supplies';heroRenderShop()}
+  };
+  card.appendChild(btn);grid.appendChild(card);
+ });
+ m.hidden=false;
+}
+function feedPickClose(){var m=document.getElementById('feedPickModal');if(m)m.hidden=true}
+function feedFromBag(foodId){
+ if(!heroOn||!hero||!hero.equipped.pet)return;
+ var food=petSupply(foodId),pet=heroItem(hero.equipped.pet);
+ if(!food||food.kind!='food'||!pet||foodCount(foodId)<=0)return;
+ hero.foodBag[foodId]--;
+ if(hero.foodBag[foodId]<=0)delete hero.foodBag[foodId];
+ heroSave();feedPickClose();heroRenderShop();render();
+ feedShow(pet,food);
+}
+if(typeof document!=='undefined'&&document.getElementById('feedBtn')){
+ document.getElementById('feedBtn').onclick=feedPickOpen;
+}
+if(typeof document!=='undefined'&&document.getElementById('feedPickClose')){
+ document.getElementById('feedPickClose').onclick=feedPickClose;
 }

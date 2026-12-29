@@ -222,3 +222,46 @@ button:disabled,select:disabled{opacity:.45}
 .feedHearts span:nth-child(4){left:-28px;animation-delay:.5s!important;font-size:36px}
 .feedHearts span:nth-child(5){left:88px;animation-delay:.9s!important;font-size:32px}
 .feedHearts span:nth-child(6){left:14px;animation-delay:1.15s!important;font-size:44px}
+
+/* v1.0.62 餵食分口吃：食物大圖、分步停頓，e-ink 每步清楚 */
+#feedFoodImg{width:44%;max-width:190px;right:1%;bottom:0}
+#feedModal.feedPhaseEat #feedFoodImg{animation:none;opacity:1;transition:transform .4s ease-out,opacity .3s}
+#feedModal.feedBite0 #feedFoodImg{transform:translate(-38%,-58%) scale(1)}
+#feedModal.feedBite1 #feedFoodImg{transform:translate(-52%,-66%) scale(.66)}
+#feedModal.feedBite2 #feedFoodImg{transform:translate(-62%,-72%) scale(.33)}
+#feedModal.feedBite3 #feedFoodImg{transform:translate(-68%,-76%) scale(.05);opacity:0}
+#feedPetImg{transform-origin:50% 100%}
+#feedModal.feedBite1 #feedPetImg,#feedModal.feedBite2 #feedPetImg,#feedModal.feedBite3 #feedPetImg{animation:feedNod .55s ease-in-out}
+@keyframes feedNod{0%,100%{transform:rotate(0) translateY(0)}35%{transform:rotate(-3deg) translateY(6px)}70%{transform:rotate(3deg) translateY(2px)}}
+#feedModal.feedPhaseEat .feedHearts{right:26%;bottom:62%}
+#feedHint{font-size:20px;font-weight:bold;color:#D6336C;opacity:1}
+
+/* v1.0.63 食物背包：餵食按鈕、選食物彈窗、卡片階段食物可見、各寵物嘴巴錨點 */
+.heroStageWrap{display:flex;flex-direction:column;align-items:center;gap:10px;flex:none}
+#feedBtn{font-size:19px;font-weight:bold;padding:12px 26px;border-radius:12px;border:2px solid #7C4A21;background:#E8B93C;color:#2E1A08;cursor:pointer;min-height:52px}
+#feedBtn:disabled{background:#D8C9A8;color:#6B5A3E;cursor:default}
+#feedPickModal{position:fixed;inset:0;background:rgba(30,18,6,.72);display:flex;align-items:center;justify-content:center;z-index:65}
+#feedPickModal[hidden]{display:none}
+.feedPickCard{background:#FBF3E4;border:3px solid #7C4A21;border-radius:16px;padding:18px;width:min(94vw,640px);max-height:92dvh;overflow:auto;text-align:center;color:#2E1A08}
+.feedPickCard h2{margin:0 0 12px;font-size:26px;color:#2E1A08}
+#feedPickGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#feedPickGrid .heroCard img{height:76px;object-fit:contain}
+#feedPickClose{margin-top:14px;font-size:18px;font-weight:bold;padding:10px 30px;border-radius:12px;border:2px solid #7C4A21;background:#FBF3E4;color:#2E1A08;cursor:pointer;min-height:48px}
+#feedModal.feedPhaseCard #feedFoodImg{opacity:1;width:32%;right:4%;bottom:2%;transform:none}
+#feedModal.feedPhaseSettle #feedFoodImg{opacity:0}
+#feedModal.feedPet-pet_cat.feedBite0 #feedFoodImg{transform:translate(-40%,-23%) scale(1)}
+#feedModal.feedPet-pet_cat.feedBite1 #feedFoodImg{transform:translate(-58%,-33%) scale(0.66)}
+#feedModal.feedPet-pet_cat.feedBite2 #feedFoodImg{transform:translate(-68%,-39%) scale(0.33)}
+#feedModal.feedPet-pet_cat.feedBite3 #feedFoodImg{transform:translate(-72%,-41%) scale(0.05);opacity:0}
+#feedModal.feedPet-pet_owl.feedBite0 #feedFoodImg{transform:translate(-34%,-21%) scale(1)}
+#feedModal.feedPet-pet_owl.feedBite1 #feedFoodImg{transform:translate(-49%,-31%) scale(0.66)}
+#feedModal.feedPet-pet_owl.feedBite2 #feedFoodImg{transform:translate(-58%,-37%) scale(0.33)}
+#feedModal.feedPet-pet_owl.feedBite3 #feedFoodImg{transform:translate(-61%,-39%) scale(0.05);opacity:0}
+#feedModal.feedPet-pet_dragon.feedBite0 #feedFoodImg{transform:translate(-32%,-18%) scale(1)}
+#feedModal.feedPet-pet_dragon.feedBite1 #feedFoodImg{transform:translate(-47%,-26%) scale(0.66)}
+#feedModal.feedPet-pet_dragon.feedBite2 #feedFoodImg{transform:translate(-56%,-31%) scale(0.33)}
+#feedModal.feedPet-pet_dragon.feedBite3 #feedFoodImg{transform:translate(-59%,-33%) scale(0.05);opacity:0}
+#feedModal.feedPet-pet_unicorn.feedBite0 #feedFoodImg{transform:translate(-26%,-7%) scale(1)}
+#feedModal.feedPet-pet_unicorn.feedBite1 #feedFoodImg{transform:translate(-38%,-10%) scale(0.66)}
+#feedModal.feedPet-pet_unicorn.feedBite2 #feedFoodImg{transform:translate(-46%,-12%) scale(0.33)}
+#feedModal.feedPet-pet_unicorn.feedBite3 #feedFoodImg{transform:translate(-48%,-13%) scale(0.05);opacity:0}
