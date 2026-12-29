@@ -209,3 +209,16 @@ button:disabled,select:disabled{opacity:.45}
 #feedFoodName{font-size:20px;margin-top:6px}
 #feedAmt{font-size:40px;font-weight:bold;color:#6B4E00;min-height:48px;margin-top:4px}
 #feedHint{font-size:15px;opacity:.75;min-height:20px}
+
+.heroFavCard{border-color:#D6336C!important;box-shadow:0 0 0 2px rgba(214,51,108,.35)}
+.heroFavBadge{display:inline-block;background:#D6336C;color:#fff;font-weight:bold;font-size:13px;padding:2px 10px;border-radius:999px;margin:2px 0}
+.petTap{pointer-events:auto!important;cursor:pointer}
+.petWiggle{animation:petWiggle .8s ease-in-out}
+@keyframes petWiggle{0%,100%{transform:translate(-50%,-100%) rotate(0)}20%{transform:translate(-50%,-102%) rotate(-4deg)}45%{transform:translate(-50%,-100%) rotate(4deg)}70%{transform:translate(-50%,-102%) rotate(-3deg)}}
+.petHeartsStage{left:66%;top:44%}
+.feedHearts.fav span{font-size:42px}
+.feedHearts.fav span:nth-child(2){font-size:34px}
+.feedHearts.fav span:nth-child(3){font-size:48px}
+.feedHearts span:nth-child(4){left:-28px;animation-delay:.5s!important;font-size:36px}
+.feedHearts span:nth-child(5){left:88px;animation-delay:.9s!important;font-size:32px}
+.feedHearts span:nth-child(6){left:14px;animation-delay:1.15s!important;font-size:44px}
