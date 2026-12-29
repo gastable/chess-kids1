@@ -307,3 +307,11 @@ button:disabled,select:disabled{opacity:.45}
 /* v1.0.67 選食物彈窗：Feed 實心深棕底白字、Buy in Shop 空心框線，一眼區隔 */
 #feedPickGrid .feedPickFeedBtn{background:#7C4A21;color:#FFF7E8;border:2px solid #7C4A21;font-weight:bold}
 #feedPickGrid .feedPickBuyBtn{background:transparent;color:#7C4A21;border:2px solid #7C4A21;font-weight:bold}
+
+/* v1.0.68 結算愛心貼卡片邊框上緣一排（Minyen：v1067 愛心擋住寵物臉）
+   feedHearts 在 feedStage 內，stage 距卡片上緣 = 卡片 padding-top 24px，
+   top:-42px 使愛心列貼齊卡片上邊框；flex 置中一排，span 改 static
+   忽略舊 nth-child left 偏移；分批亮起 heartsStep1/2/3 機制不變。 */
+#feedModal.feedPhaseSettle .feedHearts{left:0;right:0;top:-42px;bottom:auto;display:flex;justify-content:center;gap:4px;z-index:5}
+#feedModal.feedPhaseSettle .feedHearts span{position:static;font-size:36px}
+#feedModal.feedPhaseSettle .feedHearts.fav span{font-size:38px}
