@@ -129,9 +129,18 @@ parentEl('applyProgressBtn').onclick=function(){xp=Math.max(0,parseInt(parentEl(
 
 // ===== Hero equipment system (purely cosmetic) =====
 var heroOn=typeof HERO_ITEMS!='undefined';
+var PET_SUPPLIES=[
+ {id:'food_bone',kind:'food',price:2,zh:'骨頭',en:'Bone'},
+ {id:'food_fish',kind:'food',price:3,zh:'小魚乾',en:'Dried Fish'},
+ {id:'food_fruit',kind:'food',price:5,zh:'魔法果實',en:'Magic Fruit'},
+ {id:'toy_yarn',kind:'toy',price:50,zh:'毛線球',en:'Yarn Ball'},
+ {id:'toy_frisbee',kind:'toy',price:80,zh:'飛盤',en:'Frisbee'},
+ {id:'toy_bell',kind:'toy',price:150,zh:'鈴鐺',en:'Bell'}];
+var heroHeartsUntil=0,heroFeedImg=null;
+function petSupply(id){for(var i=0;i<PET_SUPPLIES.length;i++)if(PET_SUPPLIES[i].id==id)return PET_SUPPLIES[i];return null}
 var hero=null,heroFilter='all',heroTryOn=null,lastWinXp=0,gameCounted=false;
 function heroToday(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
-function heroDefault(){return{coins:0,convertedXp:0,owned:[],equipped:{},capeRefunded:false,bestLevel:0,games:0,wins:0,winsByDay:{},daily:{date:'',solved:0,games:0,firstSolve:false,firstWin:false,claimed:[]},claimed:[],streak:{last:'',count:0}}}
+function heroDefault(){return{coins:0,convertedXp:0,owned:[],equipped:{},capeRefunded:false,bestLevel:0,games:0,wins:0,winsByDay:{},daily:{date:'',solved:0,games:0,firstSolve:false,firstWin:false,claimed:[]},claimed:[],streak:{last:'',count:0},petToys:[],petToysShown:[]}}
 function heroSave(){if(heroOn)localStorage.setItem('chess_hero',JSON.stringify(hero))}
 function heroLoad(){
  if(!heroOn)return;
@@ -153,6 +162,8 @@ function heroMigrate(){
  }
  delete hero.equipped.cape;
  hero.owned=hero.owned.filter(function(id){return !!heroItem(id)});
+ hero.petToys=(hero.petToys||[]).filter(function(id){var s=petSupply(id);return s&&s.kind=='toy'});
+ hero.petToysShown=(hero.petToysShown||[]).filter(function(id){return hero.petToys.indexOf(id)>=0});
  ['right','left','head','body','pet'].forEach(function(s){
   if(hero.equipped[s]&&(!heroItem(hero.equipped[s])||heroItem(hero.equipped[s]).slot!=s))delete hero.equipped[s];
  });
@@ -279,6 +290,8 @@ function heroStageHtml(equipped){
  if(equipped.right)h+=img('./hero/hand_'+bodyKey+'.webp',{w:9,cx:18.5,y:62.5,z:5});
  if(equipped.left)h+=img('./hero/'+equipped.left+'.webp',HERO_ITEM_ANCHORS[equipped.left]);
  if(equipped.pet)h+=img('./hero/'+equipped.pet+'.webp',HERO_ITEM_ANCHORS[equipped.pet]);
+ (hero.petToysShown||[]).forEach(function(id,i){h+=img('./hero/'+id+'.webp',{w:20,cx:13+i*12,y:98.5,z:6,anchor:'bottom'})});
+ if(heroFeedImg&&Date.now()<heroHeartsUntil){h+=img('./hero/'+heroFeedImg+'.webp',{w:17,cx:82,y:66,z:9});h+='<div class="petHearts"><span>♥</span><span>♥</span><span>♥</span></div>'}
  return h;
 }
 function heroRenderStage(){
@@ -298,7 +311,7 @@ function heroRenderShop(){
  document.getElementById('heroModalTitle').textContent=t('我的英雄','My Hero');
  document.getElementById('heroClose').textContent=t('關閉','Close');
  var filters=[['all',t('全部','All')],['knight',t('騎士','Knight')],['mage',t('法師','Mage')],['pet',t('寵物','Pets')],
-  ['right',t('右手','Right')],['left',t('左手','Left')],['head',t('頭','Head')],['body',t('身體','Body')]];
+  ['right',t('右手','Right')],['left',t('左手','Left')],['head',t('頭','Head')],['body',t('身體','Body')],['supplies',t('寵物用品','Pet Supplies')]];
  var fb=document.getElementById('heroFilters');fb.innerHTML='';
  filters.forEach(function(f){
   var b=document.createElement('button');b.textContent=f[1];if(heroFilter==f[0])b.className='active';
@@ -326,6 +339,29 @@ function heroRenderShop(){
   };
   card.appendChild(btn);
   card.onclick=function(){heroTryOn=(heroTryOn==it.id)?null:it.id;heroRenderShop()};
+  grid.appendChild(card);
+ });
+ if(heroFilter=='all'||heroFilter=='supplies')PET_SUPPLIES.forEach(function(it){
+  var ownedToy=it.kind=='toy'&&hero.petToys.indexOf(it.id)>=0;
+  var shown=ownedToy&&hero.petToysShown.indexOf(it.id)>=0;
+  var card=document.createElement('div');card.className='heroCard'+(shown?' equipped':'');
+  var status=it.kind=='food'?COIN+' '+it.price+' · '+t('餵食','Feed'):ownedToy?(shown?t('顯示中','Shown'):t('已收藏','Put away')):COIN+' '+it.price;
+  card.innerHTML='<img src="./hero/'+it.id+'.webp"><div class="heroName">'+t(it.zh,it.en)+'</div><div class="heroStatus">'+status+'</div>';
+  var btn=document.createElement('button');
+  btn.textContent=it.kind=='food'?t('買來餵食','Buy & Feed'):ownedToy?(shown?t('收藏','Put Away'):t('顯示','Show')):t('購買','Buy');
+  btn.disabled=!ownedToy&&hero.coins<it.price;
+  btn.onclick=function(ev){
+   if(ev&&ev.stopPropagation)ev.stopPropagation();
+   if(ownedToy){
+    if(shown)hero.petToysShown=hero.petToysShown.filter(function(x){return x!=it.id});
+    else hero.petToysShown.push(it.id);
+    heroSave();heroRenderShop();render();return;
+   }
+   if(hero.coins<it.price)return;
+   if(it.kind=='food'&&!hero.equipped.pet){flashMsg=t('先買一隻寵物穿上，才能餵食喔！','Equip a pet first, then you can feed it!');render();return}
+   buyConfirm(it);return;
+  };
+  card.appendChild(btn);
   grid.appendChild(card);
  });
  // daily + titles + quests sections (bilingual, high contrast)
@@ -634,7 +670,7 @@ function buyConfirm(it){
  buyPending=it;
  var m=document.getElementById('buyModal');if(!m)return;
  document.getElementById('buyTitle').textContent=t('確定購買？','Buy this?');
- document.getElementById('buyImg').src='./hero/thumb_'+it.id+'.webp';
+ document.getElementById('buyImg').src='./hero/'+(it.kind?it.id:'thumb_'+it.id)+'.webp';
  document.getElementById('buyName').textContent=t(it.zh,it.en);
  document.getElementById('buyPrice').innerHTML=COIN+' '+it.price+' '+t('金幣','coins');
  document.getElementById('buyAfter').textContent=t('買完剩 ','After buying: ')+(hero.coins-it.price).toLocaleString()+' '+t('金幣','coins');
@@ -647,6 +683,21 @@ if(typeof document!=='undefined'&&document.getElementById('buyYes')){
  document.getElementById('buyNo').onclick=buyClose;
  document.getElementById('buyYes').onclick=function(){
   var it=buyPending;buyClose();if(!it)return;
+  if(it.kind){
+   if(hero.coins<it.price)return;
+   if(it.kind=='food'&&!hero.equipped.pet){flashMsg=t('先買一隻寵物穿上，才能餵食喔！','Equip a pet first, then you can feed it!');render();return}
+   if(it.kind=='toy'&&hero.petToys.indexOf(it.id)>=0)return;
+   hero.coins-=it.price;
+   if(it.kind=='food'){
+    heroFeedImg=it.id;heroHeartsUntil=Date.now()+2600;
+    flashMsg=t('寵物吃得好開心！','Your pet loves it!');
+    setTimeout(function(){heroFeedImg=null;heroRenderShop();render()},2700);
+   }else{
+    hero.petToys.push(it.id);hero.petToysShown.push(it.id);
+    flashMsg=t('買到 ','Bought ')+t(it.zh,it.en)+'！';
+   }
+   heroSave();heroRenderShop();render();return;
+  }
   if(!heroUnlocked(it)||hero.coins<it.price||hero.owned.indexOf(it.id)>=0)return;
   hero.coins-=it.price;hero.owned.push(it.id);hero.equipped[it.slot]=it.id;heroTryOn=null;
   flashMsg=t('買到 ','Bought ')+t(it.zh,it.en)+'！';
