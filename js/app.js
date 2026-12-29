@@ -717,7 +717,7 @@ function feedShow(pet,food){
  feedEl('feedHint').textContent='';
  var _fh=(typeof document.querySelector=='function')?document.querySelector('#feedModal .feedHearts'):null;
  if(_fh){_fh.className='feedHearts'+(feedState.fav?' fav':'');
-  _fh.innerHTML=feedState.fav?'<span>♥</span><span>♥</span><span>♥</span><span>♥</span><span>♥</span><span>♥</span>':'<span>♥</span><span>♥</span><span>♥</span>';}
+  _fh.innerHTML='<span>♥</span>'.repeat(feedState.fav?9:6);}
  feedTimers.push(setTimeout(feedEat,1000));
 }
 function feedBite(n){
@@ -736,7 +736,7 @@ function feedEat(){
 }
 function feedSettle(){
  if(!feedState)return;feedState.phase='settle';
- var m=feedEl('feedModal');if(m)m.className='feedPhaseSettle feedPet-'+feedState.pet.id;
+ var m=feedEl('feedModal');if(m)m.className='feedPhaseSettle feedHeartsBurst feedPet-'+feedState.pet.id;
  feedEl('feedAmt').textContent=t(feedState.food.zh+'剩餘 ×'+foodCount(feedState.food.id),feedState.food.en+' left: ×'+foodCount(feedState.food.id));
  feedEl('feedFoodName').textContent=feedState.fav
   ?t(feedState.pet.zh+'超開心！這是牠最愛的！',feedState.pet.en+' is so happy! It is their favorite!')
