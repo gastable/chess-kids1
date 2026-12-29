@@ -286,3 +286,9 @@ button:disabled,select:disabled{opacity:.45}
 #feedModal.feedPhaseSettle .feedHearts.fav span:nth-child(4){font-size:82px}
 #feedModal.feedPhaseSettle .feedHearts.fav span:nth-child(6){font-size:76px}
 #feedModal.feedPhaseSettle .feedHearts.fav span:nth-child(8){font-size:86px}
+
+/* v1.0.66 餵食錨點修正：食物固定方形容器 object-fit:contain，中心由 JS 定位到嘴巴
+   （舊版 translate 用食物自身高度%，16張食物長寬比0.70-1.65造成漂移，牛奶飛到頭頂） */
+#feedFoodImg{width:150px;height:150px;max-width:42%;object-fit:contain;right:auto;bottom:auto}
+#feedModal.feedPhaseEat #feedFoodImg{transition:left .45s ease-out,top .45s ease-out,transform .45s ease-out,opacity .3s}
+#feedModal.feedPhaseCard #feedFoodImg{width:32%;height:120px;left:auto;top:auto;right:4%;bottom:2%;transform:none;opacity:1}
