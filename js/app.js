@@ -664,6 +664,45 @@ function spellFillParent(){
  spellRenderBtn();
 })();
 
+
+// ===== 寵物餵食卡片動畫 (v1.0.60) =====
+var feedState=null,feedTimers=[];
+function feedClearTimers(){feedTimers.forEach(function(id){if(typeof clearTimeout=='function')clearTimeout(id)});feedTimers=[]}
+function feedEl(id){return document.getElementById(id)}
+function feedShow(pet,food){
+ feedClearTimers();feedState={pet:pet,food:food,phase:'card'};
+ var m=feedEl('feedModal');if(!m)return;
+ m.hidden=false;m.className='feedPhaseCard';
+ feedEl('feedPetImg').src='./hero/'+pet.id+'.webp';
+ feedEl('feedFoodImg').src='./hero/'+food.id+'.webp';
+ feedEl('feedPetName').textContent=t(pet.zh,pet.en);
+ feedEl('feedFoodName').textContent=t('餵食：','Feeding: ')+t(food.zh,food.en);
+ feedEl('feedAmt').textContent='';
+ feedEl('feedHint').textContent='';
+ feedTimers.push(setTimeout(feedEat,1000));
+}
+function feedEat(){
+ if(!feedState)return;feedState.phase='eat';
+ var m=feedEl('feedModal');if(m)m.className='feedPhaseEat';
+ feedTimers.push(setTimeout(feedSettle,2000));
+}
+function feedSettle(){
+ if(!feedState)return;feedState.phase='settle';
+ var m=feedEl('feedModal');if(m)m.className='feedPhaseSettle';
+ feedEl('feedAmt').textContent='-'+feedState.food.price+' '+t('金幣','coins');
+ feedEl('feedFoodName').textContent=t(feedState.pet.zh,feedState.pet.en)+t('很開心！',' is so happy!');
+ feedEl('feedHint').textContent=t('點一下關閉','Tap to close');
+}
+function feedClose(){
+ feedClearTimers();feedState=null;
+ var m=feedEl('feedModal');if(m)m.hidden=true;
+}
+if(typeof document!=='undefined'&&document.getElementById('feedModal')){
+ document.getElementById('feedModal').onclick=function(){
+  if(feedState&&feedState.phase=='settle')feedClose();
+ };
+}
+
 // 購買確認彈窗：確定才扣錢，取消不扣
 var buyPending=null;
 function buyConfirm(it){
@@ -689,9 +728,11 @@ if(typeof document!=='undefined'&&document.getElementById('buyYes')){
    if(it.kind=='toy'&&hero.petToys.indexOf(it.id)>=0)return;
    hero.coins-=it.price;
    if(it.kind=='food'){
-    heroFeedImg=it.id;heroHeartsUntil=Date.now()+2600;
     flashMsg=t('寵物吃得好開心！','Your pet loves it!');
-    setTimeout(function(){heroFeedImg=null;heroRenderShop();render()},2700);
+    var _pet=heroItem(hero.equipped.pet);
+    heroSave();heroRenderShop();render();
+    if(_pet)feedShow(_pet,it);
+    return;
    }else{
     hero.petToys.push(it.id);hero.petToysShown.push(it.id);
     flashMsg=t('買到 ','Bought ')+t(it.zh,it.en)+'！';
