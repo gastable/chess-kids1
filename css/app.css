@@ -182,3 +182,9 @@ button:disabled,select:disabled{opacity:.45}
 .heroSetBonus{font-size:16px;font-weight:bold;color:#6B4E00;margin-top:4px}
 .heroWornSet{border-color:#B8860B;background:#FFF3D6}
 .heroWornBadge{background:#E8B93C;color:#2E1A08;padding:2px 10px;border-radius:999px;font-size:14px}
+
+.petHearts{position:absolute;left:68%;top:52%;z-index:10;pointer-events:none}
+.petHearts span{position:absolute;font-size:26px;color:#D6336C;text-shadow:0 0 3px #fff;animation:petHeartFloat 2.4s ease-out forwards}
+.petHearts span:nth-child(2){left:26px;animation-delay:.35s;font-size:20px}
+.petHearts span:nth-child(3){left:52px;animation-delay:.7s;font-size:30px}
+@keyframes petHeartFloat{0%{opacity:0;transform:translateY(10px)}25%{opacity:1}100%{opacity:0;transform:translateY(-64px)}}
