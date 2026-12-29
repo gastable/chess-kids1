@@ -266,7 +266,7 @@ button:disabled,select:disabled{opacity:.45}
 #feedModal.feedPet-pet_unicorn.feedBite2 #feedFoodImg{transform:translate(-46%,-12%) scale(0.33)}
 #feedModal.feedPet-pet_unicorn.feedBite3 #feedFoodImg{transform:translate(-48%,-13%) scale(0.05);opacity:0}
 
-/* v1.0.64 餵食結算愛心反應：吃完大愛心爆發上飄停留+寵物開心搖晃
+/* v1.0.64 餵食結算愛心反應：吃完大愛心爆發上飄停留（寵物圖靜止，Minyen要求不要搖晃）
    根因：舊版 .feedHearts 只在 feedPhaseEat 顯示（opacity:1），進結算段
    class 換掉愛心立刻 opacity:0，且 petHeartFloat 結尾淡出，吃完看不到反應 */
 #feedModal.feedPhaseSettle .feedHearts{opacity:1;left:50%;right:auto;bottom:56%}
@@ -286,5 +286,3 @@ button:disabled,select:disabled{opacity:.45}
 #feedModal.feedPhaseSettle .feedHearts.fav span:nth-child(4){font-size:82px}
 #feedModal.feedPhaseSettle .feedHearts.fav span:nth-child(6){font-size:76px}
 #feedModal.feedPhaseSettle .feedHearts.fav span:nth-child(8){font-size:86px}
-#feedModal.feedPhaseSettle #feedPetImg{animation:feedHappy 1.1s ease-in-out 2}
-@keyframes feedHappy{0%,100%{transform:rotate(0) translateY(0)}20%{transform:rotate(-4deg) translateY(-10px)}45%{transform:rotate(4deg) translateY(0)}70%{transform:rotate(-3deg) translateY(-8px)}}
