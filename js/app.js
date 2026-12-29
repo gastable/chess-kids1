@@ -131,16 +131,30 @@ parentEl('applyProgressBtn').onclick=function(){xp=Math.max(0,parseInt(parentEl(
 var heroOn=typeof HERO_ITEMS!='undefined';
 var PET_SUPPLIES=[
  {id:'food_bone',kind:'food',price:2,zh:'骨頭',en:'Bone'},
- {id:'food_fish',kind:'food',price:3,zh:'小魚乾',en:'Dried Fish'},
- {id:'food_fruit',kind:'food',price:5,zh:'魔法果實',en:'Magic Fruit'},
+ {id:'food_fish',kind:'food',price:5,fav:'pet_cat',zh:'小魚乾',en:'Dried Fish'},
+ {id:'food_milk',kind:'food',price:5,fav:'pet_cat',zh:'牛奶',en:'Milk'},
+ {id:'food_catnip',kind:'food',price:5,fav:'pet_cat',zh:'貓薄荷',en:'Catnip'},
+ {id:'food_bug',kind:'food',price:5,fav:'pet_owl',zh:'小蟲',en:'Bug'},
+ {id:'food_berry',kind:'food',price:5,fav:'pet_owl',zh:'莓果',en:'Berries'},
+ {id:'food_fruit',kind:'food',price:5,fav:'pet_dragon',zh:'魔法果實',en:'Magic Fruit'},
+ {id:'food_meat',kind:'food',price:5,fav:'pet_dragon',zh:'烤肉',en:'Roast Meat'},
+ {id:'food_gem',kind:'food',price:5,fav:'pet_dragon',zh:'寶石糖',en:'Gem Candy'},
+ {id:'food_rainbow',kind:'food',price:5,fav:'pet_unicorn',zh:'彩虹糖',en:'Rainbow Candy'},
+ {id:'food_starcookie',kind:'food',price:5,fav:'pet_unicorn',zh:'星星餅乾',en:'Star Cookie'},
+ {id:'food_carrot',kind:'food',price:5,fav:'pet_unicorn',zh:'胡蘿蔔',en:'Carrot'},
+ {id:'food_cookie',kind:'food',price:2,zh:'餅乾',en:'Cookie'},
+ {id:'food_cake',kind:'food',price:3,zh:'蛋糕',en:'Cake'},
+ {id:'food_cheese',kind:'food',price:2,zh:'起司',en:'Cheese'},
+ {id:'food_apple',kind:'food',price:2,zh:'蘋果',en:'Apple'},
  {id:'toy_yarn',kind:'toy',price:50,zh:'毛線球',en:'Yarn Ball'},
  {id:'toy_frisbee',kind:'toy',price:80,zh:'飛盤',en:'Frisbee'},
  {id:'toy_bell',kind:'toy',price:150,zh:'鈴鐺',en:'Bell'}];
-var heroHeartsUntil=0,heroFeedImg=null;
+function petFavFood(it){return !!(it&&it.kind=='food'&&it.fav&&hero&&hero.equipped.pet==it.fav)}
+var heroHeartsUntil=0,heroFeedImg=null,heroPetHeartsUntil=0,heroPetWiggleUntil=0;
 function petSupply(id){for(var i=0;i<PET_SUPPLIES.length;i++)if(PET_SUPPLIES[i].id==id)return PET_SUPPLIES[i];return null}
 var hero=null,heroFilter='all',heroTryOn=null,lastWinXp=0,gameCounted=false;
 function heroToday(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
-function heroDefault(){return{coins:0,convertedXp:0,owned:[],equipped:{},capeRefunded:false,bestLevel:0,games:0,wins:0,winsByDay:{},daily:{date:'',solved:0,games:0,firstSolve:false,firstWin:false,claimed:[]},claimed:[],streak:{last:'',count:0},petToys:[],petToysShown:[]}}
+function heroDefault(){return{coins:0,convertedXp:0,owned:[],equipped:{},capeRefunded:false,bestLevel:0,games:0,wins:0,winsByDay:{},daily:{date:'',solved:0,games:0,firstSolve:false,firstWin:false,petTap:false,claimed:[]},claimed:[],streak:{last:'',count:0},petToys:[],petToysShown:[]}}
 function heroSave(){if(heroOn)localStorage.setItem('chess_hero',JSON.stringify(hero))}
 function heroLoad(){
  if(!heroOn)return;
@@ -175,7 +189,7 @@ function heroDailyReset(){
   var yStr=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();
   hero.streak.count=(hero.streak.last==yStr)?hero.streak.count+1:1;
   hero.streak.last=today;
-  hero.daily={date:today,solved:0,games:0,firstSolve:false,firstWin:false,claimed:[]};
+  hero.daily={date:today,solved:0,games:0,firstSolve:false,firstWin:false,petTap:false,claimed:[]};
   for(var d in hero.winsByDay)if(d!=today)delete hero.winsByDay[d];
  }
 }
@@ -289,10 +303,24 @@ function heroStageHtml(equipped){
  if(equipped.right)h+=img('./hero/'+equipped.right+'.webp',HERO_ITEM_ANCHORS[equipped.right]);
  if(equipped.right)h+=img('./hero/hand_'+bodyKey+'.webp',{w:9,cx:18.5,y:62.5,z:5});
  if(equipped.left)h+=img('./hero/'+equipped.left+'.webp',HERO_ITEM_ANCHORS[equipped.left]);
- if(equipped.pet)h+=img('./hero/'+equipped.pet+'.webp',HERO_ITEM_ANCHORS[equipped.pet]);
+ if(equipped.pet){var _pa=HERO_ITEM_ANCHORS[equipped.pet];
+  h+='<img class="heroLayer petTap'+(Date.now()<heroPetWiggleUntil?' petWiggle':'')+'" src="./hero/'+equipped.pet+'.webp" title="'+t('摸摸寵物','Pet your pet')+'" onclick="petTap()" style="width:'+_pa.w+'%;left:'+_pa.cx+'%;top:'+_pa.y+'%;z-index:'+_pa.z+';transform:translate(-50%,-100%)">';}
+ if(equipped.pet&&Date.now()<heroPetHeartsUntil)h+='<div class="petHearts petHeartsStage"><span>♥</span><span>♥</span><span>♥</span></div>';
  (hero.petToysShown||[]).forEach(function(id,i){h+=img('./hero/'+id+'.webp',{w:20,cx:13+i*12,y:98.5,z:6,anchor:'bottom'})});
  if(heroFeedImg&&Date.now()<heroHeartsUntil){h+=img('./hero/'+heroFeedImg+'.webp',{w:17,cx:82,y:66,z:9});h+='<div class="petHearts"><span>♥</span><span>♥</span><span>♥</span></div>'}
  return h;
+}
+
+function petTap(){
+ if(!heroOn||!hero||!hero.equipped.pet)return;
+ heroDailyReset();
+ heroPetHeartsUntil=Date.now()+1600;heroPetWiggleUntil=Date.now()+850;
+ var first=!hero.daily.petTap;
+ if(first){hero.daily.petTap=true;heroAddCoins(1,'摸摸寵物','Petting your pet')}
+ heroSave();heroRenderStage();
+ setTimeout(function(){heroRenderStage()},900);
+ setTimeout(function(){heroRenderStage()},1700);
+ if(first)rewardFlush();
 }
 function heroRenderStage(){
  var eq={};for(var k in hero.equipped)eq[k]=hero.equipped[k];
@@ -344,9 +372,11 @@ function heroRenderShop(){
  if(heroFilter=='all'||heroFilter=='supplies')PET_SUPPLIES.forEach(function(it){
   var ownedToy=it.kind=='toy'&&hero.petToys.indexOf(it.id)>=0;
   var shown=ownedToy&&hero.petToysShown.indexOf(it.id)>=0;
-  var card=document.createElement('div');card.className='heroCard'+(shown?' equipped':'');
+  var isFav=petFavFood(it);
+  var card=document.createElement('div');card.className='heroCard'+(shown?' equipped':'')+(isFav?' heroFavCard':'');
   var status=it.kind=='food'?COIN+' '+it.price+' · '+t('餵食','Feed'):ownedToy?(shown?t('顯示中','Shown'):t('已收藏','Put away')):COIN+' '+it.price;
-  card.innerHTML='<img src="./hero/'+it.id+'.webp"><div class="heroName">'+t(it.zh,it.en)+'</div><div class="heroStatus">'+status+'</div>';
+  var favBadge=isFav?'<div class="heroFavBadge">♥ '+t(heroItem(it.fav).zh+'最愛',heroItem(it.fav).en+"'s favorite")+'</div>':'';
+  card.innerHTML='<img src="./hero/'+it.id+'.webp"><div class="heroName">'+t(it.zh,it.en)+'</div>'+favBadge+'<div class="heroStatus">'+status+'</div>';
   var btn=document.createElement('button');
   btn.textContent=it.kind=='food'?t('買來餵食','Buy & Feed'):ownedToy?(shown?t('收藏','Put Away'):t('顯示','Show')):t('購買','Buy');
   btn.disabled=!ownedToy&&hero.coins<it.price;
@@ -670,7 +700,7 @@ var feedState=null,feedTimers=[];
 function feedClearTimers(){feedTimers.forEach(function(id){if(typeof clearTimeout=='function')clearTimeout(id)});feedTimers=[]}
 function feedEl(id){return document.getElementById(id)}
 function feedShow(pet,food){
- feedClearTimers();feedState={pet:pet,food:food,phase:'card'};
+ feedClearTimers();feedState={pet:pet,food:food,phase:'card',fav:!!(food.fav&&food.fav==pet.id)};
  var m=feedEl('feedModal');if(!m)return;
  m.hidden=false;m.className='feedPhaseCard';
  feedEl('feedPetImg').src='./hero/'+pet.id+'.webp';
@@ -679,6 +709,9 @@ function feedShow(pet,food){
  feedEl('feedFoodName').textContent=t('餵食：','Feeding: ')+t(food.zh,food.en);
  feedEl('feedAmt').textContent='';
  feedEl('feedHint').textContent='';
+ var _fh=(typeof document.querySelector=='function')?document.querySelector('#feedModal .feedHearts'):null;
+ if(_fh){_fh.className='feedHearts'+(feedState.fav?' fav':'');
+  _fh.innerHTML=feedState.fav?'<span>♥</span><span>♥</span><span>♥</span><span>♥</span><span>♥</span><span>♥</span>':'<span>♥</span><span>♥</span><span>♥</span>';}
  feedTimers.push(setTimeout(feedEat,1000));
 }
 function feedEat(){
@@ -690,7 +723,9 @@ function feedSettle(){
  if(!feedState)return;feedState.phase='settle';
  var m=feedEl('feedModal');if(m)m.className='feedPhaseSettle';
  feedEl('feedAmt').textContent='-'+feedState.food.price+' '+t('金幣','coins');
- feedEl('feedFoodName').textContent=t(feedState.pet.zh,feedState.pet.en)+t('很開心！',' is so happy!');
+ feedEl('feedFoodName').textContent=feedState.fav
+  ?t(feedState.pet.zh+'超開心！這是牠最愛的！',feedState.pet.en+' is so happy! It is their favorite!')
+  :t(feedState.pet.zh,feedState.pet.en)+t('很開心！',' is so happy!');
  feedEl('feedHint').textContent=t('點一下關閉','Tap to close');
 }
 function feedClose(){
