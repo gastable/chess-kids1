@@ -15,11 +15,11 @@ window.HERO_ITEMS=[
  {id:'armor_chain',slot:'body',route:'knight',price:800,reqXp:1500,zh:'鎖子甲',en:'Chainmail Armor'},
  // Knight tier 3 (XP 3000): dragon set
  {id:'sword_dragon',slot:'right',route:'knight',price:2000,reqXp:3000,zh:'龍鱗劍',en:'Dragon Sword'},
- {id:'shield_knight',slot:'left',route:'knight',price:700,reqXp:3000,zh:'騎士盾',en:'Knight Shield'},
- {id:'helm_knight',slot:'head',route:'knight',price:800,reqXp:3000,zh:'騎士盔',en:'Knight Helmet'},
+ {id:'shield_knight',slot:'left',route:'knight',price:700,reqXp:3000,zh:'龍騎士盾',en:'Dragon Knight Shield'},
+ {id:'helm_knight',slot:'head',route:'knight',price:800,reqXp:3000,zh:'龍騎士盔',en:'Dragon Knight Helmet'},
  {id:'armor_dragon',slot:'body',route:'knight',price:2000,reqXp:3000,zh:'龍鱗甲',en:'Dragon Armor'},
  // Knight tier 4 (XP 6000): legendary set
- {id:'sword_holy',slot:'right',route:'knight',price:4000,reqXp:6000,zh:'傳說聖劍',en:'Holy Sword'},
+ {id:'sword_holy',slot:'right',route:'knight',price:4000,reqXp:6000,zh:'傳說聖劍',en:'Legendary Holy Sword'},
  {id:'shield_holy',slot:'left',route:'knight',price:2500,reqXp:6000,zh:'聖盾',en:'Holy Shield'},
  {id:'helm_holy',slot:'head',route:'knight',price:2500,reqXp:6000,zh:'聖盔',en:'Holy Helmet'},
  {id:'armor_holy',slot:'body',route:'knight',price:3500,reqXp:6000,zh:'聖甲',en:'Holy Armor'},
@@ -36,17 +36,17 @@ window.HERO_ITEMS=[
  // Mage tier 3 (XP 3000): starry set
  {id:'staff_star',slot:'right',route:'mage',price:2000,reqXp:3000,zh:'星辰法杖',en:'Star Staff'},
  {id:'orb_star',slot:'left',route:'mage',price:900,reqXp:3000,zh:'星辰水晶球',en:'Star Crystal Orb'},
- {id:'hat_star',slot:'head',route:'mage',price:800,reqXp:3000,zh:'星空法師帽',en:'Starry Wizard Hat'},
+ {id:'hat_star',slot:'head',route:'mage',price:800,reqXp:3000,zh:'星空法師帽',en:'Starry Mage Hat'},
  {id:'robe_star',slot:'body',route:'mage',price:1800,reqXp:3000,zh:'星空法袍',en:'Starry Robe'},
  // Mage tier 4 (XP 6000): legendary set
  {id:'staff_legend',slot:'right',route:'mage',price:3500,reqXp:6000,zh:'傳奇法杖',en:'Legendary Staff'},
  {id:'orb_legendary',slot:'left',route:'mage',price:2500,reqXp:6000,zh:'傳奇水晶球',en:'Legendary Orb'},
- {id:'hat_legendary',slot:'head',route:'mage',price:2500,reqXp:6000,zh:'傳奇法師帽',en:'Legendary Wizard Hat'},
+ {id:'hat_legendary',slot:'head',route:'mage',price:2500,reqXp:6000,zh:'傳奇法師帽',en:'Legendary Mage Hat'},
  {id:'robe_legendary',slot:'body',route:'mage',price:3500,reqXp:6000,zh:'傳奇法袍',en:'Legendary Robe'},
  // Pets (solved-puzzle gates: cat/owl none, dragon 100, unicorn 300, phoenix 600)
  {id:'pet_cat',slot:'pet',route:'pet',price:200,zh:'小貓',en:'Kitten'},
  {id:'pet_owl',slot:'pet',route:'pet',price:500,zh:'貓頭鷹',en:'Owl'},
- {id:'pet_dragon',slot:'pet',price:1200,reqSolved:100,zh:'小龍',en:'Baby Dragon'},
+ {id:'pet_dragon',slot:'pet',route:'pet',price:1200,reqSolved:100,zh:'小龍',en:'Baby Dragon'},
  {id:'pet_unicorn',slot:'pet',route:'pet',price:2500,reqSolved:300,zh:'獨角獸',en:'Unicorn'},
  {id:'pet_phoenix',slot:'pet',route:'pet',price:4000,reqSolved:600,zh:'鳳凰',en:'Phoenix'}
 ];
