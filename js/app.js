@@ -229,10 +229,12 @@ if(typeof document!=='undefined'&&document.getElementById('rewardModal'))documen
 function heroItem(id){for(var i=0;i<HERO_ITEMS.length;i++)if(HERO_ITEMS[i].id==id)return HERO_ITEMS[i];return null}
 function heroUnlocked(it){
  if(it.reqXp&&xp<it.reqXp)return false;
+ if(it.reqSolved&&solvedCount()<it.reqSolved)return false;
  return true;
 }
 function heroReqText(it){
  if(it.reqXp)return t('XP '+it.reqXp+' 解鎖（目前 '+xp+'）','Reach '+it.reqXp+' XP to unlock (now '+xp+')');
+ if(it.reqSolved)return t('解 '+it.reqSolved+' 題解鎖（目前 '+solvedCount()+'）','Solve '+it.reqSolved+' puzzles to unlock (now '+solvedCount()+')');
  return '';
 }
 function heroTitles(){
