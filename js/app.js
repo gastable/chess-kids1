@@ -142,6 +142,9 @@ var PET_SUPPLIES=[
  {id:'food_rainbow',kind:'food',price:5,fav:'pet_unicorn',zh:'彩虹糖',en:'Rainbow Candy'},
  {id:'food_starcookie',kind:'food',price:5,fav:'pet_unicorn',zh:'星星餅乾',en:'Star Cookie'},
  {id:'food_carrot',kind:'food',price:5,fav:'pet_unicorn',zh:'胡蘿蔔',en:'Carrot'},
+ {id:'food_flamefruit',kind:'food',price:5,fav:'pet_phoenix',zh:'火焰果實',en:'Flame Fruit'},
+ {id:'food_sunseed',kind:'food',price:5,fav:'pet_phoenix',zh:'太陽種子',en:'Sun Seed'},
+ {id:'food_lavacandy',kind:'food',price:5,fav:'pet_phoenix',zh:'熔岩糖',en:'Lava Candy'},
  {id:'food_cookie',kind:'food',price:2,zh:'餅乾',en:'Cookie'},
  {id:'food_cake',kind:'food',price:3,zh:'蛋糕',en:'Cake'},
  {id:'food_cheese',kind:'food',price:2,zh:'起司',en:'Cheese'},
@@ -153,7 +156,7 @@ function petFavFood(it){return !!(it&&it.kind=='food'&&it.fav&&hero&&hero.equipp
 var heroHeartsUntil=0,heroFeedImg=null,heroPetHeartsUntil=0,heroPetWiggleUntil=0;
 function foodCount(id){return (hero&&hero.foodBag&&hero.foodBag[id])||0}
 function bagTotal(){var n=0;if(hero&&hero.foodBag)for(var k in hero.foodBag)n+=hero.foodBag[k]||0;return n}
-var PET_MOUTH={pet_cat:{x:42,y:46},pet_owl:{x:50,y:43},pet_dragon:{x:50,y:50},pet_unicorn:{x:57,y:57}};
+var PET_MOUTH={pet_cat:{x:42,y:46},pet_owl:{x:50,y:43},pet_dragon:{x:50,y:50},pet_unicorn:{x:57,y:57},pet_phoenix:{x:26,y:35}};
 function petSupply(id){for(var i=0;i<PET_SUPPLIES.length;i++)if(PET_SUPPLIES[i].id==id)return PET_SUPPLIES[i];return null}
 var hero=null,heroFilter='all',heroTryOn=null,lastWinXp=0,gameCounted=false;
 function heroToday(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
