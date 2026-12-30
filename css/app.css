@@ -315,3 +315,8 @@ button:disabled,select:disabled{opacity:.45}
 #feedModal.feedPhaseSettle .feedHearts{left:0;right:0;top:-42px;bottom:auto;display:flex;justify-content:center;gap:4px;z-index:5}
 #feedModal.feedPhaseSettle .feedHearts span{position:static;font-size:36px}
 #feedModal.feedPhaseSettle .feedHearts.fav span{font-size:38px}
+
+/* v1.0.69 商店卡片按鈕等高對齊（rainbow candy 的 Buy to Bag 與別人不一樣高）：
+   卡片改 flex 直排、按鈕固定高度並靠底對齊，名稱/徽章行數不同也不影響按鈕位置與高度。 */
+.heroCard{display:flex;flex-direction:column}
+.heroCard button{height:40px;min-height:40px;margin-top:auto;white-space:nowrap}
