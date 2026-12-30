@@ -314,15 +314,15 @@ function heroStageHtml(equipped){
  function img(src,an){return '<img class="heroLayer" src="'+src+'" style="width:'+an.w+'%;left:'+an.cx+'%;top:'+an.y+'%;z-index:'+an.z+';transform:translate(-50%,'+(an.anchor=='bottom'?'-100%':'0')+')'+(an.rot?' rotate('+an.rot+'deg)':'')+'">'}
  var bodyKey=(equipped.body&&HERO_BODIES[equipped.body]!=undefined)?equipped.body:'none';
  var headKey=equipped.head||'none';
- h+=img('./hero/'+HERO_BODY_IMG(bodyKey,headKey)+'.webp',{w:HERO_BODIES[bodyKey],cx:50,y:99,z:2,anchor:'bottom'});
- if(equipped.right)h+=img('./hero/'+equipped.right+'.webp',HERO_ITEM_ANCHORS[equipped.right]);
- if(equipped.right)h+=img('./hero/hand_'+bodyKey+'.webp',{w:9,cx:18.5,y:62.5,z:5});
- if(equipped.left)h+=img('./hero/'+equipped.left+'.webp',HERO_ITEM_ANCHORS[equipped.left]);
+ h+=img('./hero/'+HERO_BODY_IMG(bodyKey,headKey)+'.webp?v=1072',{w:HERO_BODIES[bodyKey],cx:50,y:99,z:2,anchor:'bottom'});
+ if(equipped.right)h+=img('./hero/'+equipped.right+'.webp?v=1072',HERO_ITEM_ANCHORS[equipped.right]);
+ if(equipped.right)h+=img('./hero/hand_'+bodyKey+'.webp?v=1072',{w:9,cx:18.5,y:62.5,z:5});
+ if(equipped.left)h+=img('./hero/'+equipped.left+'.webp?v=1072',HERO_ITEM_ANCHORS[equipped.left]);
  if(equipped.pet){var _pa=HERO_ITEM_ANCHORS[equipped.pet];
-  h+='<img class="heroLayer petTap'+(Date.now()<heroPetWiggleUntil?' petWiggle':'')+'" src="./hero/'+equipped.pet+'.webp" title="'+t('摸摸寵物','Pet your pet')+'" onclick="petTap()" style="width:'+_pa.w+'%;left:'+_pa.cx+'%;top:'+_pa.y+'%;z-index:'+_pa.z+';transform:translate(-50%,-100%)">';}
+  h+='<img class="heroLayer petTap'+(Date.now()<heroPetWiggleUntil?' petWiggle':'')+'" src="./hero/'+equipped.pet+'.webp?v=1072" title="'+t('摸摸寵物','Pet your pet')+'" onclick="petTap()" style="width:'+_pa.w+'%;left:'+_pa.cx+'%;top:'+_pa.y+'%;z-index:'+_pa.z+';transform:translate(-50%,-100%)">';}
  if(equipped.pet&&Date.now()<heroPetHeartsUntil)h+='<div class="petHearts petHeartsStage"><span>♥</span><span>♥</span><span>♥</span></div>';
- (hero.petToysShown||[]).forEach(function(id,i){h+=img('./hero/'+id+'.webp',{w:20,cx:13+i*12,y:98.5,z:6,anchor:'bottom'})});
- if(heroFeedImg&&Date.now()<heroHeartsUntil){h+=img('./hero/'+heroFeedImg+'.webp',{w:17,cx:82,y:66,z:9});h+='<div class="petHearts"><span>♥</span><span>♥</span><span>♥</span></div>'}
+ (hero.petToysShown||[]).forEach(function(id,i){h+=img('./hero/'+id+'.webp?v=1072',{w:20,cx:13+i*12,y:98.5,z:6,anchor:'bottom'})});
+ if(heroFeedImg&&Date.now()<heroHeartsUntil){h+=img('./hero/'+heroFeedImg+'.webp?v=1072',{w:17,cx:82,y:66,z:9});h+='<div class="petHearts"><span>♥</span><span>♥</span><span>♥</span></div>'}
  return h;
 }
 
@@ -370,7 +370,7 @@ function heroRenderShop(){
   var owned=hero.owned.indexOf(it.id)>=0,equipped=hero.equipped[it.slot]==it.id,unlocked=heroUnlocked(it);
   var card=document.createElement('div');card.className='heroCard'+(heroTryOn==it.id?' trying':'')+(equipped?' equipped':'');
   var status=equipped?t('穿戴中','Equipped'):owned?t('已擁有','Owned'):!unlocked?LOCK+' '+heroReqText(it):COIN+' '+it.price;
-  card.innerHTML='<img src="./hero/thumb_'+it.id+'.webp"><div class="heroName">'+t(it.zh,it.en)+'</div><div class="heroStatus">'+status+'</div>';
+  card.innerHTML='<img src="./hero/thumb_'+it.id+'.webp?v=1072"><div class="heroName">'+t(it.zh,it.en)+'</div><div class="heroStatus">'+status+'</div>';
   var btn=document.createElement('button');
   btn.textContent=equipped?t('卸下','Unequip'):owned?t('穿上','Equip'):t('購買','Buy');
   btn.disabled=!owned&&(!unlocked||hero.coins<it.price);
@@ -395,7 +395,7 @@ function heroRenderShop(){
   var card=document.createElement('div');card.className='heroCard'+(shown?' equipped':'')+(isFav?' heroFavCard':'');
   var status=it.kind=='food'?COIN+' '+it.price+' · '+t('持有 ×'+foodCount(it.id),'Owned ×'+foodCount(it.id)):ownedToy?(shown?t('顯示中','Shown'):t('已收藏','Put away')):COIN+' '+it.price;
   var favBadge=isFav?'<div class="heroFavBadge">♥ '+t(heroItem(it.fav).zh+'最愛',heroItem(it.fav).en+"'s favorite")+'</div>':'';
-  card.innerHTML='<img src="./hero/'+it.id+'.webp"><div class="heroName">'+t(it.zh,it.en)+'</div>'+favBadge+'<div class="heroStatus">'+status+'</div>';
+  card.innerHTML='<img src="./hero/'+it.id+'.webp?v=1072"><div class="heroName">'+t(it.zh,it.en)+'</div>'+favBadge+'<div class="heroStatus">'+status+'</div>';
   var btn=document.createElement('button');
   btn.textContent=it.kind=='food'?t('買進背包','Buy to Bag'):ownedToy?(shown?t('收藏','Put Away'):t('顯示','Show')):t('購買','Buy');
   btn.disabled=!ownedToy&&hero.coins<it.price;
@@ -721,8 +721,8 @@ function feedShow(pet,food){
  feedClearTimers();feedState={pet:pet,food:food,phase:'card',fav:!!(food.fav&&food.fav==pet.id)};
  var m=feedEl('feedModal');if(!m)return;
  m.hidden=false;m.className='feedPhaseCard feedPet-'+pet.id;
- feedEl('feedPetImg').src='./hero/'+pet.id+'.webp';
- var _ff=feedEl('feedFoodImg');_ff.src='./hero/'+food.id+'.webp';_ff.style.left='';_ff.style.top='';_ff.style.transform='';_ff.style.opacity='';
+ feedEl('feedPetImg').src='./hero/'+pet.id+'.webp?v=1072';
+ var _ff=feedEl('feedFoodImg');_ff.src='./hero/'+food.id+'.webp?v=1072';_ff.style.left='';_ff.style.top='';_ff.style.transform='';_ff.style.opacity='';
  feedEl('feedPetName').textContent=t(pet.zh,pet.en);
  feedEl('feedFoodName').textContent=t('餵食：','Feeding: ')+t(food.zh,food.en);
  feedEl('feedAmt').textContent='';
@@ -794,7 +794,7 @@ function buyConfirm(it){
  buyPending=it;
  var m=document.getElementById('buyModal');if(!m)return;
  document.getElementById('buyTitle').textContent=t('確定購買？','Buy this?');
- document.getElementById('buyImg').src='./hero/'+(it.kind?it.id:'thumb_'+it.id)+'.webp';
+ document.getElementById('buyImg').src='./hero/'+(it.kind?it.id:'thumb_'+it.id)+'.webp?v=1072';
  document.getElementById('buyName').textContent=t(it.zh,it.en);
  document.getElementById('buyPrice').innerHTML=COIN+' '+it.price+' '+t('金幣','coins');
  document.getElementById('buyAfter').textContent=t('買完剩 ','After buying: ')+(hero.coins-it.price).toLocaleString()+' '+t('金幣','coins');
@@ -844,7 +844,7 @@ function feedPickOpen(){
   var n=foodCount(it.id),isFav=petFavFood(it);
   var card=document.createElement('div');card.className='heroCard'+(isFav?' heroFavCard':'');
   var favBadge=isFav?'<div class="heroFavBadge">♥ '+t(pet.zh+'最愛',pet.en+"'s favorite")+'</div>':'';
-  card.innerHTML='<img src="./hero/'+it.id+'.webp"><div class="heroName">'+t(it.zh,it.en)+'</div>'+favBadge
+  card.innerHTML='<img src="./hero/'+it.id+'.webp?v=1072"><div class="heroName">'+t(it.zh,it.en)+'</div>'+favBadge
    +'<div class="heroStatus">'+t('持有 ×'+n,'Owned ×'+n)+'</div>';
   var btn=document.createElement('button');
   btn.className=n>0?'feedPickFeedBtn':'feedPickBuyBtn';
