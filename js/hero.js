@@ -1,7 +1,7 @@
 // Hero equipment catalog (data-driven; add items here + image in hero/ to expand).
 // slot: right/left/head/body/pet. Body+head are whole-outfit images (9 bodies x 9 heads).
-// route: knight/mage/pet. reqXp: cumulative XP needed to unlock (tier gates
-// 500/1500/3000/6000; pets 0/500/1500/3000). Each item belongs to exactly one set tier.
+// route: knight/mage/pet. reqXp: cumulative XP needed to unlock gear (tier gates
+// 500/1500/3000/6000). reqSolved: solved puzzles needed (pets only). Each item belongs to exactly one set tier.
 window.HERO_ITEMS=[
  // Knight tier 1 (XP 500): squire set
  {id:'sword_iron',slot:'right',route:'knight',price:300,reqXp:500,zh:'鐵劍',en:'Iron Sword'},
@@ -43,11 +43,11 @@ window.HERO_ITEMS=[
  {id:'orb_legendary',slot:'left',route:'mage',price:2500,reqXp:6000,zh:'傳奇水晶球',en:'Legendary Orb'},
  {id:'hat_legendary',slot:'head',route:'mage',price:2500,reqXp:6000,zh:'傳奇法師帽',en:'Legendary Wizard Hat'},
  {id:'robe_legendary',slot:'body',route:'mage',price:3500,reqXp:6000,zh:'傳奇法袍',en:'Legendary Robe'},
- // Pets (XP gates 0/500/1500/3000)
- {id:'pet_cat',slot:'pet',route:'pet',price:200,reqXp:0,zh:'小貓',en:'Kitten'},
- {id:'pet_owl',slot:'pet',route:'pet',price:500,reqXp:500,zh:'貓頭鷹',en:'Owl'},
- {id:'pet_dragon',slot:'pet',price:1200,reqXp:1500,zh:'小龍',en:'Baby Dragon'},
- {id:'pet_unicorn',slot:'pet',route:'pet',price:2500,reqXp:3000,zh:'獨角獸',en:'Unicorn'}
+ // Pets (original solved-puzzle gates: cat/owl none, dragon 100, unicorn 300)
+ {id:'pet_cat',slot:'pet',route:'pet',price:200,zh:'小貓',en:'Kitten'},
+ {id:'pet_owl',slot:'pet',route:'pet',price:500,zh:'貓頭鷹',en:'Owl'},
+ {id:'pet_dragon',slot:'pet',price:1200,reqSolved:100,zh:'小龍',en:'Baby Dragon'},
+ {id:'pet_unicorn',slot:'pet',route:'pet',price:2500,reqSolved:300,zh:'獨角獸',en:'Unicorn'}
 ];
 window.HERO_SETS=[
  {id:'knight1',route:'knight',tier:1,items:['sword_iron','shield_leather','cap_cloth','armor_leather'],zh:'見習騎士',en:'Knight Squire'},
