@@ -43,11 +43,12 @@ window.HERO_ITEMS=[
  {id:'orb_legendary',slot:'left',route:'mage',price:2500,reqXp:6000,zh:'傳奇水晶球',en:'Legendary Orb'},
  {id:'hat_legendary',slot:'head',route:'mage',price:2500,reqXp:6000,zh:'傳奇法師帽',en:'Legendary Wizard Hat'},
  {id:'robe_legendary',slot:'body',route:'mage',price:3500,reqXp:6000,zh:'傳奇法袍',en:'Legendary Robe'},
- // Pets (original solved-puzzle gates: cat/owl none, dragon 100, unicorn 300)
+ // Pets (solved-puzzle gates: cat/owl none, dragon 100, unicorn 300, phoenix 600)
  {id:'pet_cat',slot:'pet',route:'pet',price:200,zh:'小貓',en:'Kitten'},
  {id:'pet_owl',slot:'pet',route:'pet',price:500,zh:'貓頭鷹',en:'Owl'},
  {id:'pet_dragon',slot:'pet',price:1200,reqSolved:100,zh:'小龍',en:'Baby Dragon'},
- {id:'pet_unicorn',slot:'pet',route:'pet',price:2500,reqSolved:300,zh:'獨角獸',en:'Unicorn'}
+ {id:'pet_unicorn',slot:'pet',route:'pet',price:2500,reqSolved:300,zh:'獨角獸',en:'Unicorn'},
+ {id:'pet_phoenix',slot:'pet',route:'pet',price:4000,reqSolved:600,zh:'鳳凰',en:'Phoenix'}
 ];
 window.HERO_SETS=[
  {id:'knight1',route:'knight',tier:1,items:['sword_iron','shield_leather','cap_cloth','armor_leather'],zh:'見習騎士',en:'Knight Squire'},
@@ -100,7 +101,8 @@ window.HERO_ITEM_ANCHORS={
  pet_cat:{w:34,cx:82,y:98.5,z:7,anchor:'bottom'},
  pet_owl:{w:34,cx:82,y:98.5,z:7,anchor:'bottom'},
  pet_dragon:{w:34,cx:82,y:98.5,z:7,anchor:'bottom'},
- pet_unicorn:{w:34,cx:82,y:98.5,z:7,anchor:'bottom'}
+ pet_unicorn:{w:34,cx:82,y:98.5,z:7,anchor:'bottom'},
+ pet_phoenix:{w:38,cx:80,y:98.5,z:7,anchor:'bottom'}
 };
 window.HERO_QUESTS=[
  {id:'q_solve1',coins:50,check:'solved>=1',zh:'解開第 1 題',en:'Solve your 1st puzzle'},
