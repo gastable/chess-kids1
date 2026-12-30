@@ -157,7 +157,7 @@ var PET_MOUTH={pet_cat:{x:42,y:46},pet_owl:{x:50,y:43},pet_dragon:{x:50,y:50},pe
 function petSupply(id){for(var i=0;i<PET_SUPPLIES.length;i++)if(PET_SUPPLIES[i].id==id)return PET_SUPPLIES[i];return null}
 var hero=null,heroFilter='all',heroTryOn=null,lastWinXp=0,gameCounted=false;
 function heroToday(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
-function heroDefault(){return{coins:0,convertedXp:0,owned:[],equipped:{},capeRefunded:false,bestLevel:0,games:0,wins:0,winsByDay:{},daily:{date:'',solved:0,games:0,firstSolve:false,firstWin:false,petTap:false,claimed:[]},claimed:[],streak:{last:'',count:0},petToys:[],petToysShown:[],foodBag:{}}}
+function heroDefault(){return{coins:0,convertedXp:0,owned:[],equipped:{},capeRefunded:false,swordRefunded:false,bestLevel:0,games:0,wins:0,winsByDay:{},daily:{date:'',solved:0,games:0,firstSolve:false,firstWin:false,petTap:false,claimed:[]},claimed:[],streak:{last:'',count:0},petToys:[],petToysShown:[],foodBag:{}}}
 function heroSave(){if(heroOn)localStorage.setItem('chess_hero',JSON.stringify(hero))}
 function heroLoad(){
  if(!heroOn)return;
@@ -176,6 +176,15 @@ function heroMigrate(){
    if(hero.equipped.cape==id)delete hero.equipped.cape;
   });
   hero.coins+=refund;hero.capeRefunded=true;
+ }
+ if(!hero.swordRefunded){
+  var srefund=0;
+  ['sword_wood','sword_gold'].forEach(function(id){
+   if(hero.owned.indexOf(id)>=0)srefund+=HERO_SWORD_REFUND[id];
+   hero.owned=hero.owned.filter(function(x){return x!=id});
+   if(hero.equipped.right==id)delete hero.equipped.right;
+  });
+  hero.coins+=srefund;hero.swordRefunded=true;
  }
  delete hero.equipped.cape;
  hero.owned=hero.owned.filter(function(id){return !!heroItem(id)});
@@ -219,13 +228,11 @@ function rewardClose(){var m=document.getElementById('rewardModal');if(m)m.hidde
 if(typeof document!=='undefined'&&document.getElementById('rewardModal'))document.getElementById('rewardModal').onclick=rewardClose;
 function heroItem(id){for(var i=0;i<HERO_ITEMS.length;i++)if(HERO_ITEMS[i].id==id)return HERO_ITEMS[i];return null}
 function heroUnlocked(it){
- if(it.reqLevel&&hero.bestLevel<it.reqLevel)return false;
- if(it.reqSolved&&solvedCount()<it.reqSolved)return false;
+ if(it.reqXp&&xp<it.reqXp)return false;
  return true;
 }
 function heroReqText(it){
- if(it.reqLevel)return t('贏過 Lv.'+it.reqLevel+' 解鎖','Beat Lv.'+it.reqLevel+' to unlock');
- if(it.reqSolved)return t('解 '+it.reqSolved+' 題解鎖','Solve '+it.reqSolved+' puzzles to unlock');
+ if(it.reqXp)return t('XP '+it.reqXp+' 解鎖（目前 '+xp+'）','Reach '+it.reqXp+' XP to unlock (now '+xp+')');
  return '';
 }
 function heroTitles(){
