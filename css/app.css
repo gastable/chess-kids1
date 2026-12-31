@@ -2,6 +2,8 @@
 body{margin:0;font-family:sans-serif;background:#F7EFE0;color:#1F1206;text-align:center;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
 header{display:flex;justify-content:space-between;align-items:center;padding:6px 14px;flex:none}
 h1{font-size:clamp(18px,3.2vmin,28px);margin:0;color:#2E1A08}
+.titleWrap{display:flex;align-items:baseline;gap:8px}
+#verTag{font-size:clamp(11px,1.8vmin,14px);color:#8A7A66;font-weight:normal}
 #status{font-size:clamp(15px,2.6vmin,22px);font-weight:bold;min-height:1.4em;line-height:1.4;flex:none}
 #layout{flex:1;min-height:0;display:flex;flex-direction:column}
 #boardCol{display:flex;flex-direction:column;align-items:center;min-height:0}
