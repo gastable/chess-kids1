@@ -1,4 +1,4 @@
-var APP_VERSION='v1.0.74'; // 版號常數：每版與 sw CACHE、資產 query 同步 bump
+var APP_VERSION='v1.0.75'; // 版號常數：每版與 sw CACHE、資產 query 同步 bump
 var game=new Chess(),selected=null,lang=localStorage.getItem('chess_lang')||'zh',xp=parseInt(localStorage.getItem('chess_xp')||'0'),mode='game',puzzle=null,playMode='white';
 var flashMsg='',hintSq=null,botSeq=0,sfSeq=-1,solvedSet={};try{(JSON.parse(localStorage.getItem('chess_solved')||'[]')).forEach(function(id){solvedSet[id]=1})}catch(e){solvedSet={}}
 function saveProgress(){localStorage.setItem('chess_solved',JSON.stringify(Object.keys(solvedSet)));localStorage.setItem('chess_cur',curP)}
@@ -161,7 +161,7 @@ var PET_MOUTH={pet_cat:{x:42,y:46},pet_owl:{x:50,y:43},pet_dragon:{x:50,y:50},pe
 function petSupply(id){for(var i=0;i<PET_SUPPLIES.length;i++)if(PET_SUPPLIES[i].id==id)return PET_SUPPLIES[i];return null}
 var hero=null,heroFilter='all',heroTryOn=null,lastWinXp=0,gameCounted=false;
 function heroToday(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
-function heroDefault(){return{coins:0,convertedXp:0,owned:[],equipped:{},capeRefunded:false,swordRefunded:false,bestLevel:0,games:0,wins:0,winsByDay:{},daily:{date:'',solved:0,games:0,firstSolve:false,firstWin:false,petTap:false,claimed:[]},claimed:[],streak:{last:'',count:0},petToys:[],petToysShown:[],foodBag:{}}}
+function heroDefault(){return{coins:0,convertedXp:0,owned:[],equipped:{},capeRefunded:false,swordRefunded:false,bestLevel:0,games:0,wins:0,winsByDay:{},daily:{date:'',solved:0,games:0,partGames:0,firstSolve:false,firstWin:false,petTap:false,claimed:[]},claimed:[],streak:{last:'',count:0},petToys:[],petToysShown:[],foodBag:{}}}
 function heroSave(){if(heroOn)localStorage.setItem('chess_hero',JSON.stringify(hero))}
 function heroLoad(){
  if(!heroOn)return;
@@ -205,9 +205,10 @@ function heroDailyReset(){
   var yStr=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();
   hero.streak.count=(hero.streak.last==yStr)?hero.streak.count+1:1;
   hero.streak.last=today;
-  hero.daily={date:today,solved:0,games:0,firstSolve:false,firstWin:false,petTap:false,claimed:[]};
+  hero.daily={date:today,solved:0,games:0,partGames:0,firstSolve:false,firstWin:false,petTap:false,claimed:[]};
   for(var d in hero.winsByDay)if(d!=today)delete hero.winsByDay[d];
  }
+ if(typeof hero.daily.partGames!='number')hero.daily.partGames=0;
 }
 function heroSyncXp(){if(!heroOn)return;if(xp>hero.convertedXp)hero.coins+=xp-hero.convertedXp;hero.convertedXp=xp}
 function heroWornSet(){for(var i=0;i<HERO_SETS.length;i++){var s=HERO_SETS[i];if(s.items.every(function(id){var it=heroItem(id);return hero.equipped[it.slot]==id}))return s}return null}
@@ -299,13 +300,18 @@ function heroWinXp(level){
  heroSave();
  return gain;
 }
+// 參與獎防刷（v1.0.75）：玩家自己下滿15步才給（步數=棋譜中玩家顏色的步數，悔棋後以最終棋譜計）；
+// 每天前3局+5、之後+1；低於最高等級3級以上不給。未發獎不計次（partGames只在實際發獎時+1），套裝加成只在有參與獎時加。
+function heroPlayerMoves(){var pc=playMode=='black'?'b':'w';return game.history({verbose:true}).filter(function(m){return m.color==pc}).length}
 function heroOnGameEnd(){
  if(!heroOn||gameCounted||mode!='game'||playMode=='two'||!game.game_over())return;
  gameCounted=true;heroDailyReset();
  hero.games++;hero.daily.games++;
- var _diff=heroLevelDiff(gameLevel);
+ var _diff=heroLevelDiff(gameLevel),_pm=heroPlayerMoves();
  if(_diff>=3){flashMsg=t('等級太低，這局沒有參與獎，挑戰接近你程度的等級吧！','Level too easy: no finish bonus. Try a level closer to yours!')}
- else{heroAddCoins(5,'完成一局','Finished a game');heroBonusApply()}
+ else if(_pm<15){flashMsg=t('這局你只下了 '+_pm+' 步，下滿 15 步才有參與獎喔！','You played only '+_pm+' moves. Play 15 of your own moves for the finish bonus!')}
+ else{hero.daily.partGames++;var _amt=hero.daily.partGames<=3?5:1;
+  heroAddCoins(_amt,'完成一局（參與獎，今日第'+hero.daily.partGames+'局）','Finished a game (finish bonus, game '+hero.daily.partGames+' today)');heroBonusApply()}
  heroCheckQuests();heroSave();rewardFlush();
 }
 function heroStageHtml(equipped){
@@ -315,15 +321,15 @@ function heroStageHtml(equipped){
  function img(src,an){return '<img class="heroLayer" src="'+src+'" style="width:'+an.w+'%;left:'+an.cx+'%;top:'+an.y+'%;z-index:'+an.z+';transform:translate(-50%,'+(an.anchor=='bottom'?'-100%':'0')+')'+(an.rot?' rotate('+an.rot+'deg)':'')+'">'}
  var bodyKey=(equipped.body&&HERO_BODIES[equipped.body]!=undefined)?equipped.body:'none';
  var headKey=equipped.head||'none';
- h+=img('./hero/'+HERO_BODY_IMG(bodyKey,headKey)+'.webp?v=1074',{w:HERO_BODIES[bodyKey],cx:50,y:99,z:2,anchor:'bottom'});
- if(equipped.right)h+=img('./hero/'+equipped.right+'.webp?v=1074',HERO_ITEM_ANCHORS[equipped.right]);
- if(equipped.right)h+=img('./hero/hand_'+bodyKey+'.webp?v=1074',{w:9,cx:18.5,y:62.5,z:5});
- if(equipped.left)h+=img('./hero/'+equipped.left+'.webp?v=1074',HERO_ITEM_ANCHORS[equipped.left]);
+ h+=img('./hero/'+HERO_BODY_IMG(bodyKey,headKey)+'.webp?v=1075',{w:HERO_BODIES[bodyKey],cx:50,y:99,z:2,anchor:'bottom'});
+ if(equipped.right)h+=img('./hero/'+equipped.right+'.webp?v=1075',HERO_ITEM_ANCHORS[equipped.right]);
+ if(equipped.right)h+=img('./hero/hand_'+bodyKey+'.webp?v=1075',{w:9,cx:18.5,y:62.5,z:5});
+ if(equipped.left)h+=img('./hero/'+equipped.left+'.webp?v=1075',HERO_ITEM_ANCHORS[equipped.left]);
  if(equipped.pet){var _pa=HERO_ITEM_ANCHORS[equipped.pet];
-  h+='<img class="heroLayer petTap'+(Date.now()<heroPetWiggleUntil?' petWiggle':'')+'" src="./hero/'+equipped.pet+'.webp?v=1074" title="'+t('摸摸寵物','Pet your pet')+'" onclick="petTap()" style="width:'+_pa.w+'%;left:'+_pa.cx+'%;top:'+_pa.y+'%;z-index:'+_pa.z+';transform:translate(-50%,-100%)">';}
+  h+='<img class="heroLayer petTap'+(Date.now()<heroPetWiggleUntil?' petWiggle':'')+'" src="./hero/'+equipped.pet+'.webp?v=1075" title="'+t('摸摸寵物','Pet your pet')+'" onclick="petTap()" style="width:'+_pa.w+'%;left:'+_pa.cx+'%;top:'+_pa.y+'%;z-index:'+_pa.z+';transform:translate(-50%,-100%)">';}
  if(equipped.pet&&Date.now()<heroPetHeartsUntil)h+='<div class="petHearts petHeartsStage"><span>♥</span><span>♥</span><span>♥</span></div>';
- (hero.petToysShown||[]).forEach(function(id,i){h+=img('./hero/'+id+'.webp?v=1074',{w:20,cx:13+i*12,y:98.5,z:6,anchor:'bottom'})});
- if(heroFeedImg&&Date.now()<heroHeartsUntil){h+=img('./hero/'+heroFeedImg+'.webp?v=1074',{w:17,cx:82,y:66,z:9});h+='<div class="petHearts"><span>♥</span><span>♥</span><span>♥</span></div>'}
+ (hero.petToysShown||[]).forEach(function(id,i){h+=img('./hero/'+id+'.webp?v=1075',{w:20,cx:13+i*12,y:98.5,z:6,anchor:'bottom'})});
+ if(heroFeedImg&&Date.now()<heroHeartsUntil){h+=img('./hero/'+heroFeedImg+'.webp?v=1075',{w:17,cx:82,y:66,z:9});h+='<div class="petHearts"><span>♥</span><span>♥</span><span>♥</span></div>'}
  return h;
 }
 
@@ -371,7 +377,7 @@ function heroRenderShop(){
   var owned=hero.owned.indexOf(it.id)>=0,equipped=hero.equipped[it.slot]==it.id,unlocked=heroUnlocked(it);
   var card=document.createElement('div');card.className='heroCard'+(heroTryOn==it.id?' trying':'')+(equipped?' equipped':'');
   var status=equipped?t('穿戴中','Equipped'):owned?t('已擁有','Owned'):!unlocked?LOCK+' '+heroReqText(it):COIN+' '+it.price;
-  card.innerHTML='<img src="./hero/thumb_'+it.id+'.webp?v=1074"><div class="heroName">'+t(it.zh,it.en)+'</div><div class="heroStatus">'+status+'</div>';
+  card.innerHTML='<img src="./hero/thumb_'+it.id+'.webp?v=1075"><div class="heroName">'+t(it.zh,it.en)+'</div><div class="heroStatus">'+status+'</div>';
   var btn=document.createElement('button');
   btn.textContent=equipped?t('卸下','Unequip'):owned?t('穿上','Equip'):t('購買','Buy');
   btn.disabled=!owned&&(!unlocked||hero.coins<it.price);
@@ -396,7 +402,7 @@ function heroRenderShop(){
   var card=document.createElement('div');card.className='heroCard'+(shown?' equipped':'')+(isFav?' heroFavCard':'');
   var status=it.kind=='food'?COIN+' '+it.price+' · '+t('持有 ×'+foodCount(it.id),'Owned ×'+foodCount(it.id)):ownedToy?(shown?t('顯示中','Shown'):t('已收藏','Put away')):COIN+' '+it.price;
   var favBadge=isFav?'<div class="heroFavBadge">♥ '+t(heroItem(it.fav).zh+'最愛',heroItem(it.fav).en+"'s favorite")+'</div>':'';
-  card.innerHTML='<img src="./hero/'+it.id+'.webp?v=1074"><div class="heroName">'+t(it.zh,it.en)+'</div>'+favBadge+'<div class="heroStatus">'+status+'</div>';
+  card.innerHTML='<img src="./hero/'+it.id+'.webp?v=1075"><div class="heroName">'+t(it.zh,it.en)+'</div>'+favBadge+'<div class="heroStatus">'+status+'</div>';
   var btn=document.createElement('button');
   btn.textContent=it.kind=='food'?t('買進背包','Buy to Bag'):ownedToy?(shown?t('收藏','Put Away'):t('顯示','Show')):t('購買','Buy');
   btn.disabled=!ownedToy&&hero.coins<it.price;
@@ -423,7 +429,8 @@ function heroRenderShop(){
  }
  var html='<div class="heroSection"><h3>'+t('每日任務','Daily Quests')+'</h3>'
   +qcard(t('解 3 題','Solve 3 puzzles'),hero.daily.solved,3,30,hero.daily.claimed.indexOf('d_solve3')>=0)
-  +qcard(t('下完 1 局','Finish 1 game'),hero.daily.games,1,20,hero.daily.claimed.indexOf('d_game1')>=0)+'</div>';
+  +qcard(t('下完 1 局','Finish 1 game'),hero.daily.games,1,20,hero.daily.claimed.indexOf('d_game1')>=0)
+  +'<p class="heroNote">'+t('參與獎：自己下滿 15 步才有，每天前 3 局 +5 金幣，之後每局 +1 金幣；挑戰低於最高等級 3 級以上沒有參與獎。','Finish bonus: play at least 15 of your own moves. First 3 games each day +5 coins, then +1 coin per game. No finish bonus 3+ levels below your best.')+'</p></div>';
  html+='<div class="heroSection"><h3>'+t('稱號','Titles')+'</h3><p class="heroNote">'
   +t('買齊一套裝備就能得到稱號；穿齊一整套，英雄會有光環，每局/每題金幣還有加成！','Collect a full set to earn its title; wear the full set for an aura and a coin bonus once per game/puzzle!')+'</p>';
  HERO_SETS.forEach(function(s){
@@ -722,8 +729,8 @@ function feedShow(pet,food){
  feedClearTimers();feedState={pet:pet,food:food,phase:'card',fav:!!(food.fav&&food.fav==pet.id)};
  var m=feedEl('feedModal');if(!m)return;
  m.hidden=false;m.className='feedPhaseCard feedPet-'+pet.id;
- feedEl('feedPetImg').src='./hero/'+pet.id+'.webp?v=1074';
- var _ff=feedEl('feedFoodImg');_ff.src='./hero/'+food.id+'.webp?v=1074';_ff.style.left='';_ff.style.top='';_ff.style.transform='';_ff.style.opacity='';
+ feedEl('feedPetImg').src='./hero/'+pet.id+'.webp?v=1075';
+ var _ff=feedEl('feedFoodImg');_ff.src='./hero/'+food.id+'.webp?v=1075';_ff.style.left='';_ff.style.top='';_ff.style.transform='';_ff.style.opacity='';
  feedEl('feedPetName').textContent=t(pet.zh,pet.en);
  feedEl('feedFoodName').textContent=t('餵食：','Feeding: ')+t(food.zh,food.en);
  feedEl('feedAmt').textContent='';
@@ -795,7 +802,7 @@ function buyConfirm(it){
  buyPending=it;
  var m=document.getElementById('buyModal');if(!m)return;
  document.getElementById('buyTitle').textContent=t('確定購買？','Buy this?');
- document.getElementById('buyImg').src='./hero/'+(it.kind?it.id:'thumb_'+it.id)+'.webp?v=1074';
+ document.getElementById('buyImg').src='./hero/'+(it.kind?it.id:'thumb_'+it.id)+'.webp?v=1075';
  document.getElementById('buyName').textContent=t(it.zh,it.en);
  document.getElementById('buyPrice').innerHTML=COIN+' '+it.price+' '+t('金幣','coins');
  document.getElementById('buyAfter').textContent=t('買完剩 ','After buying: ')+(hero.coins-it.price).toLocaleString()+' '+t('金幣','coins');
@@ -845,7 +852,7 @@ function feedPickOpen(){
   var n=foodCount(it.id),isFav=petFavFood(it);
   var card=document.createElement('div');card.className='heroCard'+(isFav?' heroFavCard':'');
   var favBadge=isFav?'<div class="heroFavBadge">♥ '+t(pet.zh+'最愛',pet.en+"'s favorite")+'</div>':'';
-  card.innerHTML='<img src="./hero/'+it.id+'.webp?v=1074"><div class="heroName">'+t(it.zh,it.en)+'</div>'+favBadge
+  card.innerHTML='<img src="./hero/'+it.id+'.webp?v=1075"><div class="heroName">'+t(it.zh,it.en)+'</div>'+favBadge
    +'<div class="heroStatus">'+t('持有 ×'+n,'Owned ×'+n)+'</div>';
   var btn=document.createElement('button');
   btn.className=n>0?'feedPickFeedBtn':'feedPickBuyBtn';
